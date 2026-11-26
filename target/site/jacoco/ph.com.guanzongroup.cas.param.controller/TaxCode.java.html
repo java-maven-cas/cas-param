@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TaxCode.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">TaxCode.java</span></div><h1>TaxCode.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Tax_Code;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/** Tax code and its rates. Tax_Code has no automatic number, so the code is typed when adding. */
+<span class="fc" id="L9">public class TaxCode extends ParamRecord {</span>
+
+<span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Tax Code&quot;, &quot;sTaxCodex&quot;, &quot;sTaxCodex&quot;)</span>
+<span class="fc" id="L12">            .search(&quot;Code»Regular Rate»Government Rate&quot;, &quot;sTaxCodex»sRegRatex»sGovtRate&quot;,</span>
+                    &quot;a.sTaxCodex»a.sRegRatex»a.sGovtRate&quot;)
+<span class="fc" id="L14">            .field(FormField.text(&quot;sTaxCodex&quot;, &quot;Tax code&quot;).newOnly().required(&quot;Tax code must not be empty.&quot;))</span>
+<span class="fc" id="L15">            .field(FormField.number(&quot;sRegRatex&quot;, &quot;Regular rate&quot;).required(&quot;Tax rate must not be empty.&quot;))</span>
+<span class="fc" id="L16">            .field(FormField.number(&quot;sGovtRate&quot;, &quot;Government rate&quot;).required(&quot;Government tax rate must not be empty.&quot;));</span>
+
+    @Override
+    public ParamForm form() {
+<span class="fc" id="L20">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Tax_Code createModel() {
+<span class="nc" id="L25">        return new ParamModels(poGRider).TaxCode();</span>
+    }
+
+    @Override
+    public Model_Tax_Code getModel() {
+<span class="nc" id="L30">        return (Model_Tax_Code) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L35">        return &quot;SELECT a.sTaxCodex, a.sRegRatex, a.sGovtRate, a.cRecdStat, a.sModified, a.dModified FROM Tax_Code a&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

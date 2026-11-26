@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Department.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Department.java</span></div><h1>Model_Department.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L13">public class Model_Department extends Model {</span>
+
+    private Model_Industry poIndustry;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L27">            poEntity.insertRow();</span>
+<span class="nc" id="L28">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L30">            poEntity.absolute(1);</span>
+
+            //assign default values
+<span class="nc" id="L33">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+<span class="nc" id="L34">            poEntity.updateNull(&quot;sDeptHead&quot;);</span>
+<span class="nc" id="L35">            poEntity.updateNull(&quot;sMobileNo&quot;);</span>
+<span class="nc" id="L36">            poEntity.updateNull(&quot;sEMailAdd&quot;);</span>
+<span class="nc" id="L37">            poEntity.updateNull(&quot;sMainIDxx&quot;);</span>
+<span class="nc" id="L38">            poEntity.updateNull(&quot;sHAssgnID&quot;);</span>
+<span class="nc" id="L39">            poEntity.updateNull(&quot;sSAssgnID&quot;);</span>
+<span class="nc" id="L40">            poEntity.updateNull(&quot;sGenMgrID&quot;);</span>
+<span class="nc" id="L41">            poEntity.updateNull(&quot;cEntLevel&quot;);</span>
+            //end - assign default values
+
+<span class="nc" id="L44">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+
+            //poIndustry is intentionally NOT constructed here - see Industry() below, which
+            //builds it lazily on first access so opening this record never touches Industry.
+
+<span class="nc" id="L49">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L50">        } catch (SQLException e) {</span>
+<span class="nc" id="L51">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L52">            System.exit(1);</span>
+<span class="nc" id="L53">        }</span>
+<span class="nc" id="L54">    }</span>
+
+    public JSONObject setDepartmentId(String departmentId) {
+<span class="nc" id="L57">        return setValue(&quot;sDeptIDxx&quot;, departmentId);</span>
+    }
+
+    public String getDepartmentId() {
+<span class="nc" id="L61">        return (String) getValue(&quot;sDeptIDxx&quot;);</span>
+    }
+
+    public JSONObject setDescription(String description) {
+<span class="nc" id="L65">        return setValue(&quot;sDeptName&quot;, description);</span>
+    }
+
+    public String getDescription() {
+<span class="nc" id="L69">        return (String) getValue(&quot;sDeptName&quot;);</span>
+    }
+
+    public JSONObject setDeptHeadId(String employeeId) {
+<span class="nc" id="L73">        return setValue(&quot;sDeptHead&quot;, employeeId);</span>
+    }
+
+    public String getDeptHeadId() {
+<span class="nc" id="L77">        return (String) getValue(&quot;sDeptHead&quot;);</span>
+    }
+
+    public JSONObject setDeptMobileNo(String mobileNo) {
+<span class="nc" id="L81">        return setValue(&quot;sMobileNo&quot;, mobileNo);</span>
+    }
+
+    public String getDeptMobileNo() {
+<span class="nc" id="L85">        return (String) getValue(&quot;sMobileNo&quot;);</span>
+    }
+
+    public JSONObject setDeptEmail(String emailAddress) {
+<span class="nc" id="L89">        return setValue(&quot;sEMailAdd&quot;, emailAddress);</span>
+    }
+
+    public String getDeptEmail() {
+<span class="nc" id="L93">        return (String) getValue(&quot;sEMailAdd&quot;);</span>
+    }
+
+    public JSONObject setMainID(String mainid) {
+<span class="nc" id="L97">        return setValue(&quot;sMainIDxx&quot;, mainid);</span>
+    }
+
+    public String getMainID() {
+<span class="nc" id="L101">        return (String) getValue(&quot;sMainIDxx&quot;);</span>
+    }
+
+    public JSONObject setDepartmentCode(String departmentCode) {
+<span class="nc" id="L105">        return setValue(&quot;sDeptCode&quot;, departmentCode);</span>
+    }
+
+    public String getDepartmentCode() {
+<span class="nc" id="L109">        return (String) getValue(&quot;sDeptCode&quot;);</span>
+    }
+
+    public JSONObject setDeptHeadAssignedId(String employeeId) {
+<span class="nc" id="L113">        return setValue(&quot;sHAssgnID&quot;, employeeId);</span>
+    }
+
+    public String getDeptHeadAssignedId() {
+<span class="nc" id="L117">        return (String) getValue(&quot;sHAssgnID&quot;);</span>
+    }
+
+    public JSONObject setDeptSupervisorAssignedId(String employeeId) {
+<span class="nc" id="L121">        return setValue(&quot;sSAssgnID&quot;, employeeId);</span>
+    }
+
+    public String getDeptSupervisorAssignedId() {
+<span class="nc" id="L125">        return (String) getValue(&quot;sSAssgnID&quot;);</span>
+    }
+
+    public JSONObject setGeneralAssignedId(String generalassignid) {
+<span class="nc" id="L129">        return setValue(&quot;sGenMgrID&quot;, generalassignid);</span>
+    }
+
+    public String getGeneralAssignedId() {
+<span class="nc" id="L133">        return (String) getValue(&quot;sGenMgrID&quot;);</span>
+    }
+
+    public JSONObject setEntLevel(String entlevel) {
+<span class="nc" id="L137">        return setValue(&quot;cEntLevel&quot;, entlevel);</span>
+    }
+
+    public String getEntLevel() {
+<span class="nc" id="L141">        return (String) getValue(&quot;cEntLevel&quot;);</span>
+    }
+
+    public JSONObject setRecordStatus(String recordStatus) {
+<span class="nc" id="L145">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L149">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L153">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L157">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L161">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L165">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    public Model_Industry Industry() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L169" title="All 2 branches missed.">        if (poIndustry == null) {</span>
+<span class="nc" id="L170">            poIndustry = new Model_Industry();</span>
+<span class="nc" id="L171">            poIndustry.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L172">            poIndustry.setXML(&quot;Model_Industry&quot;);</span>
+<span class="nc" id="L173">            poIndustry.setTableName(&quot;Industry&quot;);</span>
+<span class="nc" id="L174">            poIndustry.initialize();</span>
+        }
+        
+<span class="nc bnc" id="L177" title="All 2 branches missed.">        String industryId = (String) (getValue(&quot;sIndstCdx&quot;) == null ? &quot;&quot; : getValue(&quot;sIndstCdx&quot;));</span>
+
+<span class="nc bnc" id="L179" title="All 2 branches missed.">        if (!&quot;&quot;.equals(industryId)) {</span>
+<span class="nc bnc" id="L180" title="All 2 branches missed.">            if (poIndustry.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L181" title="All 2 branches missed.">                    &amp;&amp; poIndustry.getIndustryId().equals(industryId)) {</span>
+<span class="nc" id="L182">                return poIndustry;</span>
+            } else {
+<span class="nc bnc" id="L184" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Industry&quot;, industryId, poIndustry)) {</span>
+<span class="nc" id="L185">                    return poIndustry;</span>
+                }
+
+<span class="nc" id="L188">                poJSON = poIndustry.openRecord(industryId);</span>
+
+<span class="nc bnc" id="L190" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L191">                    ReferenceCache.store(&quot;Industry&quot;, industryId, poIndustry);</span>
+<span class="nc" id="L192">                    return poIndustry;</span>
+                } else {
+<span class="nc" id="L194">                    poIndustry.initialize();</span>
+<span class="nc" id="L195">                    return poIndustry;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L199">            poIndustry.initialize();</span>
+<span class="nc" id="L200">            return poIndustry;</span>
+        }
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L206">        return MiscUtil.getNextCode(getTable(), ID, false, poGRider.getGConnection().getConnection(), poGRider.getBranchCode().substring(0, 1));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

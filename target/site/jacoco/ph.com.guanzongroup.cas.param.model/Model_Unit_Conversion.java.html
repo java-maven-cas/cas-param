@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Unit_Conversion.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Unit_Conversion.java</span></div><h1>Model_Unit_Conversion.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+import java.sql.SQLException;
+import java.util.Date;
+
+<span class="nc" id="L14">public class Model_Unit_Conversion extends Model {</span>
+    Model_Measure poMeasure;
+    Model_Measure poConvert;
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+            
+<span class="nc" id="L29">            poEntity.updateObject(&quot;nQtyCnvrt&quot;, 0.00);</span>
+<span class="nc" id="L30">            poEntity.updateString(&quot;cRecdStat&quot;, &quot;0&quot;);</span>
+            //end - assign default values
+
+<span class="nc" id="L33">            poEntity.insertRow();</span>
+<span class="nc" id="L34">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L36">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L38">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+            //poMeasure/poConvert are intentionally NOT constructed here - see Measurement()/
+            //ConvertTo() below, which build them lazily on first access so opening this record
+            //never touches the Measure table.
+<span class="nc" id="L42">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L43">        } catch (SQLException e) {</span>
+<span class="nc" id="L44">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L45">            System.exit(1);</span>
+<span class="nc" id="L46">        }</span>
+<span class="nc" id="L47">    }</span>
+
+
+    
+    public JSONObject setConversionID(String conversionID) {
+<span class="nc" id="L52">        return setValue(&quot;sCnvrsnID&quot;, conversionID);</span>
+    }
+
+    public String getConversionID() {
+<span class="nc" id="L56">        return (String) getValue(&quot;sCnvrsnID&quot;);</span>
+    }
+
+    public JSONObject setMeasureID(String measureID) {
+<span class="nc" id="L60">        return setValue(&quot;sMeasurID&quot;, measureID);</span>
+    }
+
+    public String getMeasureID() {
+<span class="nc" id="L64">        return (String) getValue(&quot;sMeasurID&quot;);</span>
+    }
+    
+    public JSONObject setConvertedID(String convertedID) {
+<span class="nc" id="L68">        return setValue(&quot;sConvrtID&quot;, convertedID);</span>
+    }
+
+    public String getConvertedID() {
+<span class="nc" id="L72">        return (String) getValue(&quot;sConvrtID&quot;);</span>
+    }
+    
+    public JSONObject setQuantityConverted(double quantityConverted) {
+<span class="nc" id="L76">        return setValue(&quot;nQtyCnvrt&quot;, quantityConverted);</span>
+    }
+
+    public double getQuantityConverted() {
+<span class="nc" id="L80">        return Double.parseDouble(String.valueOf(getValue(&quot;nQtyCnvrt&quot;)));</span>
+
+    }
+    
+    public JSONObject setRecordStatus(String recordStatus){
+<span class="nc" id="L85">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L89">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L93">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L97">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L101">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L105">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    @Override
+    public String getNextCode(){
+<span class="nc" id="L110">        return MiscUtil.getNextCode(getTable(), ID, false, poGRider.getGConnection().getConnection(), poGRider.getBranchCode()); </span>
+    }
+
+    public Model_Measure Measurement() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L114" title="All 2 branches missed.">        if (poMeasure == null) {</span>
+<span class="nc" id="L115">            poMeasure = new Model_Measure();</span>
+<span class="nc" id="L116">            poMeasure.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L117">            poMeasure.setXML(&quot;Model_Measure&quot;);</span>
+<span class="nc" id="L118">            poMeasure.setTableName(&quot;Measure&quot;);</span>
+<span class="nc" id="L119">            poMeasure.initialize();</span>
+        }
+        
+<span class="nc bnc" id="L122" title="All 2 branches missed.">        String measureId = (String) (getValue(&quot;sMeasurID&quot;) == null ? &quot;&quot; : getValue(&quot;sMeasurID&quot;));</span>
+
+<span class="nc bnc" id="L124" title="All 2 branches missed.">        if (!&quot;&quot;.equals(measureId)) {</span>
+<span class="nc bnc" id="L125" title="All 2 branches missed.">            if (poMeasure.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                    &amp;&amp; poMeasure.getMeasureId().equals(measureId)) {</span>
+<span class="nc" id="L127">                return poMeasure;</span>
+            } else {
+<span class="nc bnc" id="L129" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Measure&quot;, measureId, poMeasure)) {</span>
+<span class="nc" id="L130">                    return poMeasure;</span>
+                }
+
+<span class="nc" id="L133">                poJSON = poMeasure.openRecord(measureId);</span>
+
+<span class="nc bnc" id="L135" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L136">                    ReferenceCache.store(&quot;Measure&quot;, measureId, poMeasure);</span>
+<span class="nc" id="L137">                    return poMeasure;</span>
+                } else {
+<span class="nc" id="L139">                    poMeasure.initialize();</span>
+<span class="nc" id="L140">                    return poMeasure;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L144">            poMeasure.initialize();</span>
+<span class="nc" id="L145">            return poMeasure;</span>
+        }
+    }
+    public Model_Measure ConvertTo() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L149" title="All 2 branches missed.">        if (poConvert == null) {</span>
+<span class="nc" id="L150">            poConvert = new Model_Measure();</span>
+<span class="nc" id="L151">            poConvert.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L152">            poConvert.setXML(&quot;Model_Measure&quot;);</span>
+<span class="nc" id="L153">            poConvert.setTableName(&quot;Measure&quot;);</span>
+<span class="nc" id="L154">            poConvert.initialize();</span>
+        }
+
+<span class="nc bnc" id="L157" title="All 2 branches missed.">        String convertId = (String) (getValue(&quot;sConvrtID&quot;) == null ? &quot;&quot; : getValue(&quot;sConvrtID&quot;));</span>
+
+<span class="nc bnc" id="L159" title="All 2 branches missed.">        if (!&quot;&quot;.equals(convertId)) {</span>
+<span class="nc bnc" id="L160" title="All 2 branches missed.">            if (poConvert.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L161" title="All 2 branches missed.">                    &amp;&amp; poConvert.getMeasureId().equals(convertId)) {</span>
+<span class="nc" id="L162">                return poConvert;</span>
+            } else {
+<span class="nc bnc" id="L164" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;Measure&quot;, convertId, poConvert)) {</span>
+<span class="nc" id="L165">                    return poConvert;</span>
+                }
+
+<span class="nc" id="L168">                poJSON = poConvert.openRecord(convertId);</span>
+
+<span class="nc bnc" id="L170" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L171">                    ReferenceCache.store(&quot;Measure&quot;, convertId, poConvert);</span>
+<span class="nc" id="L172">                    return poConvert;</span>
+                } else {
+<span class="nc" id="L174">                    poConvert.initialize();</span>
+<span class="nc" id="L175">                    return poConvert;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L179">            poConvert.initialize();</span>
+<span class="nc" id="L180">            return poConvert;</span>
+        }
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

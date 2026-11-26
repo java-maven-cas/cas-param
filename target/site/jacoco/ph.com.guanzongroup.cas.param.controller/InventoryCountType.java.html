@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>InventoryCountType.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">InventoryCountType.java</span></div><h1>InventoryCountType.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.UserRight;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.Lookup;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Inventory_Count_Type;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/**
+ * Inventory count type: how often a department counts and what it includes
+ * (as cas-parameter's InventoryCountType).
+ *
+ * &lt;ul&gt;
+ * &lt;li&gt;Only audit-level users, or employees of departments 034, 026 and A008,
+ * may open it.&lt;/li&gt;
+ * &lt;li&gt;Update, activate and deactivate need an audit-level officer; a type
+ * already used by an inventory count can't be updated.&lt;/li&gt;
+ * &lt;li&gt;Anyone who may open it may save (no system administrator rule).&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L26">public class InventoryCountType extends ParamRecord {</span>
+
+    /** Included filter for every item: no sample quantity needed. */
+    static final String ALL_ITEMS = &quot;AI&quot;;
+
+<span class="fc" id="L31">    private static final ParamForm FORM = ParamForm.of(&quot;Inventory Count Type&quot;, &quot;sInvCtrID&quot;, &quot;sDescript&quot;)</span>
+<span class="fc" id="L32">            .search(&quot;ID»Description&quot;, &quot;sInvCtrID»sDescript&quot;, &quot;a.sInvCtrID»a.sDescript&quot;)</span>
+<span class="fc" id="L33">            .field(FormField.text(&quot;sInvCtrID&quot;, &quot;Count type ID&quot;).readOnly())</span>
+<span class="fc" id="L34">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
+<span class="fc" id="L35">            .field(FormField.lookup(&quot;sDeptIDxx&quot;, &quot;Department&quot;, Lookup.of(&quot;Department&quot;, &quot;sDeptIDxx&quot;, &quot;sDeptName&quot;, &quot;ID»Department&quot;)))</span>
+<span class="fc" id="L36">            .field(FormField.choice(&quot;cPeriodxx&quot;, &quot;Period&quot;, &quot;M&quot;, &quot;Monthly&quot;, &quot;S&quot;, &quot;Semi-Annual&quot;, &quot;A&quot;, &quot;Annual&quot;, &quot;X&quot;, &quot;On Demand&quot;))</span>
+<span class="fc" id="L37">            .field(FormField.choice(&quot;sIncluded&quot;, &quot;Include&quot;, ALL_ITEMS, &quot;All Items&quot;, &quot;BB&quot;, &quot;Bins&quot;, &quot;RX&quot;, &quot;Random&quot;, &quot;C&quot;, &quot;By Classification&quot;)</span>
+<span class="fc" id="L38">                    .required(&quot;Included filter must not be empty.&quot;))</span>
+<span class="fc" id="L39">            .field(FormField.number(&quot;nQuantity&quot;, &quot;Sample quantity&quot;).wholeNumber())</span>
+<span class="fc" id="L40">            .field(FormField.check(&quot;cAllowBFw&quot;, &quot;Balance forward&quot;));</span>
+
+    @Override
+    public ParamForm form() {
+<span class="fc" id="L44">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Inventory_Count_Type createModel() {
+<span class="nc" id="L49">        return new ParamModels(poGRider).InventoryCountType();</span>
+    }
+
+    @Override
+    public Model_Inventory_Count_Type getModel() {
+<span class="fc" id="L54">        return (Model_Inventory_Count_Type) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L59">        return &quot;SELECT a.sInvCtrID, a.sDescript, a.sDeptIDxx, a.cRecdStat FROM Inventory_Count_Type a&quot;;</span>
+    }
+
+    @Override
+    protected int saveLevel() {
+<span class="fc" id="L64">        return 0;</span>
+    }
+
+    /**
+     * Audit-level users, or employees of the inventory departments (034, 026,
+     * A008). Fixed from cas-parameter: an audit-level user without an
+     * employee number was refused.
+     */
+    @Override
+    public JSONObject canOpen() throws SQLException {
+<span class="fc bfc" id="L74" title="All 2 branches covered.">        if (poGRider.getUserLevel() &gt;= UserRight.AUDIT) {</span>
+<span class="fc" id="L75">            return success();</span>
+        }
+<span class="fc" id="L77">        String lsEmployee = poGRider.getEmployeeNo();</span>
+<span class="pc bpc" id="L78" title="2 of 4 branches missed.">        if (lsEmployee == null || lsEmployee.trim().isEmpty()) {</span>
+<span class="fc" id="L79">            return error(&quot;Invalid User ID. Please inform MIS Dept. for Account configuration.&quot;);</span>
+        }
+<span class="nc" id="L81">        boolean lbAllowed = exists(&quot;SELECT a.sClientID&quot;</span>
+                + &quot; FROM Client_Master a&quot;
+                + &quot; LEFT JOIN Employee_Master001 b ON a.sClientID = b.sEmployID&quot;
+                + &quot; WHERE b.sDeptIDxx IN ('034', '026', 'A008')&quot;
+<span class="nc" id="L85">                + &quot; AND b.sEmployID = &quot; + SQLUtil.toSQL(lsEmployee));</span>
+<span class="nc bnc" id="L86" title="All 2 branches missed.">        return lbAllowed ? success() : error(&quot;User is not authorized to use this system.&quot;);</span>
+    }
+
+    /** A sample quantity unless every item is counted. */
+    @Override
+    protected JSONObject validate() {
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (!ALL_ITEMS.equals(getText(&quot;sIncluded&quot;))) {</span>
+            try {
+<span class="pc bpc" id="L94" title="2 of 4 branches missed.">                if (Integer.parseInt(getText(&quot;nQuantity&quot;).isEmpty() ? &quot;0&quot; : getText(&quot;nQuantity&quot;)) &lt;= 0) {</span>
+<span class="fc" id="L95">                    return error(&quot;Quantity must not be 0.&quot;);</span>
+                }
+<span class="nc" id="L97">            } catch (NumberFormatException ex) {</span>
+<span class="nc" id="L98">                return error(&quot;Quantity must not be 0.&quot;);</span>
+<span class="nc" id="L99">            }</span>
+        }
+<span class="fc" id="L101">        return success();</span>
+    }
+
+    @Override
+    public JSONObject newRecord() throws SQLException, GuanzonException {
+<span class="nc" id="L106">        JSONObject loJSON = super.newRecord();</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">        if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L108">            getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+        }
+<span class="nc" id="L110">        return loJSON;</span>
+    }
+
+    @Override
+    public JSONObject isEntryOkay() throws SQLException {
+<span class="fc bfc" id="L115" title="All 2 branches covered.">        if (getText(&quot;sIndstCdx&quot;).isEmpty()) {</span>
+<span class="fc" id="L116">            getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+        }
+<span class="fc" id="L118">        return super.isEntryOkay();</span>
+    }
+
+    /** Needs an audit-level officer, and the type must not be used by an inventory count yet. */
+    @Override
+    public JSONObject updateRecord() {
+        try {
+<span class="nc" id="L125">            JSONObject loJSON = auditApproval();</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L127">                return loJSON;</span>
+            }
+<span class="nc bnc" id="L129" title="All 2 branches missed.">            if (exists(&quot;SELECT sInvCtrID FROM Inventory_Count_Master&quot;</span>
+<span class="nc" id="L130">                    + &quot; WHERE sInvCtrID = &quot; + SQLUtil.toSQL(getText(&quot;sInvCtrID&quot;)) + &quot; LIMIT 1&quot;)) {</span>
+<span class="nc" id="L131">                return error(&quot;User is not allowed to update Inventory Type Count. Rule's is already used in Transaction&quot;);</span>
+            }
+<span class="nc" id="L133">        } catch (SQLException | GuanzonException ex) {</span>
+<span class="nc" id="L134">            return error(ex.getMessage());</span>
+<span class="nc" id="L135">        }</span>
+<span class="nc" id="L136">        return super.updateRecord();</span>
+    }
+
+    @Override
+    public JSONObject activateRecord() throws SQLException, GuanzonException {
+<span class="nc" id="L141">        JSONObject loJSON = auditApproval();</span>
+<span class="nc bnc" id="L142" title="All 2 branches missed.">        return &quot;success&quot;.equals(loJSON.get(&quot;result&quot;)) ? super.activateRecord() : loJSON;</span>
+    }
+
+    @Override
+    public JSONObject deactivateRecord() throws SQLException, GuanzonException {
+<span class="nc" id="L147">        JSONObject loJSON = auditApproval();</span>
+<span class="nc bnc" id="L148" title="All 2 branches missed.">        return &quot;success&quot;.equals(loJSON.get(&quot;result&quot;)) ? super.deactivateRecord() : loJSON;</span>
+    }
+
+    /** Below audit level: an approving officer of audit level or above. */
+    private JSONObject auditApproval() throws SQLException, GuanzonException {
+<span class="nc" id="L153">        return seekApproval(UserRight.AUDIT - 1);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,845 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ParamScreen.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.ui</a> &gt; <span class="el_source">ParamScreen.java</span></div><h1>ParamScreen.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.ui;
+
+import de.jensd.fx.glyphs.fontawesome.FontAwesomeIconView;
+import java.net.URL;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.ResourceBundle;
+import java.util.Set;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javafx.application.Platform;
+import javafx.beans.property.ReadOnlyStringWrapper;
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.geometry.Pos;
+import javafx.scene.Node;
+import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Control;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.control.TextInputControl;
+import javafx.scene.control.Tooltip;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.agent.ShowMessageFX;
+import org.guanzon.appdriver.agent.screen.ScreenAccess;
+import org.guanzon.appdriver.agent.screen.ScreenInterface;
+import org.guanzon.appdriver.base.GRiderCAS;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.controller.ParamRecord;
+import ph.com.guanzongroup.cas.param.form.FieldType;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.Lookup;
+import ph.com.guanzongroup.cas.param.form.ParamAction;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.form.RelatedList;
+import ph.com.guanzongroup.cas.param.services.ParamControllers;
+
+/**
+ * The shared maintenance screen of every parameter (ParamScreen.fxml): the
+ * fields come from the parameter's form, so one screen replaces the
+ * near-identical integsys parameter screens.
+ *
+ * &lt;p&gt;
+ * New, Browse (or Enter / F3 in Find), Update, Save, Cancel, Activate /
+ * Deactivate, the parameter's own buttons (Confirm, Void, ...), History and
+ * Close. Lookup fields search with Enter or F3. Shortcuts: Ctrl+N, Ctrl+O,
+ * Ctrl+E, Ctrl+S, Esc (cancel while editing). User access actions: NEW,
+ * UPDATE, ACTIVATE and the keys of the parameter's buttons.&lt;/p&gt;
+ *
+ * &lt;p&gt;
+ * A parameter's screen is a two-line subclass naming its controller (see
+ * BrandScreen).&lt;/p&gt;
+ */
+<span class="nc" id="L82">public abstract class ParamScreen implements Initializable, ScreenInterface {</span>
+
+<span class="fc" id="L84">    private static final Logger LOG = Logger.getLogger(ParamScreen.class.getName());</span>
+<span class="fc" id="L85">    private static final DecimalFormat MONEY = new DecimalFormat(&quot;#,##0.00&quot;);</span>
+<span class="fc" id="L86">    private static final DecimalFormat WHOLE = new DecimalFormat(&quot;#,##0&quot;);</span>
+
+    private GRiderCAS poApp;
+    private ParamRecord poRecord;
+    private ParamForm poForm;
+    private Runnable poOnClose;
+    private boolean pbShowing;
+<span class="nc" id="L93">    private final Map&lt;String, Control&gt; paFields = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L94">    private final Map&lt;ParamAction, Button&gt; paActions = new LinkedHashMap&lt;&gt;();</span>
+<span class="nc" id="L95">    private final Set&lt;Button&gt; paDenied = new HashSet&lt;&gt;();</span>
+<span class="nc" id="L96">    private final Set&lt;String&gt; paDeniedKeys = new HashSet&lt;&gt;();</span>
+
+    @FXML
+    private AnchorPane apMain;
+    @FXML
+    private Label lblStatus, lblRecord, lblRelated;
+    @FXML
+    private HBox hbButtons, hbActions;
+    @FXML
+    private Button btnNew, btnBrowse, btnUpdate, btnSave, btnCancel, btnActivate, btnHistory, btnClose;
+    @FXML
+    private TextField txtSearch;
+    @FXML
+    private GridPane fieldGrid;
+    @FXML
+    private VBox relatedBox;
+    @FXML
+    private TableView&lt;List&lt;String&gt;&gt; tblRelated;
+
+    /** The parameter this screen edits. */
+    protected abstract ParamRecord createRecord(ParamControllers foControllers) throws Exception;
+
+    @Override
+    public void setGRider(GRiderCAS foApp) {
+<span class="nc" id="L120">        poApp = foApp;</span>
+<span class="nc" id="L121">    }</span>
+
+    @Override
+    public void setIndustryID(String fsIndustryId) {
+<span class="nc" id="L125">    }</span>
+
+    @Override
+    public void setCompanyID(String fsCompanyId) {
+<span class="nc" id="L129">    }</span>
+
+    @Override
+    public void setCategoryID(String fsCategoryId) {
+<span class="nc" id="L133">    }</span>
+
+    @Override
+    public void setOnClose(Runnable foOnClose) {
+<span class="nc" id="L137">        poOnClose = foOnClose;</span>
+<span class="nc" id="L138">    }</span>
+
+    @Override
+    public boolean hasUnsavedChanges() {
+<span class="nc bnc" id="L142" title="All 4 branches missed.">        return poRecord != null &amp;&amp; isEditing();</span>
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        try {
+<span class="nc" id="L148">            poRecord = createRecord(new ParamControllers(poApp, null));</span>
+<span class="nc" id="L149">            poRecord.setRecordStatus(poRecord.browseStatus());</span>
+<span class="nc" id="L150">        } catch (Exception ex) {</span>
+<span class="nc" id="L151">            LOG.log(Level.SEVERE, &quot;Unable to start the parameter.&quot;, ex);</span>
+<span class="nc" id="L152">            ShowMessageFX.Error(MiscUtil.getException(ex), &quot;Parameter&quot;, &quot;Unable to start the parameter.&quot;);</span>
+<span class="nc" id="L153">            return;</span>
+<span class="nc" id="L154">        }</span>
+<span class="nc" id="L155">        poForm = poRecord.form();</span>
+<span class="nc" id="L156">        buildFields();</span>
+<span class="nc" id="L157">        buildActions();</span>
+
+<span class="nc" id="L159">        btnNew.setOnAction(e -&gt; newRecord());</span>
+<span class="nc" id="L160">        btnBrowse.setOnAction(e -&gt; browse(txtSearch.getText()));</span>
+<span class="nc" id="L161">        btnUpdate.setOnAction(e -&gt; update());</span>
+<span class="nc" id="L162">        btnSave.setOnAction(e -&gt; save());</span>
+<span class="nc" id="L163">        btnCancel.setOnAction(e -&gt; cancel());</span>
+<span class="nc" id="L164">        btnActivate.setOnAction(e -&gt; toggleActive());</span>
+<span class="nc" id="L165">        btnHistory.setOnAction(e -&gt; history());</span>
+<span class="nc" id="L166">        btnClose.setOnAction(e -&gt; close());</span>
+<span class="nc" id="L167">        hint(btnNew, &quot;Ctrl+N&quot;);</span>
+<span class="nc" id="L168">        hint(btnBrowse, &quot;Ctrl+O&quot;);</span>
+<span class="nc" id="L169">        hint(btnUpdate, &quot;Ctrl+E&quot;);</span>
+<span class="nc" id="L170">        hint(btnSave, &quot;Ctrl+S&quot;);</span>
+<span class="nc" id="L171">        hint(btnCancel, &quot;Esc&quot;);</span>
+<span class="nc" id="L172">        hint(btnActivate, null);</span>
+<span class="nc" id="L173">        hint(btnHistory, null);</span>
+<span class="nc" id="L174">        hint(btnClose, null);</span>
+
+<span class="nc" id="L176">        txtSearch.setOnKeyPressed(e -&gt; {</span>
+<span class="nc bnc" id="L177" title="All 4 branches missed.">            if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.F3) {</span>
+<span class="nc" id="L178">                browse(txtSearch.getText());</span>
+<span class="nc" id="L179">                e.consume();</span>
+            }
+<span class="nc" id="L181">        });</span>
+<span class="nc" id="L182">        apMain.addEventFilter(KeyEvent.KEY_PRESSED, this::onKey);</span>
+
+<span class="nc" id="L184">        ScreenAccess loAccess = ScreenAccess.of(poApp, this)</span>
+<span class="nc" id="L185">                .action(&quot;NEW&quot;, btnNew)</span>
+<span class="nc" id="L186">                .action(&quot;UPDATE&quot;, btnUpdate)</span>
+<span class="nc" id="L187">                .action(&quot;ACTIVATE&quot;, btnActivate);</span>
+<span class="nc bnc" id="L188" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
+<span class="nc" id="L189">            loAccess.action(loEntry.getKey().getKey(), loEntry.getValue());</span>
+<span class="nc" id="L190">        }</span>
+<span class="nc" id="L191">        List&lt;String&gt; laDenied = loAccess.apply();</span>
+<span class="nc" id="L192">        paDeniedKeys.addAll(laDenied);</span>
+<span class="nc" id="L193">        deny(btnNew, &quot;NEW&quot;);</span>
+<span class="nc" id="L194">        deny(btnUpdate, &quot;UPDATE&quot;);</span>
+<span class="nc" id="L195">        deny(btnActivate, &quot;ACTIVATE&quot;);</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
+<span class="nc" id="L197">            deny(loEntry.getValue(), loEntry.getKey().getKey());</span>
+<span class="nc" id="L198">        }</span>
+<span class="nc" id="L199">        loadRecord();</span>
+<span class="nc" id="L200">        Platform.runLater(this::checkOpen);</span>
+<span class="nc" id="L201">    }</span>
+
+    private void deny(Button foButton, String fsKey) {
+<span class="nc bnc" id="L204" title="All 2 branches missed.">        if (paDeniedKeys.contains(fsKey)) {</span>
+<span class="nc" id="L205">            paDenied.add(foButton);</span>
+        }
+<span class="nc" id="L207">    }</span>
+
+    /** The parameter's own rule for opening the screen (e.g. only some departments). */
+    private void checkOpen() {
+<span class="nc" id="L211">        JSONObject loJSON = run(() -&gt; poRecord.canOpen());</span>
+<span class="nc bnc" id="L212" title="All 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L213">            warn((String) loJSON.get(&quot;message&quot;));</span>
+<span class="nc bnc" id="L214" title="All 2 branches missed.">            if (poOnClose != null) {</span>
+<span class="nc" id="L215">                poOnClose.run();</span>
+<span class="nc bnc" id="L216" title="All 2 branches missed.">            } else if (apMain.getScene() != null) {</span>
+<span class="nc" id="L217">                ((Stage) apMain.getScene().getWindow()).close();</span>
+            }
+        }
+<span class="nc" id="L220">    }</span>
+
+    // =====================================================================
+    // Fields
+    // =====================================================================
+    /** Two columns of label-over-field cells, in the form's order; a text area takes a whole row. */
+    private void buildFields() {
+<span class="nc" id="L227">        ColumnConstraints loColumn = new ColumnConstraints(260, 360, Double.MAX_VALUE);</span>
+<span class="nc" id="L228">        loColumn.setHgrow(Priority.ALWAYS);</span>
+<span class="nc" id="L229">        ColumnConstraints loColumn2 = new ColumnConstraints(260, 360, Double.MAX_VALUE);</span>
+<span class="nc" id="L230">        loColumn2.setHgrow(Priority.ALWAYS);</span>
+<span class="nc" id="L231">        fieldGrid.getColumnConstraints().setAll(loColumn, loColumn2);</span>
+
+<span class="nc" id="L233">        int lnRow = 0;</span>
+<span class="nc" id="L234">        int lnCol = 0;</span>
+<span class="nc bnc" id="L235" title="All 2 branches missed.">        for (FormField loField : poForm.getFields()) {</span>
+<span class="nc" id="L236">            Control loControl = createControl(loField);</span>
+<span class="nc" id="L237">            paFields.put(loField.getColumn(), loControl);</span>
+            Node loCell;
+<span class="nc bnc" id="L239" title="All 2 branches missed.">            if (loField.getType() == FieldType.CHECK) {</span>
+<span class="nc" id="L240">                VBox loBox = new VBox(loControl);</span>
+<span class="nc" id="L241">                loBox.setAlignment(Pos.BOTTOM_LEFT);</span>
+<span class="nc" id="L242">                loCell = loBox;</span>
+<span class="nc" id="L243">            } else {</span>
+<span class="nc bnc" id="L244" title="All 4 branches missed.">                Label loLabel = new Label(loField.getLabel() + (loField.isRequired() &amp;&amp; !loField.isReadOnly() ? &quot; *&quot; : &quot;&quot;));</span>
+<span class="nc" id="L245">                loLabel.getStyleClass().add(&quot;field-label&quot;);</span>
+<span class="nc" id="L246">                loCell = new VBox(6, loLabel, loControl);</span>
+            }
+<span class="nc bnc" id="L248" title="All 2 branches missed.">            if (loField.getType() == FieldType.AREA) {</span>
+<span class="nc bnc" id="L249" title="All 2 branches missed.">                if (lnCol == 1) {</span>
+<span class="nc" id="L250">                    lnRow++;</span>
+                }
+<span class="nc" id="L252">                fieldGrid.add(loCell, 0, lnRow, 2, 1);</span>
+<span class="nc" id="L253">                lnRow++;</span>
+<span class="nc" id="L254">                lnCol = 0;</span>
+            } else {
+<span class="nc" id="L256">                fieldGrid.add(loCell, lnCol, lnRow);</span>
+<span class="nc" id="L257">                lnCol++;</span>
+<span class="nc bnc" id="L258" title="All 2 branches missed.">                if (lnCol == 2) {</span>
+<span class="nc" id="L259">                    lnCol = 0;</span>
+<span class="nc" id="L260">                    lnRow++;</span>
+                }
+            }
+<span class="nc" id="L263">        }</span>
+<span class="nc" id="L264">    }</span>
+
+    private Control createControl(FormField foField) {
+<span class="nc bnc" id="L267" title="All 5 branches missed.">        switch (foField.getType()) {</span>
+            case CHECK: {
+<span class="nc" id="L269">                CheckBox loCheck = new CheckBox(foField.getLabel());</span>
+<span class="nc" id="L270">                loCheck.setOnAction(e -&gt; {</span>
+<span class="nc bnc" id="L271" title="All 2 branches missed.">                    if (!pbShowing) {</span>
+<span class="nc bnc" id="L272" title="All 2 branches missed.">                        commit(foField, loCheck.isSelected() ? Logical.YES : Logical.NO);</span>
+                    }
+<span class="nc" id="L274">                });</span>
+<span class="nc" id="L275">                return loCheck;</span>
+            }
+            case DATE: {
+<span class="nc" id="L278">                DatePicker loDate = new DatePicker();</span>
+<span class="nc" id="L279">                loDate.setMaxWidth(Double.MAX_VALUE);</span>
+<span class="nc" id="L280">                loDate.valueProperty().addListener((obs, was, now) -&gt; {</span>
+<span class="nc bnc" id="L281" title="All 4 branches missed.">                    if (!pbShowing &amp;&amp; isEditing()) {</span>
+<span class="nc bnc" id="L282" title="All 2 branches missed.">                        commit(foField, now == null ? &quot;&quot; : now.toString());</span>
+                    }
+<span class="nc" id="L284">                });</span>
+<span class="nc" id="L285">                return loDate;</span>
+            }
+            case CHOICE: {
+<span class="nc" id="L288">                ComboBox&lt;String&gt; loCombo = new ComboBox&lt;&gt;(FXCollections.observableArrayList(foField.getChoices().values()));</span>
+<span class="nc" id="L289">                loCombo.setMaxWidth(Double.MAX_VALUE);</span>
+<span class="nc" id="L290">                loCombo.setOnAction(e -&gt; {</span>
+<span class="nc bnc" id="L291" title="All 4 branches missed.">                    if (!pbShowing &amp;&amp; isEditing()) {</span>
+<span class="nc" id="L292">                        String lsLabel = loCombo.getValue();</span>
+<span class="nc bnc" id="L293" title="All 2 branches missed.">                        commit(foField, lsLabel == null ? &quot;&quot; : foField.choiceCode(lsLabel));</span>
+                    }
+<span class="nc" id="L295">                });</span>
+<span class="nc" id="L296">                return loCombo;</span>
+            }
+            case AREA: {
+<span class="nc" id="L299">                TextArea loArea = new TextArea();</span>
+<span class="nc" id="L300">                loArea.setPrefRowCount(3);</span>
+<span class="nc" id="L301">                loArea.setWrapText(true);</span>
+<span class="nc" id="L302">                textRules(foField, loArea);</span>
+<span class="nc" id="L303">                loArea.focusedProperty().addListener((obs, was, now) -&gt; {</span>
+<span class="nc bnc" id="L304" title="All 6 branches missed.">                    if (!now &amp;&amp; isEditing() &amp;&amp; isEditable(foField)) {</span>
+<span class="nc" id="L305">                        commit(foField, loArea.getText());</span>
+                    }
+<span class="nc" id="L307">                });</span>
+                //Tab leaves the remarks instead of typing a tab (a TextArea moves focus on Ctrl+Tab)
+<span class="nc" id="L309">                loArea.addEventFilter(KeyEvent.KEY_PRESSED, e -&gt; {</span>
+<span class="nc bnc" id="L310" title="All 4 branches missed.">                    if (e.getCode() == KeyCode.TAB &amp;&amp; !e.isControlDown()) {</span>
+<span class="nc" id="L311">                        e.consume();</span>
+<span class="nc" id="L312">                        loArea.fireEvent(new KeyEvent(e.getSource(), e.getTarget(), e.getEventType(), e.getCharacter(),</span>
+<span class="nc" id="L313">                                e.getText(), e.getCode(), e.isShiftDown(), true, e.isAltDown(), e.isMetaDown()));</span>
+                    }
+<span class="nc" id="L315">                });</span>
+<span class="nc" id="L316">                return loArea;</span>
+            }
+            default: {
+<span class="nc" id="L319">                TextField loText = new TextField();</span>
+<span class="nc" id="L320">                loText.setMaxWidth(Double.MAX_VALUE);</span>
+<span class="nc" id="L321">                textRules(foField, loText);</span>
+<span class="nc bnc" id="L322" title="All 2 branches missed.">                if (foField.getType() == FieldType.NUMBER) {</span>
+<span class="nc" id="L323">                    loText.setAlignment(Pos.CENTER_RIGHT);</span>
+                }
+<span class="nc bnc" id="L325" title="All 2 branches missed.">                if (foField.getType() == FieldType.LOOKUP) {</span>
+<span class="nc" id="L326">                    loText.getStyleClass().add(&quot;search-field&quot;);</span>
+<span class="nc" id="L327">                    loText.setTooltip(new Tooltip(&quot;Enter or F3: search&quot;));</span>
+<span class="nc" id="L328">                    loText.setOnKeyPressed(e -&gt; {</span>
+<span class="nc bnc" id="L329" title="All 4 branches missed.">                        if (e.getCode() == KeyCode.ENTER || e.getCode() == KeyCode.F3) {</span>
+<span class="nc" id="L330">                            lookup(foField, loText);</span>
+<span class="nc" id="L331">                            e.consume();</span>
+                        }
+<span class="nc" id="L333">                    });</span>
+                    //typed text not searched goes back to the record's value
+<span class="nc" id="L335">                    loText.focusedProperty().addListener((obs, was, now) -&gt; {</span>
+<span class="nc bnc" id="L336" title="All 4 branches missed.">                        if (!now &amp;&amp; poRecord != null) {</span>
+<span class="nc" id="L337">                            showValue(foField);</span>
+                        }
+<span class="nc" id="L339">                    });</span>
+                } else {
+<span class="nc" id="L341">                    loText.focusedProperty().addListener((obs, was, now) -&gt; {</span>
+<span class="nc bnc" id="L342" title="All 6 branches missed.">                        if (!now &amp;&amp; isEditing() &amp;&amp; isEditable(foField)) {</span>
+<span class="nc" id="L343">                            commit(foField, loText.getText());</span>
+                        }
+<span class="nc" id="L345">                    });</span>
+<span class="nc" id="L346">                    loText.setOnAction(e -&gt; loText.getParent().requestFocus());</span>
+                }
+<span class="nc" id="L348">                return loText;</span>
+            }
+        }
+    }
+
+    private static void textRules(FormField foField, TextInputControl foText) {
+<span class="nc bnc" id="L354" title="All 2 branches missed.">        if (foField.getMaxLength() &gt; 0) {</span>
+<span class="nc" id="L355">            foText.setTextFormatter(new TextFormatter&lt;String&gt;(c</span>
+<span class="nc bnc" id="L356" title="All 2 branches missed.">                    -&gt; c.getControlNewText().length() &lt;= foField.getMaxLength() ? c : null));</span>
+        }
+<span class="nc" id="L358">    }</span>
+
+    /** Saves a field's value into the record; a refused value shows why and is reloaded. */
+    private void commit(FormField foField, String fsText) {
+<span class="nc" id="L362">        JSONObject loJSON = poRecord.setText(foField.getColumn(), fsText);</span>
+<span class="nc bnc" id="L363" title="All 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L364">            warn((String) loJSON.get(&quot;message&quot;));</span>
+        }
+<span class="nc" id="L366">        showValue(foField);</span>
+<span class="nc" id="L367">    }</span>
+
+    private void lookup(FormField foField, TextField foText) {
+<span class="nc bnc" id="L370" title="All 4 branches missed.">        if (!isEditing() || !isEditable(foField)) {</span>
+<span class="nc" id="L371">            return;</span>
+        }
+<span class="nc" id="L373">        Lookup loLookup = foField.getLookup();</span>
+<span class="nc bnc" id="L374" title="All 2 branches missed.">        String lsText = foText.getText() == null ? &quot;&quot; : foText.getText().trim();</span>
+        JSONObject loJSON;
+<span class="nc bnc" id="L376" title="All 2 branches missed.">        if (lsText.isEmpty()) {</span>
+<span class="nc" id="L377">            loJSON = run(() -&gt; poRecord.setLookup(foField.getColumn(), &quot;&quot;));</span>
+        } else {
+<span class="nc" id="L379">            JSONObject loRow = ShowDialogFX.Search(poApp, loLookup.getSearchSql(poRecord.lookupCondition(foField)), lsText,</span>
+<span class="nc" id="L380">                    loLookup.getHeaders(), loLookup.getColumns(), loLookup.getColumns(), 1);</span>
+<span class="nc bnc" id="L381" title="All 2 branches missed.">            loJSON = loRow == null ? null : run(() -&gt; poRecord.setLookup(foField.getColumn(), (String) loRow.get(loLookup.getCodeColumn())));</span>
+        }
+<span class="nc bnc" id="L383" title="All 4 branches missed.">        if (loJSON != null &amp;&amp; !&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L384">            warn((String) loJSON.get(&quot;message&quot;));</span>
+        }
+        //a lookup can change other fields (a new industry clears the parent account)
+<span class="nc" id="L387">        showValues();</span>
+<span class="nc bnc" id="L388" title="All 4 branches missed.">        if (loJSON != null &amp;&amp; &quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L389">            foText.getParent().requestFocus();</span>
+        }
+<span class="nc" id="L391">    }</span>
+
+    private void showValues() {
+<span class="nc bnc" id="L394" title="All 2 branches missed.">        for (FormField loField : poForm.getFields()) {</span>
+<span class="nc" id="L395">            showValue(loField);</span>
+<span class="nc" id="L396">        }</span>
+<span class="nc" id="L397">    }</span>
+
+    /** Shows one field's value: a lookup shows the name of its code, a number formatted. */
+    private void showValue(FormField foField) {
+<span class="nc" id="L401">        Control loControl = paFields.get(foField.getColumn());</span>
+<span class="nc" id="L402">        String lsValue = poRecord.getText(foField.getColumn());</span>
+<span class="nc" id="L403">        pbShowing = true;</span>
+        try {
+<span class="nc bnc" id="L405" title="All 6 branches missed.">            switch (foField.getType()) {</span>
+                case CHECK:
+<span class="nc" id="L407">                    ((CheckBox) loControl).setSelected(Logical.YES.equals(lsValue));</span>
+<span class="nc" id="L408">                    break;</span>
+                case DATE:
+<span class="nc bnc" id="L410" title="All 2 branches missed.">                    ((DatePicker) loControl).setValue(lsValue.isEmpty() ? null : LocalDate.parse(lsValue));</span>
+<span class="nc" id="L411">                    break;</span>
+                case CHOICE: {
+                    @SuppressWarnings(&quot;unchecked&quot;)
+<span class="nc" id="L414">                    ComboBox&lt;String&gt; loCombo = (ComboBox&lt;String&gt;) loControl;</span>
+<span class="nc" id="L415">                    String lsLabel = foField.choiceLabel(lsValue);</span>
+<span class="nc bnc" id="L416" title="All 2 branches missed.">                    loCombo.setValue(lsLabel.isEmpty() ? null : lsLabel);</span>
+<span class="nc" id="L417">                    break;</span>
+                }
+                case LOOKUP:
+<span class="nc bnc" id="L420" title="All 2 branches missed.">                    ((TextInputControl) loControl).setText(lsValue.isEmpty() ? &quot;&quot; : lookupName(foField, lsValue));</span>
+<span class="nc" id="L421">                    break;</span>
+                case NUMBER:
+<span class="nc" id="L423">                    ((TextInputControl) loControl).setText(formatNumber(lsValue, foField.isWholeNumber()));</span>
+<span class="nc" id="L424">                    break;</span>
+                default:
+<span class="nc" id="L426">                    ((TextInputControl) loControl).setText(lsValue);</span>
+            }
+<span class="nc" id="L428">        } catch (RuntimeException ex) {</span>
+<span class="nc" id="L429">            LOG.log(Level.WARNING, &quot;Unable to show &quot; + foField.getColumn(), ex);</span>
+        } finally {
+<span class="nc" id="L431">            pbShowing = false;</span>
+        }
+<span class="nc" id="L433">    }</span>
+
+    private void clearValue(FormField foField) {
+<span class="nc" id="L436">        Control loControl = paFields.get(foField.getColumn());</span>
+<span class="nc" id="L437">        pbShowing = true;</span>
+        try {
+<span class="nc bnc" id="L439" title="All 2 branches missed.">            if (loControl instanceof CheckBox) {</span>
+<span class="nc" id="L440">                ((CheckBox) loControl).setSelected(false);</span>
+<span class="nc bnc" id="L441" title="All 2 branches missed.">            } else if (loControl instanceof DatePicker) {</span>
+<span class="nc" id="L442">                ((DatePicker) loControl).setValue(null);</span>
+<span class="nc bnc" id="L443" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
+<span class="nc" id="L444">                ((ComboBox&lt;?&gt;) loControl).setValue(null);</span>
+            } else {
+<span class="nc" id="L446">                ((TextInputControl) loControl).clear();</span>
+            }
+        } finally {
+<span class="nc" id="L449">            pbShowing = false;</span>
+        }
+<span class="nc" id="L451">    }</span>
+
+    static String formatNumber(String fsValue, boolean fbWhole) {
+<span class="pc bpc" id="L454" title="1 of 4 branches missed.">        if (fsValue == null || fsValue.trim().isEmpty()) {</span>
+<span class="fc" id="L455">            return &quot;&quot;;</span>
+        }
+        try {
+<span class="fc bfc" id="L458" title="All 2 branches covered.">            return (fbWhole ? WHOLE : MONEY).format(Double.parseDouble(fsValue.replace(&quot;,&quot;, &quot;&quot;)));</span>
+<span class="fc" id="L459">        } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L460">            return fsValue;</span>
+        }
+    }
+
+    private String lookupName(FormField foField, String fsCode) {
+<span class="nc" id="L465">        ResultSet loRS = null;</span>
+        try {
+<span class="nc" id="L467">            loRS = poApp.executeQuery(poRecord.lookupNameSql(foField, SQLUtil.toSQL(fsCode)));</span>
+<span class="nc bnc" id="L468" title="All 4 branches missed.">            return loRS != null &amp;&amp; loRS.next() ? nvl(loRS.getString(1)) : fsCode;</span>
+<span class="nc" id="L469">        } catch (SQLException ex) {</span>
+<span class="nc" id="L470">            LOG.log(Level.WARNING, &quot;Unable to read a lookup name.&quot;, ex);</span>
+<span class="nc" id="L471">            return fsCode;</span>
+        } finally {
+<span class="nc" id="L473">            MiscUtil.close(loRS);</span>
+        }
+    }
+
+    private boolean isEditable(FormField foField) {
+<span class="nc bnc" id="L478" title="All 2 branches missed.">        return foField.isEditable(poRecord.getEditMode() == EditMode.ADDNEW);</span>
+    }
+
+    // =====================================================================
+    // The parameter's own buttons
+    // =====================================================================
+    private void buildActions() {
+<span class="nc bnc" id="L485" title="All 2 branches missed.">        for (ParamAction loAction : poRecord.actions()) {</span>
+<span class="nc" id="L486">            Button loButton = new Button(loAction.getLabel());</span>
+<span class="nc" id="L487">            loButton.getStyleClass().add(&quot;tool-button&quot;);</span>
+<span class="nc" id="L488">            loButton.setMnemonicParsing(false);</span>
+<span class="nc" id="L489">            FontAwesomeIconView loIcon = new FontAwesomeIconView();</span>
+<span class="nc" id="L490">            loIcon.setGlyphName(loAction.getGlyph());</span>
+<span class="nc" id="L491">            loIcon.setSize(&quot;13&quot;);</span>
+<span class="nc" id="L492">            loButton.setGraphic(loIcon);</span>
+<span class="nc" id="L493">            loButton.setOnAction(e -&gt; runAction(loAction, true));</span>
+<span class="nc" id="L494">            hint(loButton, null);</span>
+<span class="nc" id="L495">            paActions.put(loAction, loButton);</span>
+<span class="nc" id="L496">            hbActions.getChildren().add(loButton);</span>
+<span class="nc" id="L497">        }</span>
+<span class="nc bnc" id="L498" title="All 2 branches missed.">        hbActions.setManaged(!paActions.isEmpty());</span>
+<span class="nc bnc" id="L499" title="All 2 branches missed.">        hbActions.setVisible(!paActions.isEmpty());</span>
+<span class="nc" id="L500">    }</span>
+
+    private void runAction(ParamAction foAction, boolean fbAsk) {
+<span class="nc bnc" id="L503" title="All 4 branches missed.">        if (fbAsk &amp;&amp; foAction.getQuestion() != null</span>
+<span class="nc bnc" id="L504" title="All 2 branches missed.">                &amp;&amp; !ShowMessageFX.YesNo(null, poForm.getTitle(), foAction.getQuestion())) {</span>
+<span class="nc" id="L505">            return;</span>
+        }
+<span class="nc" id="L507">        JSONObject loJSON = run(() -&gt; foAction.run(poRecord));</span>
+<span class="nc bnc" id="L508" title="All 2 branches missed.">        if (check(loJSON)) {</span>
+<span class="nc" id="L509">            run(() -&gt; poRecord.reopen());</span>
+<span class="nc" id="L510">            loadRecord();</span>
+<span class="nc" id="L511">            String lsMessage = (String) loJSON.get(&quot;message&quot;);</span>
+<span class="nc bnc" id="L512" title="All 4 branches missed.">            if (lsMessage != null &amp;&amp; !lsMessage.isEmpty()) {</span>
+<span class="nc" id="L513">                ShowMessageFX.Information(null, poForm.getTitle(), lsMessage);</span>
+            }
+<span class="nc" id="L515">        } else {</span>
+<span class="nc" id="L516">            loadRecord();</span>
+        }
+<span class="nc" id="L518">    }</span>
+
+    // =====================================================================
+    // Procedures
+    // =====================================================================
+    private void newRecord() {
+<span class="nc bnc" id="L524" title="All 2 branches missed.">        if (!leaveEdit()) {</span>
+<span class="nc" id="L525">            return;</span>
+        }
+<span class="nc bnc" id="L527" title="All 2 branches missed.">        if (check(run(() -&gt; poRecord.newRecord()))) {</span>
+<span class="nc" id="L528">            loadRecord();</span>
+<span class="nc" id="L529">            focusFirstField();</span>
+        }
+<span class="nc" id="L531">    }</span>
+
+    private void browse(String fsText) {
+<span class="nc bnc" id="L534" title="All 2 branches missed.">        if (isEditing()) {</span>
+<span class="nc" id="L535">            warn(&quot;Save or cancel the record first.&quot;);</span>
+<span class="nc" id="L536">            return;</span>
+        }
+<span class="nc bnc" id="L538" title="All 2 branches missed.">        JSONObject loJSON = run(() -&gt; poRecord.searchRecord(fsText == null ? &quot;&quot; : fsText.trim(), false));</span>
+<span class="nc bnc" id="L539" title="All 6 branches missed.">        if (loJSON != null &amp;&amp; !&quot;success&quot;.equals(loJSON.get(&quot;result&quot;)) &amp;&amp; !&quot;No record loaded.&quot;.equals(loJSON.get(&quot;message&quot;))) {</span>
+<span class="nc" id="L540">            warn((String) loJSON.get(&quot;message&quot;));</span>
+        }
+<span class="nc" id="L542">        loadRecord();</span>
+<span class="nc" id="L543">    }</span>
+
+    private void update() {
+<span class="nc bnc" id="L546" title="All 2 branches missed.">        if (check(run(() -&gt; poRecord.updateRecord()))) {</span>
+<span class="nc" id="L547">            loadRecord();</span>
+<span class="nc" id="L548">            focusFirstField();</span>
+        }
+<span class="nc" id="L550">    }</span>
+
+    private void save() {
+        //the field being typed in commits on focus lost; make sure it did
+<span class="nc" id="L554">        apMain.requestFocus();</span>
+<span class="nc" id="L555">        JSONObject loJSON = run(() -&gt; poRecord.saveRecord());</span>
+<span class="nc bnc" id="L556" title="All 2 branches missed.">        if (!check(loJSON)) {</span>
+<span class="nc" id="L557">            return;</span>
+        }
+<span class="nc" id="L559">        run(() -&gt; poRecord.reopen());</span>
+<span class="nc" id="L560">        loadRecord();</span>
+<span class="nc" id="L561">        ShowMessageFX.Information(null, poForm.getTitle(), &quot;Record saved.&quot;);</span>
+<span class="nc" id="L562">        ParamAction loNext = poRecord.afterSave();</span>
+<span class="nc bnc" id="L563" title="All 6 branches missed.">        if (loNext != null &amp;&amp; poRecord.getEditMode() == EditMode.READY &amp;&amp; loNext.isShown(poRecord)</span>
+<span class="nc bnc" id="L564" title="All 2 branches missed.">                &amp;&amp; !paDeniedKeys.contains(loNext.getKey())</span>
+<span class="nc bnc" id="L565" title="All 2 branches missed.">                &amp;&amp; ShowMessageFX.YesNo(null, poForm.getTitle(), loNext.getQuestion())) {</span>
+<span class="nc" id="L566">            runAction(loNext, false);</span>
+        }
+<span class="nc" id="L568">    }</span>
+
+    private void cancel() {
+<span class="nc bnc" id="L571" title="All 2 branches missed.">        if (!isEditing()) {</span>
+<span class="nc" id="L572">            return;</span>
+        }
+<span class="nc bnc" id="L574" title="All 2 branches missed.">        if (!ShowMessageFX.YesNo(null, poForm.getTitle(), &quot;Cancel your changes? They will not be kept.&quot;)) {</span>
+<span class="nc" id="L575">            return;</span>
+        }
+<span class="nc bnc" id="L577" title="All 2 branches missed.">        if (poRecord.getEditMode() == EditMode.UPDATE) {</span>
+<span class="nc" id="L578">            run(() -&gt; poRecord.reload());</span>
+        } else {
+<span class="nc" id="L580">            run(() -&gt; {</span>
+<span class="nc" id="L581">                poRecord.initialize();</span>
+<span class="nc" id="L582">                return null;</span>
+            });
+        }
+<span class="nc" id="L585">        loadRecord();</span>
+<span class="nc" id="L586">    }</span>
+
+    private void toggleActive() {
+<span class="nc" id="L589">        boolean lbActive = Logical.YES.equals(poRecord.getStatus());</span>
+<span class="nc bnc" id="L590" title="All 4 branches missed.">        if (!ShowMessageFX.YesNo(null, poForm.getTitle(), (lbActive ? &quot;Deactivate&quot; : &quot;Activate&quot;) + &quot; this record?&quot;)) {</span>
+<span class="nc" id="L591">            return;</span>
+        }
+<span class="nc bnc" id="L593" title="All 4 branches missed.">        if (check(run(() -&gt; lbActive ? poRecord.deactivateRecord() : poRecord.activateRecord()))) {</span>
+<span class="nc" id="L594">            run(() -&gt; poRecord.reopen());</span>
+        }
+<span class="nc" id="L596">        loadRecord();</span>
+<span class="nc" id="L597">    }</span>
+
+    private void history() {
+        try {
+<span class="nc" id="L601">            poRecord.showHistory();</span>
+<span class="nc" id="L602">        } catch (Exception ex) {</span>
+<span class="nc" id="L603">            LOG.log(Level.SEVERE, &quot;Unable to show the history.&quot;, ex);</span>
+<span class="nc" id="L604">            warn(MiscUtil.getException(ex));</span>
+<span class="nc" id="L605">        }</span>
+<span class="nc" id="L606">    }</span>
+
+    private void close() {
+<span class="nc bnc" id="L609" title="All 4 branches missed.">        if (isEditing() &amp;&amp; !ShowMessageFX.YesNo(null, poForm.getTitle(), &quot;Close without saving? Your changes will not be kept.&quot;)) {</span>
+<span class="nc" id="L610">            return;</span>
+        }
+<span class="nc bnc" id="L612" title="All 2 branches missed.">        if (poOnClose != null) {</span>
+<span class="nc" id="L613">            poOnClose.run();</span>
+<span class="nc bnc" id="L614" title="All 2 branches missed.">        } else if (apMain.getScene() != null) {</span>
+<span class="nc" id="L615">            ((Stage) apMain.getScene().getWindow()).close();</span>
+        }
+<span class="nc" id="L617">    }</span>
+
+    /** Asks before leaving a record being edited; true when it may be left. */
+    private boolean leaveEdit() {
+<span class="nc bnc" id="L621" title="All 2 branches missed.">        return !isEditing()</span>
+<span class="nc bnc" id="L622" title="All 2 branches missed.">                || ShowMessageFX.YesNo(null, poForm.getTitle(), &quot;Discard the changes to this record?&quot;);</span>
+    }
+
+    // =====================================================================
+    // Showing the record
+    // =====================================================================
+    private void loadRecord() {
+<span class="nc" id="L629">        int lnMode = poRecord.getEditMode();</span>
+<span class="nc bnc" id="L630" title="All 6 branches missed.">        boolean lbLoaded = lnMode == EditMode.READY || lnMode == EditMode.ADDNEW || lnMode == EditMode.UPDATE;</span>
+<span class="nc bnc" id="L631" title="All 4 branches missed.">        boolean lbEditing = lnMode == EditMode.ADDNEW || lnMode == EditMode.UPDATE;</span>
+
+<span class="nc bnc" id="L633" title="All 2 branches missed.">        for (FormField loField : poForm.getFields()) {</span>
+<span class="nc" id="L634">            Control loControl = paFields.get(loField.getColumn());</span>
+<span class="nc bnc" id="L635" title="All 2 branches missed.">            if (lbLoaded) {</span>
+<span class="nc" id="L636">                showValue(loField);</span>
+            } else {
+<span class="nc" id="L638">                clearValue(loField);</span>
+            }
+<span class="nc bnc" id="L640" title="All 4 branches missed.">            boolean lbEditable = lbEditing &amp;&amp; isEditable(loField);</span>
+<span class="nc bnc" id="L641" title="All 2 branches missed.">            if (loControl instanceof TextInputControl) {</span>
+<span class="nc" id="L642">                ((TextInputControl) loControl).setEditable(lbEditable);</span>
+<span class="nc" id="L643">                loControl.getStyleClass().remove(&quot;read-only&quot;);</span>
+<span class="nc bnc" id="L644" title="All 2 branches missed.">                if (!lbEditable) {</span>
+<span class="nc" id="L645">                    loControl.getStyleClass().add(&quot;read-only&quot;);</span>
+                }
+<span class="nc" id="L647">                loControl.setFocusTraversable(lbEditable);</span>
+            } else {
+<span class="nc bnc" id="L649" title="All 2 branches missed.">                loControl.setDisable(!lbEditable);</span>
+            }
+<span class="nc" id="L651">        }</span>
+<span class="nc bnc" id="L652" title="All 4 branches missed.">        txtSearch.setText(lbLoaded &amp;&amp; !lbEditing ? poRecord.getText(poForm.getNameColumn()) : &quot;&quot;);</span>
+<span class="nc" id="L653">        txtSearch.setDisable(lbEditing);</span>
+
+<span class="nc" id="L655">        String lsStatus = poRecord.getStatus();</span>
+<span class="nc" id="L656">        lblStatus.getStyleClass().removeAll(&quot;status-active&quot;, &quot;status-inactive&quot;, &quot;status-edit&quot;);</span>
+<span class="nc bnc" id="L657" title="All 2 branches missed.">        if (lnMode == EditMode.ADDNEW) {</span>
+<span class="nc" id="L658">            lblStatus.setText(&quot;NEW&quot;);</span>
+<span class="nc" id="L659">            lblStatus.getStyleClass().add(&quot;status-edit&quot;);</span>
+<span class="nc bnc" id="L660" title="All 2 branches missed.">        } else if (lnMode == EditMode.UPDATE) {</span>
+<span class="nc" id="L661">            lblStatus.setText(&quot;EDITING&quot;);</span>
+<span class="nc" id="L662">            lblStatus.getStyleClass().add(&quot;status-edit&quot;);</span>
+<span class="nc bnc" id="L663" title="All 2 branches missed.">        } else if (lnMode == EditMode.READY) {</span>
+<span class="nc" id="L664">            lblStatus.setText(poRecord.statusName(lsStatus));</span>
+<span class="nc bnc" id="L665" title="All 2 branches missed.">            lblStatus.getStyleClass().add(poRecord.isStatusActive(lsStatus) ? &quot;status-active&quot; : &quot;status-inactive&quot;);</span>
+        } else {
+<span class="nc" id="L667">            lblStatus.setText(&quot;&quot;);</span>
+        }
+<span class="nc bnc" id="L669" title="All 2 branches missed.">        lblStatus.setVisible(!lblStatus.getText().isEmpty());</span>
+<span class="nc" id="L670">        lblStatus.setManaged(lblStatus.isVisible());</span>
+        //the screen and the record, beside the status: &quot;Model · GK0126026&quot; (the tab only names the screen)
+<span class="nc bnc" id="L672" title="All 2 branches missed.">        String lsKey = lbLoaded ? poRecord.getText(poForm.getKeyColumn()) : &quot;&quot;;</span>
+<span class="nc bnc" id="L673" title="All 2 branches missed.">        lblRecord.setText(poForm.getTitle() + (lsKey.isEmpty() ? &quot;&quot; : &quot; · &quot; + lsKey));</span>
+
+<span class="nc bnc" id="L675" title="All 2 branches missed.">        boolean lbReady = lnMode == EditMode.READY;</span>
+<span class="nc bnc" id="L676" title="All 2 branches missed.">        show(btnNew, !lbEditing);</span>
+<span class="nc bnc" id="L677" title="All 2 branches missed.">        show(btnBrowse, !lbEditing);</span>
+<span class="nc bnc" id="L678" title="All 4 branches missed.">        show(btnUpdate, lbReady &amp;&amp; poRecord.canUpdate());</span>
+<span class="nc" id="L679">        show(btnSave, lbEditing);</span>
+<span class="nc" id="L680">        show(btnCancel, lbEditing);</span>
+<span class="nc bnc" id="L681" title="All 4 branches missed.">        show(btnActivate, lbReady &amp;&amp; poRecord.hasActivation());</span>
+<span class="nc bnc" id="L682" title="All 2 branches missed.">        setButtonText(btnActivate, Logical.YES.equals(lsStatus) ? &quot;Deactivate&quot; : &quot;Activate&quot;);</span>
+<span class="nc bnc" id="L683" title="All 2 branches missed.">        icon(btnActivate).setGlyphName(Logical.YES.equals(lsStatus) ? &quot;TOGGLE_OFF&quot; : &quot;TOGGLE_ON&quot;);</span>
+<span class="nc bnc" id="L684" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
+<span class="nc bnc" id="L685" title="All 4 branches missed.">            show(loEntry.getValue(), lbReady &amp;&amp; loEntry.getKey().isShown(poRecord));</span>
+<span class="nc" id="L686">        }</span>
+<span class="nc bnc" id="L687" title="All 4 branches missed.">        show(btnHistory, lbReady &amp;&amp; poRecord.hasHistory());</span>
+<span class="nc" id="L688">        showRelated(lbLoaded);</span>
+<span class="nc" id="L689">    }</span>
+
+    private void showRelated(boolean fbLoaded) {
+<span class="nc" id="L692">        RelatedList loList = null;</span>
+<span class="nc bnc" id="L693" title="All 2 branches missed.">        if (fbLoaded) {</span>
+            try {
+<span class="nc" id="L695">                loList = poRecord.relatedList();</span>
+<span class="nc" id="L696">            } catch (SQLException ex) {</span>
+<span class="nc" id="L697">                LOG.log(Level.WARNING, &quot;Unable to read the related list.&quot;, ex);</span>
+<span class="nc" id="L698">            }</span>
+        }
+<span class="nc bnc" id="L700" title="All 2 branches missed.">        relatedBox.setVisible(loList != null);</span>
+<span class="nc bnc" id="L701" title="All 2 branches missed.">        relatedBox.setManaged(loList != null);</span>
+<span class="nc bnc" id="L702" title="All 2 branches missed.">        if (loList == null) {</span>
+<span class="nc" id="L703">            tblRelated.getItems().clear();</span>
+<span class="nc" id="L704">            return;</span>
+        }
+<span class="nc" id="L706">        lblRelated.setText(loList.getTitle());</span>
+<span class="nc" id="L707">        List&lt;TableColumn&lt;List&lt;String&gt;, String&gt;&gt; laColumns = new ArrayList&lt;&gt;();</span>
+<span class="nc bnc" id="L708" title="All 2 branches missed.">        for (int lnCtr = 0; lnCtr &lt; loList.getHeaders().size(); lnCtr++) {</span>
+<span class="nc" id="L709">            final int lnIndex = lnCtr;</span>
+<span class="nc" id="L710">            TableColumn&lt;List&lt;String&gt;, String&gt; loColumn = new TableColumn&lt;&gt;(loList.getHeaders().get(lnCtr));</span>
+<span class="nc" id="L711">            loColumn.setCellValueFactory(c -&gt; new ReadOnlyStringWrapper(</span>
+<span class="nc bnc" id="L712" title="All 2 branches missed.">                    lnIndex &lt; c.getValue().size() ? nvl(c.getValue().get(lnIndex)) : &quot;&quot;));</span>
+<span class="nc" id="L713">            loColumn.setSortable(false);</span>
+<span class="nc" id="L714">            laColumns.add(loColumn);</span>
+        }
+<span class="nc" id="L716">        tblRelated.getColumns().setAll(laColumns);</span>
+<span class="nc" id="L717">        tblRelated.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);</span>
+<span class="nc" id="L718">        tblRelated.setPlaceholder(new Label(&quot;Nothing to show&quot;));</span>
+<span class="nc" id="L719">        tblRelated.setItems(FXCollections.observableArrayList(loList.getRows()));</span>
+<span class="nc" id="L720">    }</span>
+
+    private void show(Button foButton, boolean fbShow) {
+<span class="nc bnc" id="L723" title="All 4 branches missed.">        boolean lbShow = fbShow &amp;&amp; !paDenied.contains(foButton);</span>
+<span class="nc" id="L724">        foButton.setVisible(lbShow);</span>
+<span class="nc" id="L725">        foButton.setManaged(lbShow);</span>
+<span class="nc" id="L726">    }</span>
+
+    private void focusFirstField() {
+<span class="nc bnc" id="L729" title="All 2 branches missed.">        for (FormField loField : poForm.getFields()) {</span>
+<span class="nc bnc" id="L730" title="All 2 branches missed.">            if (isEditable(loField)) {</span>
+<span class="nc" id="L731">                paFields.get(loField.getColumn()).requestFocus();</span>
+<span class="nc" id="L732">                return;</span>
+            }
+<span class="nc" id="L734">        }</span>
+<span class="nc" id="L735">    }</span>
+
+    private boolean isEditing() {
+<span class="nc" id="L738">        int lnMode = poRecord.getEditMode();</span>
+<span class="nc bnc" id="L739" title="All 4 branches missed.">        return lnMode == EditMode.ADDNEW || lnMode == EditMode.UPDATE;</span>
+    }
+
+    private void onKey(KeyEvent e) {
+<span class="nc" id="L743">        Button loButton = null;</span>
+<span class="nc bnc" id="L744" title="All 4 branches missed.">        if (e.isShortcutDown() &amp;&amp; e.getCode() == KeyCode.N) {</span>
+<span class="nc" id="L745">            loButton = btnNew;</span>
+<span class="nc bnc" id="L746" title="All 4 branches missed.">        } else if (e.isShortcutDown() &amp;&amp; e.getCode() == KeyCode.O) {</span>
+<span class="nc" id="L747">            loButton = btnBrowse;</span>
+<span class="nc bnc" id="L748" title="All 4 branches missed.">        } else if (e.isShortcutDown() &amp;&amp; e.getCode() == KeyCode.E) {</span>
+<span class="nc" id="L749">            loButton = btnUpdate;</span>
+<span class="nc bnc" id="L750" title="All 4 branches missed.">        } else if (e.isShortcutDown() &amp;&amp; e.getCode() == KeyCode.S) {</span>
+<span class="nc" id="L751">            loButton = btnSave;</span>
+<span class="nc bnc" id="L752" title="All 4 branches missed.">        } else if (e.getCode() == KeyCode.ESCAPE &amp;&amp; isEditing()) {</span>
+<span class="nc" id="L753">            loButton = btnCancel;</span>
+        }
+<span class="nc bnc" id="L755" title="All 6 branches missed.">        if (loButton != null &amp;&amp; loButton.isVisible() &amp;&amp; !loButton.isDisabled()) {</span>
+<span class="nc" id="L756">            e.consume();</span>
+<span class="nc" id="L757">            loButton.fire();</span>
+        }
+<span class="nc" id="L759">    }</span>
+
+    // =====================================================================
+    // Helpers
+    // =====================================================================
+    private interface Call {
+
+        JSONObject run() throws Exception;
+    }
+
+    /** Runs a controller call; a failure becomes an error result (and is logged). */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    private JSONObject run(Call foCall) {
+        try {
+<span class="nc" id="L773">            JSONObject loJSON = foCall.run();</span>
+<span class="nc bnc" id="L774" title="All 2 branches missed.">            return loJSON == null ? new JSONObject() : loJSON;</span>
+<span class="nc" id="L775">        } catch (Exception ex) {</span>
+<span class="nc" id="L776">            LOG.log(Level.SEVERE, &quot;Parameter call failed.&quot;, ex);</span>
+            //a failed status change can leave a transaction open
+            try {
+<span class="nc bnc" id="L779" title="All 2 branches missed.">                if (poApp != null) {</span>
+<span class="nc" id="L780">                    poApp.rollbackTrans();</span>
+                }
+<span class="nc" id="L782">            } catch (Exception ex1) {</span>
+<span class="nc" id="L783">                LOG.log(Level.FINE, &quot;Rollback after a failure.&quot;, ex1);</span>
+<span class="nc" id="L784">            }</span>
+<span class="nc" id="L785">            JSONObject loJSON = new JSONObject();</span>
+<span class="nc" id="L786">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L787">            loJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>
+<span class="nc" id="L788">            return loJSON;</span>
+        }
+    }
+
+    /** True on success; else shows the message. */
+    private boolean check(JSONObject foJSON) {
+<span class="nc bnc" id="L794" title="All 4 branches missed.">        if (foJSON != null &amp;&amp; &quot;success&quot;.equals(foJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L795">            return true;</span>
+        }
+<span class="nc bnc" id="L797" title="All 4 branches missed.">        warn(foJSON == null || foJSON.get(&quot;message&quot;) == null ? &quot;Unable to continue.&quot; : (String) foJSON.get(&quot;message&quot;));</span>
+<span class="nc" id="L798">        return false;</span>
+    }
+
+    private void warn(String fsMessage) {
+<span class="nc bnc" id="L802" title="All 2 branches missed.">        ShowMessageFX.Warning(null, poForm == null ? &quot;Parameter&quot; : poForm.getTitle(), nvl(fsMessage));</span>
+<span class="nc" id="L803">    }</span>
+
+    /**
+     * Draws a footer button as icon, text and its shortcut in grey (&quot;Update
+     * Ctrl+E&quot;); the text stays in a label so it can change (Activate /
+     * Deactivate).
+     */
+    private static void hint(Button foButton, String fsShortcut) {
+<span class="nc" id="L811">        Label loText = new Label(foButton.getText());</span>
+<span class="nc" id="L812">        loText.getStyleClass().add(&quot;button-text&quot;);</span>
+<span class="nc" id="L813">        HBox loBox = new HBox(7);</span>
+<span class="nc" id="L814">        loBox.setAlignment(Pos.CENTER_LEFT);</span>
+<span class="nc bnc" id="L815" title="All 2 branches missed.">        if (foButton.getGraphic() != null) {</span>
+<span class="nc" id="L816">            loBox.getChildren().add(foButton.getGraphic());</span>
+        }
+<span class="nc" id="L818">        loBox.getChildren().add(loText);</span>
+<span class="nc bnc" id="L819" title="All 2 branches missed.">        if (fsShortcut != null) {</span>
+<span class="nc" id="L820">            Label loKey = new Label(fsShortcut);</span>
+<span class="nc" id="L821">            loKey.getStyleClass().add(&quot;key-hint&quot;);</span>
+<span class="nc" id="L822">            loBox.getChildren().add(loKey);</span>
+<span class="nc" id="L823">            foButton.setTooltip(new Tooltip(foButton.getText() + &quot; (&quot; + fsShortcut + &quot;)&quot;));</span>
+        }
+<span class="nc" id="L825">        foButton.setUserData(loText);</span>
+<span class="nc" id="L826">        foButton.setGraphic(loBox);</span>
+<span class="nc" id="L827">        foButton.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);</span>
+<span class="nc" id="L828">    }</span>
+
+    private static void setButtonText(Button foButton, String fsText) {
+<span class="nc" id="L831">        foButton.setText(fsText);</span>
+<span class="nc bnc" id="L832" title="All 2 branches missed.">        if (foButton.getUserData() instanceof Label) {</span>
+<span class="nc" id="L833">            ((Label) foButton.getUserData()).setText(fsText);</span>
+        }
+<span class="nc" id="L835">    }</span>
+
+    private static FontAwesomeIconView icon(Button foButton) {
+<span class="nc" id="L838">        return (FontAwesomeIconView) ((HBox) foButton.getGraphic()).getChildren().get(0);</span>
+    }
+
+    private static String nvl(String fsValue) {
+<span class="nc bnc" id="L842" title="All 2 branches missed.">        return fsValue == null ? &quot;&quot; : fsValue;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

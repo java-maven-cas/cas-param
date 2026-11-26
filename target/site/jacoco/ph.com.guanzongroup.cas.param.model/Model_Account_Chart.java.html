@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Account_Chart.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Account_Chart.java</span></div><h1>Model_Account_Chart.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+
+/**
+ * Model class for Account Chart.
+ *
+ * This class represents the Account Chart entity used in the cashflow module.
+ * It provides getter and setter methods for all fields and handles related
+ * entity loading such as General Ledger, Parent Account, and Industry.
+ *
+ * It extends the base {@link Model} class and follows the standard lifecycle
+ * including initialization, value setting, and record retrieval.
+ *
+ * Relationships:
+ * - {@link Model_Transaction_Account_Chart} (General Ledger)
+ * - {@link Model_Account_ChartX} (Parent Account)
+ * - {@link Model_Industry} (Industry)
+ *
+ * Fields managed include:
+ * - Account Code
+ * - Description
+ * - Parent Account
+ * - Account Type
+ * - Balance Type
+ * - Nature
+ * - Remarks
+ * - Cash Indicator
+ * - GL Code
+ * - Industry Code
+ * - Record Status
+ * - Audit Information (Modified By / Date)
+ *
+ * @author Teejei De Celis
+ * @since 2026-03-28
+ */
+<span class="nc" id="L46">public class Model_Account_Chart extends Model {</span>
+
+    /** General Ledger model reference */
+    Model_Transaction_Account_Chart poGL;
+
+    /** Industry model reference */
+    Model_Industry poIndustry;
+
+    /** Parent Account model reference */
+    Model_Account_ChartX poAccountParent;
+    protected Object oldID;
+    protected Object oldID2;
+    protected Object oldID3;
+    protected Object oldID4;
+    protected Object oldID5;
+    /**
+     * Initializes the model.
+     *
+     * Loads metadata, initializes the row set, assigns default values,
+     * and prepares related models.
+     */
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L70">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L72">            poEntity.last();</span>
+<span class="nc" id="L73">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L75">            MiscUtil.initRowSet(poEntity);</span>
+
+            // assign default values
+<span class="nc" id="L78">            poEntity.updateString(&quot;cRecdStat&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L79">            poEntity.updateNull(&quot;sContraTo&quot;);</span>
+<span class="nc" id="L80">            poEntity.updateString(&quot;sParentCd&quot;, &quot;&quot;);</span>
+            // end - assign default values
+
+<span class="nc" id="L83">            poEntity.insertRow();</span>
+<span class="nc" id="L84">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L86">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L88">            ID = &quot;sAcctCode&quot;;</span>
+<span class="nc" id="L89">            ID2 = &quot;sParentCd&quot;;</span>
+<span class="nc" id="L90">            ID3 = &quot;sIndstCde&quot;;</span>
+<span class="nc" id="L91">            oldID = null;</span>
+<span class="nc" id="L92">            oldID2 = null;</span>
+<span class="nc" id="L93">            oldID3 = null;</span>
+<span class="nc" id="L94">            oldID4 = null;</span>
+<span class="nc" id="L95">            oldID5 = null;</span>
+<span class="nc" id="L96">            poGL = new ParamModels(poGRider).TransactionAccountChart();</span>
+<span class="nc" id="L97">            poAccountParent = new ParamModels(poGRider).AccountChartX();</span>
+
+<span class="nc" id="L99">            poIndustry = new ParamModels(poGRider).Industry();</span>
+
+<span class="nc" id="L101">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L102">        } catch (SQLException e) {</span>
+<span class="nc" id="L103">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L104">            System.exit(1);</span>
+<span class="nc" id="L105">        }</span>
+<span class="nc" id="L106">    }</span>
+
+    /**
+     * Sets the account code.
+     *
+     * @param accountCode account code
+     * @return result JSON object
+     */
+    public JSONObject setAccountCode(String accountCode) {
+<span class="nc" id="L115">        return setValue(&quot;sAcctCode&quot;, accountCode);</span>
+    }
+
+    /**
+     * Retrieves the account code.
+     *
+     * @return account code
+     */
+    public String getAccountCode() {
+<span class="nc" id="L124">        return (String) getValue(&quot;sAcctCode&quot;);</span>
+    }
+
+    /**
+     * Sets the account description.
+     *
+     * @param description account description
+     * @return result JSON object
+     */
+    public JSONObject setDescription(String description) {
+<span class="nc" id="L134">        return setValue(&quot;sDescript&quot;, description);</span>
+    }
+
+    /**
+     * Retrieves the account description.
+     *
+     * @return account description
+     */
+    public String getDescription() {
+<span class="nc" id="L143">        return (String) getValue(&quot;sDescript&quot;);</span>
+    }
+
+    /**
+     * Sets the parent account code.
+     *
+     * @param accountCode parent account code
+     * @return result JSON object
+     */
+    public JSONObject setParentAccountCode(String accountCode) {
+<span class="nc" id="L153">        return setValue(&quot;sParentCd&quot;, accountCode);</span>
+    }
+
+    /**
+     * Retrieves the parent account code.
+     *
+     * @return parent account code
+     */
+    public String getParentAccountCode() {
+<span class="nc" id="L162">        return (String) getValue(&quot;sParentCd&quot;);</span>
+    }
+
+    /**
+     * Sets the account type.
+     *
+     * @param accountType account type
+     * @return result JSON object
+     */
+    public JSONObject setAccountType(String accountType) {
+<span class="nc" id="L172">        return setValue(&quot;cAcctType&quot;, accountType);</span>
+    }
+
+    /**
+     * Retrieves the account type.
+     *
+     * @return account type
+     */
+    public String getAccountType() {
+<span class="nc" id="L181">        return (String) getValue(&quot;cAcctType&quot;);</span>
+    }
+
+    /**
+     * Sets the balance type.
+     *
+     * @param balanceType balance type
+     * @return result JSON object
+     */
+    public JSONObject setBalanceType(String balanceType) {
+<span class="nc" id="L191">        return setValue(&quot;cBalTypex&quot;, balanceType);</span>
+    }
+
+    /**
+     * Retrieves the balance type.
+     *
+     * @return balance type
+     */
+    public String getBalanceType() {
+<span class="nc" id="L200">        return (String) getValue(&quot;cBalTypex&quot;);</span>
+    }
+
+    /**
+     * Sets the contra account reference.
+     *
+     * @param contraTo contra account code
+     * @return result JSON object
+     */
+    public JSONObject setContraTo(String contraTo) {
+<span class="nc" id="L210">        return setValue(&quot;sContraTo&quot;, contraTo);</span>
+    }
+
+    /**
+     * Retrieves the contra account reference.
+     *
+     * @return contra account code
+     */
+    public String getContraTo() {
+<span class="nc" id="L219">        return (String) getValue(&quot;sContraTo&quot;);</span>
+    }
+
+    /**
+     * Sets the nature of the account.
+     *
+     * @param nature account nature
+     * @return result JSON object
+     */
+    public JSONObject setNature(String nature) {
+<span class="nc" id="L229">        return setValue(&quot;cNaturexx&quot;, nature);</span>
+    }
+
+    /**
+     * Retrieves the nature of the account.
+     *
+     * @return account nature
+     */
+    public String getNature() {
+<span class="nc" id="L238">        return (String) getValue(&quot;cNaturexx&quot;);</span>
+    }
+
+    /**
+     * Sets remarks.
+     *
+     * @param remarks remarks text
+     * @return result JSON object
+     */
+    public JSONObject setRemarks(String remarks) {
+<span class="nc" id="L248">        return setValue(&quot;sRemarksx&quot;, remarks);</span>
+    }
+
+    /**
+     * Retrieves remarks.
+     *
+     * @return remarks text
+     */
+    public String getRemarks() {
+<span class="nc" id="L257">        return (String) getValue(&quot;sRemarksx&quot;);</span>
+    }
+
+    /**
+     * Sets whether the account is a cash account.
+     *
+     * @param iscash true if cash account, false otherwise
+     * @return result JSON object
+     */
+    public JSONObject isCash(boolean iscash) {
+<span class="nc bnc" id="L267" title="All 2 branches missed.">        return setValue(&quot;cIsCashxx&quot;, iscash ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    /**
+     * Checks if the account is a cash account.
+     *
+     * @return true if cash account, false otherwise
+     */
+    public boolean isCash() {
+<span class="nc" id="L276">        Object value = getValue(&quot;cIsCashxx&quot;);</span>
+<span class="nc" id="L277">        return &quot;1&quot;.equals(String.valueOf(value));</span>
+    }
+
+    /**
+     * Sets the General Ledger code.
+     *
+     * @param glCode GL code
+     * @return result JSON object
+     */
+    public JSONObject setGLCode(String glCode) {
+<span class="nc" id="L287">        return setValue(&quot;sGLCodexx&quot;, glCode);</span>
+    }
+
+    /**
+     * Retrieves the General Ledger code.
+     *
+     * @return GL code
+     */
+    public String getGLCode() {
+<span class="nc" id="L296">        return (String) getValue(&quot;sGLCodexx&quot;);</span>
+    }
+
+    /**
+     * Sets the industry ID.
+     *
+     * @param industryId industry code
+     * @return result JSON object
+     */
+    public JSONObject setIndustryId(String industryId) {
+<span class="nc" id="L306">        return setValue(&quot;sIndstCde&quot;, industryId);</span>
+    }
+
+    /**
+     * Retrieves the industry ID.
+     *
+     * @return industry code
+     */
+    public String getIndustryId() {
+<span class="nc" id="L315">        return (String) getValue(&quot;sIndstCde&quot;);</span>
+    }
+
+    /**
+     * Sets the record status.
+     *
+     * @param recordStatus status code
+     * @return result JSON object
+     */
+    public JSONObject setRecordStatus(String recordStatus) {
+<span class="nc" id="L325">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    /**
+     * Retrieves the record status.
+     *
+     * @return record status
+     */
+    public String getRecordStatus() {
+<span class="nc" id="L334">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    /**
+     * Sets the modifying user ID.
+     *
+     * @param modifyingId user ID
+     * @return result JSON object
+     */
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L344">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    /**
+     * Retrieves the modifying user ID.
+     *
+     * @return user ID
+     */
+    public String getModifyingId() {
+<span class="nc" id="L353">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    /**
+     * Sets the modified date.
+     *
+     * @param modifiedDate modification date
+     * @return result JSON object
+     */
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L363">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    /**
+     * Retrieves the modified date.
+     *
+     * @return modification date
+     */
+    public Date getModifiedDate() {
+<span class="nc" id="L372">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    /**
+     * Retrieves the next account code.
+     *
+     * @return next code (currently not implemented)
+     */
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L382">        return &quot;&quot;;</span>
+    }
+
+    /**
+     * Retrieves the related General Ledger record.
+     *
+     * @return Model_Transaction_Account_Chart instance
+     * @throws SQLException if database error occurs
+     * @throws GuanzonException if business logic fails
+     */
+    public Model_Transaction_Account_Chart General_Ledger() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L393" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sGLCodexx&quot;))) {</span>
+<span class="nc bnc" id="L394" title="All 2 branches missed.">            if (poGL.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L395" title="All 2 branches missed.">                    &amp;&amp; poGL.getGLCode().equals((String) getValue(&quot;sGLCodexx&quot;))) {</span>
+<span class="nc" id="L396">                return poGL;</span>
+            } else {
+<span class="nc" id="L398">                poJSON = poGL.openRecord((String) getValue(&quot;sGLCodexx&quot;));</span>
+
+<span class="nc bnc" id="L400" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L401">                    return poGL;</span>
+                } else {
+<span class="nc" id="L403">                    poGL.initialize();</span>
+<span class="nc" id="L404">                    return poGL;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L408">            poGL.initialize();</span>
+<span class="nc" id="L409">            return poGL;</span>
+        }
+    }
+
+    /**
+     * Retrieves the parent account chart record.
+     *
+     * @return Model_Account_ChartX instance
+     * @throws SQLException if database error occurs
+     * @throws GuanzonException if business logic fails
+     */
+    public Model_Account_ChartX ParentAccountChart() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L421" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sParentCd&quot;))) {</span>
+<span class="nc bnc" id="L422" title="All 2 branches missed.">            if (poAccountParent.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L423" title="All 2 branches missed.">                    &amp;&amp; poAccountParent.getAccountCode().equals((String) getValue(&quot;sParentCd&quot;))) {</span>
+<span class="nc" id="L424">                return poAccountParent;</span>
+            } else {
+<span class="nc" id="L426">                poJSON = poAccountParent.openRecord((String) getValue(&quot;sParentCd&quot;));</span>
+
+<span class="nc bnc" id="L428" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L429">                    return poAccountParent;</span>
+                } else {
+<span class="nc" id="L431">                    poAccountParent.initialize();</span>
+<span class="nc" id="L432">                    return poAccountParent;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L436">            poAccountParent.initialize();</span>
+<span class="nc" id="L437">            return poAccountParent;</span>
+        }
+    }
+
+    /**
+     * Retrieves the related industry record.
+     *
+     * @return Model_Industry instance
+     * @throws SQLException if database error occurs
+     * @throws GuanzonException if business logic fails
+     */
+    public Model_Industry Industry() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L449" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sIndstCde&quot;))) {</span>
+<span class="nc bnc" id="L450" title="All 2 branches missed.">            if (poIndustry.getEditMode() == EditMode.READY</span>
+<span class="nc bnc" id="L451" title="All 2 branches missed.">                    &amp;&amp; poIndustry.getIndustryId().equals((String) getValue(&quot;sIndstCde&quot;))) {</span>
+<span class="nc" id="L452">                return poIndustry;</span>
+            } else {
+<span class="nc" id="L454">                poJSON = poIndustry.openRecord((String) getValue(&quot;sIndstCde&quot;));</span>
+
+<span class="nc bnc" id="L456" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L457">                    return poIndustry;</span>
+                } else {
+<span class="nc" id="L459">                    poIndustry.initialize();</span>
+<span class="nc" id="L460">                    return poIndustry;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L464">            poIndustry.initialize();</span>
+<span class="nc" id="L465">            return poIndustry;</span>
+        }
+    }
+    @Override
+    public JSONObject saveRecord() throws SQLException, GuanzonException {
+<span class="nc" id="L470">        this.poJSON = new JSONObject();</span>
+<span class="nc bnc" id="L471" title="All 4 branches missed.">        if (this.pnEditMode != 0 &amp;&amp; this.pnEditMode != 2) {</span>
+<span class="nc" id="L472">            this.poJSON = new JSONObject();</span>
+<span class="nc" id="L473">            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L474">            this.poJSON.put(&quot;message&quot;, &quot;Invalid update mode. Unable to save record.&quot;);</span>
+<span class="nc" id="L475">            return this.poJSON;</span>
+        } else {
+<span class="nc bnc" id="L477" title="All 2 branches missed.">            if (this.pnEditMode == 0) {</span>
+<span class="nc bnc" id="L478" title="All 2 branches missed.">                if (!this.getNextCode().isEmpty()) {</span>
+<span class="nc" id="L479">                    this.setValue(this.ID, this.getNextCode());</span>
+                }
+
+<span class="nc" id="L482">                String lsSQL = MiscUtil.makeSQL(this);</span>
+<span class="nc bnc" id="L483" title="All 2 branches missed.">                if (!lsSQL.isEmpty()) {</span>
+<span class="nc bnc" id="L484" title="All 2 branches missed.">                    if (this.poGRider.executeQuery(lsSQL, this.getTable(), this.poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;) &gt; 0L) {</span>
+<span class="nc" id="L485">                        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L486">                        this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L487">                        this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);</span>
+                    } else {
+<span class="nc" id="L489">                        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L490">                        this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L491">                        this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());</span>
+                    }
+                } else {
+<span class="nc" id="L494">                    this.poJSON = new JSONObject();</span>
+<span class="nc" id="L495">                    this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L496">                    this.poJSON.put(&quot;message&quot;, &quot;No record to save.&quot;);</span>
+                }
+<span class="nc" id="L498">            } else {</span>
+<span class="nc" id="L499">                Model_Account_Chart loOldEntity = new Model_Account_Chart();</span>
+<span class="nc" id="L500">                loOldEntity.setApplicationDriver(this.poGRider);</span>
+<span class="nc" id="L501">                loOldEntity.setXML(this.XML);</span>
+<span class="nc" id="L502">                loOldEntity.setTableName(this.TABLE);</span>
+<span class="nc" id="L503">                loOldEntity.initialize();</span>
+<span class="nc bnc" id="L504" title="All 2 branches missed.">                if (!this.ID5.isEmpty()) {</span>
+
+<span class="nc" id="L506">                    loOldEntity.ID5 = this.ID5;</span>
+<span class="nc" id="L507">                    loOldEntity.ID4 = this.ID4;</span>
+<span class="nc" id="L508">                    loOldEntity.ID3 = this.ID3;</span>
+<span class="nc" id="L509">                    loOldEntity.ID2 = this.ID2;</span>
+<span class="nc" id="L510">                    loOldEntity.ID  = this.ID;</span>
+
+<span class="nc" id="L512">                    this.poJSON = loOldEntity.openRecord(</span>
+                            (String) oldID,
+                            oldID2,
+                            oldID3,
+                            oldID4,
+                            oldID5);
+
+<span class="nc bnc" id="L519" title="All 2 branches missed.">                } else if (!this.ID4.isEmpty()) {</span>
+
+<span class="nc" id="L521">                    loOldEntity.ID4 = this.ID4;</span>
+<span class="nc" id="L522">                    loOldEntity.ID3 = this.ID3;</span>
+<span class="nc" id="L523">                    loOldEntity.ID2 = this.ID2;</span>
+<span class="nc" id="L524">                    loOldEntity.ID  = this.ID;</span>
+
+<span class="nc" id="L526">                    this.poJSON = loOldEntity.openRecord(</span>
+                            (String) oldID,
+                            oldID2,
+                            oldID3,
+                            oldID4);
+
+<span class="nc bnc" id="L532" title="All 2 branches missed.">                } else if (!this.ID3.isEmpty()) {</span>
+
+<span class="nc" id="L534">                    loOldEntity.ID3 = this.ID3;</span>
+<span class="nc" id="L535">                    loOldEntity.ID2 = this.ID2;</span>
+<span class="nc" id="L536">                    loOldEntity.ID  = this.ID;</span>
+
+<span class="nc" id="L538">                    this.poJSON = loOldEntity.openRecord(</span>
+                            (String) oldID,
+                            oldID2,
+                            oldID3);
+
+<span class="nc bnc" id="L543" title="All 2 branches missed.">                } else if (!this.ID2.isEmpty()) {</span>
+
+<span class="nc" id="L545">                    loOldEntity.ID2 = this.ID2;</span>
+<span class="nc" id="L546">                    loOldEntity.ID  = this.ID;</span>
+
+<span class="nc" id="L548">                    this.poJSON = loOldEntity.openRecord(</span>
+                            (String) oldID,
+                            oldID2);
+
+                } else {
+
+<span class="nc" id="L554">                    loOldEntity.ID = this.ID;</span>
+
+<span class="nc" id="L556">                    this.poJSON = loOldEntity.openRecord(</span>
+                            (String) oldID);
+                }
+
+<span class="nc bnc" id="L560" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String)this.poJSON.get(&quot;result&quot;))) {</span>
+                    String lsSQL;
+<span class="nc bnc" id="L562" title="All 2 branches missed.">                    if (this.ID2.isEmpty()) {</span>
+
+<span class="nc" id="L564">                        lsSQL = MiscUtil.makeSQL(</span>
+                                this,
+                                loOldEntity,
+<span class="nc" id="L567">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID));</span>
+
+<span class="nc bnc" id="L569" title="All 2 branches missed.">                    } else if (this.ID3.isEmpty()) {</span>
+
+<span class="nc" id="L571">                        lsSQL = MiscUtil.makeSQL(</span>
+                                this,
+                                loOldEntity,
+<span class="nc" id="L574">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L576">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2));</span>
+
+<span class="nc bnc" id="L578" title="All 2 branches missed.">                    } else if (this.ID4.isEmpty()) {</span>
+
+<span class="nc" id="L580">                        lsSQL = MiscUtil.makeSQL(</span>
+                                this,
+                                loOldEntity,
+<span class="nc" id="L583">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L585">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L587">                                        + this.ID3 + &quot; = &quot; + SQLUtil.toSQL(oldID3));</span>
+
+<span class="nc bnc" id="L589" title="All 2 branches missed.">                    } else if (this.ID5.isEmpty()) {</span>
+
+<span class="nc" id="L591">                        lsSQL = MiscUtil.makeSQL(</span>
+                                this,
+                                loOldEntity,
+<span class="nc" id="L594">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L596">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L598">                                        + this.ID3 + &quot; = &quot; + SQLUtil.toSQL(oldID3)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L600">                                        + this.ID4 + &quot; = &quot; + SQLUtil.toSQL(oldID4));</span>
+
+                    } else {
+
+<span class="nc" id="L604">                        lsSQL = MiscUtil.makeSQL(</span>
+                                this,
+                                loOldEntity,
+<span class="nc" id="L607">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L609">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L611">                                        + this.ID3 + &quot; = &quot; + SQLUtil.toSQL(oldID3)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L613">                                        + this.ID4 + &quot; = &quot; + SQLUtil.toSQL(oldID4)</span>
+                                        + &quot; AND &quot;
+<span class="nc" id="L615">                                        + this.ID5 + &quot; = &quot; + SQLUtil.toSQL(oldID5));</span>
+                    }
+
+<span class="nc bnc" id="L618" title="All 2 branches missed.">                    if (!lsSQL.isEmpty()) {</span>
+<span class="nc bnc" id="L619" title="All 2 branches missed.">                        if (this.poGRider.executeQuery(lsSQL, this.getTable(), this.poGRider.getBranchCode(), &quot;&quot;, &quot;&quot;) &gt; 0L) {</span>
+<span class="nc" id="L620">                            this.poJSON = new JSONObject();</span>
+<span class="nc" id="L621">                            this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L622">                            this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);</span>
+                        } else {
+<span class="nc" id="L624">                            this.poJSON = new JSONObject();</span>
+<span class="nc" id="L625">                            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L626">                            this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());</span>
+                        }
+                    } else {
+<span class="nc" id="L629">                        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L630">                        this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L631">                        this.poJSON.put(&quot;message&quot;, &quot;No updates has been made.&quot;);</span>
+                    }
+<span class="nc" id="L633">                } else {</span>
+<span class="nc" id="L634">                    this.poJSON = new JSONObject();</span>
+<span class="nc" id="L635">                    this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L636">                    this.poJSON.put(&quot;message&quot;, &quot;Record discrepancy. Unable to save record.&quot;);</span>
+                }
+            }
+
+<span class="nc" id="L640">            return this.poJSON;</span>
+        }
+    }
+
+    protected void storeOriginalKeys() {
+<span class="nc" id="L645">        oldID = getValue(ID);</span>
+
+<span class="nc bnc" id="L647" title="All 2 branches missed.">        if (!ID2.isEmpty()) {</span>
+<span class="nc" id="L648">            oldID2 = getValue(ID2);</span>
+        }
+
+<span class="nc bnc" id="L651" title="All 2 branches missed.">        if (!ID3.isEmpty()) {</span>
+<span class="nc" id="L652">            oldID3 = getValue(ID3);</span>
+        }
+
+<span class="nc bnc" id="L655" title="All 2 branches missed.">        if (!ID4.isEmpty()) {</span>
+<span class="nc" id="L656">            oldID4 = getValue(ID4);</span>
+        }
+
+<span class="nc bnc" id="L659" title="All 2 branches missed.">        if (!ID5.isEmpty()) {</span>
+<span class="nc" id="L660">            oldID5 = getValue(ID5);</span>
+        }
+<span class="nc" id="L662">    }</span>
+
+    public JSONObject openRecord(String id,String id1,String id2) throws SQLException, GuanzonException {
+<span class="nc" id="L665">        this.poJSON = new JSONObject();</span>
+<span class="nc" id="L666">        String lsSQL = MiscUtil.makeSelect(this);</span>
+<span class="nc" id="L667">        lsSQL = MiscUtil.addCondition(lsSQL,</span>
+<span class="nc" id="L668">                this.ID + &quot; = &quot; + SQLUtil.toSQL(id)</span>
+<span class="nc" id="L669">                        + &quot; AND &quot; + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(id1)</span>
+<span class="nc" id="L670">                        + &quot; AND &quot; + this.ID3 + &quot; = &quot; + SQLUtil.toSQL(id2));</span>
+<span class="nc" id="L671">        ResultSet loRS = this.poGRider.executeQuery(lsSQL);</span>
+
+        try {
+<span class="nc bnc" id="L674" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc bnc" id="L675" title="All 2 branches missed.">                for(int lnCtr = 1; lnCtr &lt;= loRS.getMetaData().getColumnCount(); ++lnCtr) {</span>
+<span class="nc" id="L676">                    this.setValue(lnCtr, loRS.getObject(lnCtr));</span>
+                }
+
+<span class="nc" id="L679">                MiscUtil.close(loRS);</span>
+<span class="nc" id="L680">                this.storeOriginalKeys();</span>
+<span class="nc" id="L681">                this.pnEditMode = 1;</span>
+<span class="nc" id="L682">                this.poJSON = new JSONObject();</span>
+<span class="nc" id="L683">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L684">                this.poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
+            } else {
+<span class="nc" id="L686">                this.poJSON = new JSONObject();</span>
+<span class="nc" id="L687">                this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L688">                this.poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
+            }
+<span class="nc" id="L690">        } catch (SQLException e) {</span>
+<span class="nc" id="L691">            this.logError(this.getCurrentMethodName() + &quot;»&quot; + e.getMessage());</span>
+<span class="nc" id="L692">            this.poJSON = new JSONObject();</span>
+<span class="nc" id="L693">            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L694">            this.poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L695">        }</span>
+
+<span class="nc" id="L697">        return this.poJSON;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

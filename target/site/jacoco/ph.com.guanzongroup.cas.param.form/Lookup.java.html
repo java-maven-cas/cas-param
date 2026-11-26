@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Lookup.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.form</a> &gt; <span class="el_source">Lookup.java</span></div><h1>Lookup.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.form;
+
+/**
+ * A lookup field's search: the table it picks from, its code and name
+ * columns, and the search dialog's SQL and columns (ShowDialogFX.Search).
+ */
+public final class Lookup {
+
+    private final String table;
+    private final String codeColumn;
+    private final String nameColumn;
+    private final String headers;
+    private final String condition;
+
+<span class="fc" id="L15">    private Lookup(String fsTable, String fsCodeColumn, String fsNameColumn, String fsHeaders, String fsCondition) {</span>
+<span class="fc" id="L16">        table = fsTable;</span>
+<span class="fc" id="L17">        codeColumn = fsCodeColumn;</span>
+<span class="fc" id="L18">        nameColumn = fsNameColumn;</span>
+<span class="fc" id="L19">        headers = fsHeaders;</span>
+<span class="fc" id="L20">        condition = fsCondition;</span>
+<span class="fc" id="L21">    }</span>
+
+    /**
+     * Active rows of a table, searched by name; headers like &quot;ID»Name&quot;.
+     * The search SQL is &quot;SELECT code, name FROM table WHERE cRecdStat = '1'&quot;.
+     */
+    public static Lookup of(String fsTable, String fsCodeColumn, String fsNameColumn, String fsHeaders) {
+<span class="fc" id="L28">        return new Lookup(fsTable, fsCodeColumn, fsNameColumn, fsHeaders, null);</span>
+    }
+
+    /** The same lookup, only rows matching an extra condition (&quot;sMainModl = ''&quot;). */
+    public Lookup where(String fsCondition) {
+<span class="fc" id="L33">        return new Lookup(table, codeColumn, nameColumn, headers, fsCondition);</span>
+    }
+
+    public String getTable() {
+<span class="fc" id="L37">        return table;</span>
+    }
+
+    public String getCodeColumn() {
+<span class="nc" id="L41">        return codeColumn;</span>
+    }
+
+    public String getNameColumn() {
+<span class="nc" id="L45">        return nameColumn;</span>
+    }
+
+    /** The fixed extra condition; null when none. */
+    public String getCondition() {
+<span class="nc" id="L50">        return condition;</span>
+    }
+
+    public String getSearchSql() {
+<span class="fc" id="L54">        return getSearchSql(null);</span>
+    }
+
+    /** The search SQL with one more condition (from the record, e.g. its industry); null or &quot;&quot; for none. */
+    public String getSearchSql(String fsMoreCondition) {
+<span class="fc" id="L59">        StringBuilder loSQL = new StringBuilder(&quot;SELECT &quot;).append(codeColumn).append(&quot;, &quot;).append(nameColumn)</span>
+<span class="fc" id="L60">                .append(&quot; FROM &quot;).append(table).append(&quot; WHERE cRecdStat = '1'&quot;);</span>
+<span class="pc bpc" id="L61" title="1 of 4 branches missed.">        if (condition != null &amp;&amp; !condition.isEmpty()) {</span>
+<span class="fc" id="L62">            loSQL.append(&quot; AND (&quot;).append(condition).append(&quot;)&quot;);</span>
+        }
+<span class="fc bfc" id="L64" title="All 4 branches covered.">        if (fsMoreCondition != null &amp;&amp; !fsMoreCondition.isEmpty()) {</span>
+<span class="fc" id="L65">            loSQL.append(&quot; AND (&quot;).append(fsMoreCondition).append(&quot;)&quot;);</span>
+        }
+<span class="fc" id="L67">        return loSQL.toString();</span>
+    }
+
+    /** Search dialog headers (&quot;ID»Name&quot;). */
+    public String getHeaders() {
+<span class="nc" id="L72">        return headers;</span>
+    }
+
+    /** Search dialog columns and criteria (&quot;code»name&quot;). */
+    public String getColumns() {
+<span class="fc" id="L77">        return codeColumn + &quot;»&quot; + nameColumn;</span>
+    }
+
+    /** SQL reading the name of one code, for showing a loaded record. */
+    public String nameSql(String fsQuotedCode) {
+<span class="fc" id="L82">        return &quot;SELECT &quot; + nameColumn + &quot; FROM &quot; + table + &quot; WHERE &quot; + codeColumn + &quot; = &quot; + fsQuotedCode;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

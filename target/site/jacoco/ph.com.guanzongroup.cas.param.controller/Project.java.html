@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Project.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">Project.java</span></div><h1>Project.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.ParamAction;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Project;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/**
+ * Project (the PO's reference / project title), as cas-parameter's Project.
+ *
+ * &lt;ul&gt;
+ * &lt;li&gt;Only users of the department in the system property
+ * &quot;allowed.department&quot; (Engineering Services) may save or change it.&lt;/li&gt;
+ * &lt;li&gt;Statuses: open, confirmed, cancelled, void. An open project can be
+ * updated, confirmed or voided; a confirmed one cancelled. Saving offers to
+ * confirm. Every change keeps a status history.&lt;/li&gt;
+ * &lt;li&gt;Project has no automatic number: the code is typed when adding.&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L25">public class Project extends ParamRecord {</span>
+
+    public static final String OPEN = &quot;0&quot;;
+    public static final String CONFIRMED = &quot;1&quot;;
+    public static final String CANCELLED = &quot;3&quot;;
+    public static final String VOID = &quot;4&quot;;
+
+<span class="fc" id="L32">    private static final ParamForm FORM = ParamForm.of(&quot;Project&quot;, &quot;sProjCode&quot;, &quot;sProjDesc&quot;)</span>
+<span class="fc" id="L33">            .search(&quot;Project ID»Description»Status&quot;, &quot;sProjCode»sProjDesc»cRecdStat&quot;, &quot;a.sProjCode»a.sProjDesc»a.cRecdStat&quot;)</span>
+<span class="fc" id="L34">            .field(FormField.text(&quot;sProjCode&quot;, &quot;Project code&quot;).newOnly().required(&quot;Project Code must not be empty.&quot;))</span>
+<span class="fc" id="L35">            .field(FormField.text(&quot;sProjDesc&quot;, &quot;Description&quot;).required(&quot;Project Description must not be empty.&quot;));</span>
+
+<span class="fc" id="L37">    private static final ParamAction CONFIRM = ParamAction.of(&quot;CONFIRM&quot;, &quot;Confirm&quot;, &quot;CHECK&quot;, &quot;Confirm this project?&quot;,</span>
+<span class="pc" id="L38">            r -&gt; OPEN.equals(r.getStatus()), r -&gt; ((Project) r).confirm());</span>
+
+    @Override
+    public ParamForm form() {
+<span class="fc" id="L42">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Project createModel() {
+<span class="nc" id="L47">        return new ParamModels(poGRider).Project();</span>
+    }
+
+    @Override
+    public Model_Project getModel() {
+<span class="nc" id="L52">        return (Model_Project) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L57">        return &quot;SELECT a.sProjCode, a.sProjDesc, a.cRecdStat, a.sModified, a.dModified FROM Project a&quot;;</span>
+    }
+
+    @Override
+    public String browseStatus() {
+<span class="fc" id="L62">        return &quot;0134&quot;;</span>
+    }
+
+    @Override
+    protected int saveLevel() {
+<span class="fc" id="L67">        return 0;</span>
+    }
+
+    /** Only the department named by &quot;allowed.department&quot; may save. */
+    @Override
+    public JSONObject isEntryOkay() throws SQLException {
+<span class="fc" id="L73">        String lsAllowed = System.getProperty(&quot;allowed.department&quot;);</span>
+<span class="pc bpc" id="L74" title="1 of 4 branches missed.">        if (lsAllowed == null || !lsAllowed.equals(poGRider.getDepartment())) {</span>
+<span class="fc" id="L75">            return error(&quot;You do not have permission to save this record.&quot;</span>
+                    + &quot;\nOnly users from the Engineering Services department are allowed.&quot;);
+        }
+<span class="fc" id="L78">        return super.isEntryOkay();</span>
+    }
+
+    public JSONObject confirm() throws Exception {
+<span class="nc" id="L82">        return changeStatus(CONFIRMED, &quot;Record was already confirmed.&quot;, &quot;Record successfully confirmed.&quot;);</span>
+    }
+
+    public JSONObject cancel() throws Exception {
+<span class="nc" id="L86">        return changeStatus(CANCELLED, &quot;Record was already cancelled.&quot;, &quot;Record successfully cancelled.&quot;);</span>
+    }
+
+    public JSONObject voidRecord() throws Exception {
+<span class="nc" id="L90">        return changeStatus(VOID, &quot;Record was already voided.&quot;, &quot;Record successfully voided.&quot;);</span>
+    }
+
+    @Override
+    public boolean hasActivation() {
+<span class="nc" id="L95">        return false;</span>
+    }
+
+    @Override
+    public boolean canUpdate() {
+<span class="nc" id="L100">        return OPEN.equals(getStatus());</span>
+    }
+
+    @Override
+    public String statusName(String fsStatus) {
+<span class="nc bnc" id="L105" title="All 5 branches missed.">        switch (fsStatus) {</span>
+            case OPEN:
+<span class="nc" id="L107">                return &quot;OPEN&quot;;</span>
+            case CONFIRMED:
+<span class="nc" id="L109">                return &quot;CONFIRMED&quot;;</span>
+            case CANCELLED:
+<span class="nc" id="L111">                return &quot;CANCELLED&quot;;</span>
+            case VOID:
+<span class="nc" id="L113">                return &quot;VOID&quot;;</span>
+            default:
+<span class="nc" id="L115">                return &quot;UNKNOWN&quot;;</span>
+        }
+    }
+
+    @Override
+    public boolean isStatusActive(String fsStatus) {
+<span class="nc bnc" id="L121" title="All 4 branches missed.">        return OPEN.equals(fsStatus) || CONFIRMED.equals(fsStatus);</span>
+    }
+
+    @Override
+    public List&lt;ParamAction&gt; actions() {
+<span class="fc" id="L126">        List&lt;ParamAction&gt; laActions = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L127">        laActions.add(CONFIRM);</span>
+<span class="fc" id="L128">        laActions.add(ParamAction.of(&quot;VOID&quot;, &quot;Void&quot;, &quot;BAN&quot;, &quot;Void this project?&quot;,</span>
+<span class="pc" id="L129">                r -&gt; OPEN.equals(r.getStatus()), r -&gt; ((Project) r).voidRecord()));</span>
+<span class="fc" id="L130">        laActions.add(ParamAction.of(&quot;CANCEL&quot;, &quot;Cancel project&quot;, &quot;TIMES_CIRCLE&quot;, &quot;Cancel this project?&quot;,</span>
+<span class="pc" id="L131">                r -&gt; CONFIRMED.equals(r.getStatus()), r -&gt; ((Project) r).cancel()));</span>
+<span class="fc" id="L132">        return laActions;</span>
+    }
+
+    @Override
+    public ParamAction afterSave() {
+<span class="fc" id="L137">        return CONFIRM;</span>
+    }
+
+    @Override
+    public boolean hasHistory() {
+<span class="nc" id="L142">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

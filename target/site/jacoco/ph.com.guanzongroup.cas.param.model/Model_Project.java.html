@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Project.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Project.java</span></div><h1>Model_Project.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+/**
+ * Model class for Project entity.
+ * &lt;p&gt;
+ * Handles project-related data such as project code, description,
+ * record status, and audit fields. This class extends the base
+ * {@link Model} class and provides getter and setter methods
+ * for each column in the project table.
+ * &lt;/p&gt;
+ * 
+ * &lt;p&gt;
+ * This class also initializes default values and generates
+ * the next available project code.
+ * &lt;/p&gt;
+ * 
+ * @author Teejei
+ * @since March 26, 2026
+ */
+<span class="nc" id="L28">public class Model_Project extends Model{</span>
+    
+    /**
+     * Initializes the project model by loading metadata,
+     * preparing a new row, and setting default values.
+     */
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L37">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+            
+<span class="nc" id="L39">            poEntity.last();</span>
+<span class="nc" id="L40">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L42">            MiscUtil.initRowSet(poEntity);</span>
+            
+            // Set default record status to ACTIVE
+<span class="nc" id="L45">            poEntity.updateString(&quot;cUsedxxxx&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L46">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.INACTIVE);</span>
+<span class="nc" id="L47">            poEntity.updateString(&quot;sModified&quot;, poGRider.getUserID());</span>
+
+<span class="nc" id="L49">            poEntity.insertRow();</span>
+<span class="nc" id="L50">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L52">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L54">            ID = (&quot;sProjCode&quot;);</span>
+
+<span class="nc" id="L56">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L57">        } catch (SQLException e) {</span>
+<span class="nc" id="L58">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L59">            System.exit(1);</span>
+<span class="nc" id="L60">        }</span>
+<span class="nc" id="L61">    }</span>
+       
+    /**
+     * Sets the project ID/code.
+     *
+     * @param projectID the project code
+     * @return JSONObject result of the operation
+     */
+    public JSONObject setProjectID(String projectID){
+<span class="nc" id="L70">        return setValue(&quot;sProjCode&quot;, projectID);</span>
+    }
+    
+    /**
+     * Retrieves the project ID/code.
+     *
+     * @return project code
+     */
+    public String getProjectID(){
+<span class="nc" id="L79">        return (String) getValue(&quot;sProjCode&quot;);</span>
+    }
+    
+    /**
+     * Sets the project description.
+     *
+     * @param description project description
+     * @return JSONObject result of the operation
+     */
+    public JSONObject setProjectDescription(String description){
+<span class="nc" id="L89">        return setValue(&quot;sProjDesc&quot;, description);</span>
+    }
+    
+    /**
+     * Retrieves the project description.
+     *
+     * @return project description
+     */
+    public String getProjectDescription(){
+<span class="nc" id="L98">        return (String) getValue(&quot;sProjDesc&quot;);</span>
+    }
+    
+    /**
+     * Sets the record status.
+     *
+     * @param recordStatus status value (e.g., ACTIVE/INACTIVE)
+     * @return JSONObject result of the operation
+     */
+    public JSONObject setRecordStatus(String recordStatus){
+<span class="nc" id="L108">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+    
+    /**
+     * Retrieves the record status.
+     *
+     * @return record status
+     */
+    public String getRecordStatus(){
+<span class="nc" id="L117">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+    
+    /**
+     * Sets the &quot;used&quot; status flag of the record.
+     *
+     * &lt;p&gt;
+     * This method updates the underlying field &lt;code&gt;cUsedxxxx&lt;/code&gt; by
+     * converting the given boolean value into its corresponding string
+     * representation:
+     * &lt;ul&gt;
+     * &lt;li&gt;&lt;code&gt;&quot;1&quot;&lt;/code&gt; if &lt;code&gt;true&lt;/code&gt;&lt;/li&gt;
+     * &lt;li&gt;&lt;code&gt;&quot;0&quot;&lt;/code&gt; if &lt;code&gt;false&lt;/code&gt;&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * &lt;p&gt;
+     * This is typically used to mark whether the record has already been
+     * utilized in a transaction or process.
+     *
+     * @param isUsed {@code true} to mark the record as used; {@code false}
+     * otherwise
+     * @return a {@link JSONObject} containing the result of the update
+     * operation,
+     */
+    public JSONObject isUsed(boolean isUsed) {
+<span class="nc bnc" id="L142" title="All 2 branches missed.">        return setValue(&quot;cUsedxxxx&quot;, isUsed ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+    
+    /**
+     * Retrieves the &quot;used&quot; status flag of the record.
+     *
+     * &lt;p&gt;
+     * This method reads the value of the underlying field
+     * &lt;code&gt;cUsedxxxx&lt;/code&gt; and evaluates it as a boolean:
+     * &lt;ul&gt;
+     * &lt;li&gt;Returns &lt;code&gt;true&lt;/code&gt; if the value is equal to
+     * &lt;code&gt;&quot;1&quot;&lt;/code&gt;&lt;/li&gt;
+     * &lt;li&gt;Returns &lt;code&gt;false&lt;/code&gt; for any other value, including
+     * {@code null}&lt;/li&gt;
+     * &lt;/ul&gt;
+     *
+     * &lt;p&gt;
+     * The comparison is null-safe by converting the retrieved value to a string
+     * before evaluation.
+     *
+     * @return {@code true} if the record is marked as used; {@code false}
+     * otherwise
+     */
+    public boolean isUsed() {
+<span class="nc" id="L166">        Object value = getValue(&quot;cUsedxxxx&quot;);</span>
+<span class="nc" id="L167">        return &quot;1&quot;.equals(String.valueOf(value));</span>
+    }
+
+    
+    /**
+     * Sets the ID of the user who modified the record.
+     *
+     * @param modifyingId user ID
+     * @return JSONObject result of the operation
+     */
+    public JSONObject setModifyingId(String modifyingId){
+<span class="nc" id="L178">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+    
+    /**
+     * Retrieves the ID of the user who last modified the record.
+     *
+     * @return modifying user ID
+     */
+    public String getModifyingId(){
+<span class="nc" id="L187">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+    
+    /**
+     * Sets the modified date of the record.
+     *
+     * @param modifiedDate date when the record was modified
+     * @return JSONObject result of the operation
+     */
+    public JSONObject setModifiedDate(Date modifiedDate){
+<span class="nc" id="L197">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+    
+    /**
+     * Retrieves the modified date of the record.
+     *
+     * @return modified date
+     */
+    public Date getModifiedDate(){
+<span class="nc" id="L206">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    /**
+     * Generates the next available project code.
+     *
+     * @return next project code
+     */
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L216">        return &quot;&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Category.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">Category.java</span></div><h1>Category.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.Lookup;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Category;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/** Category of the user's industry (as cas-parameter: the industry is always the user's), with its inventory type. */
+<span class="fc" id="L13">public class Category extends ParamRecord {</span>
+
+<span class="fc" id="L15">    private static final ParamForm FORM = ParamForm.of(&quot;Category&quot;, &quot;sCategrCd&quot;, &quot;sDescript&quot;)</span>
+<span class="fc" id="L16">            .search(&quot;ID»Description»Industry»Inv. Type&quot;, &quot;sCategrCd»sDescript»xIndstDsc»xInvTypNm&quot;,</span>
+                    &quot;a.sCategrCd»a.sDescript»b.sDescript»c.sDescript&quot;)
+<span class="fc" id="L18">            .field(FormField.text(&quot;sCategrCd&quot;, &quot;Category code&quot;).readOnly().required(&quot;Category must not be empty.&quot;))</span>
+<span class="fc" id="L19">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
+<span class="fc" id="L20">            .field(FormField.lookup(&quot;sIndstCdx&quot;, &quot;Industry&quot;, Lookup.of(&quot;Industry&quot;, &quot;sIndstCdx&quot;, &quot;sDescript&quot;, &quot;ID»Industry&quot;)).readOnly())</span>
+<span class="fc" id="L21">            .field(FormField.lookup(&quot;sInvTypCd&quot;, &quot;Inventory type&quot;, Lookup.of(&quot;Inv_Type&quot;, &quot;sInvTypCd&quot;, &quot;sDescript&quot;, &quot;ID»Inventory Type&quot;)));</span>
+
+    @Override
+    public ParamForm form() {
+<span class="fc" id="L25">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Category createModel() {
+<span class="nc" id="L30">        return new ParamModels(poGRider).Category();</span>
+    }
+
+    @Override
+    public Model_Category getModel() {
+<span class="nc" id="L35">        return (Model_Category) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L40">        return &quot;SELECT a.sCategrCd, a.sDescript, a.sIndstCdx, a.sInvTypCd, a.cRecdStat, b.sDescript xIndstDsc, c.sDescript xInvTypNm&quot;</span>
+                + &quot; FROM Category a&quot;
+                + &quot; LEFT JOIN Industry b ON a.sIndstCdx = b.sIndstCdx&quot;
+                + &quot; LEFT JOIN Inv_Type c ON a.sInvTypCd = c.sInvTypCd&quot;;
+    }
+
+    @Override
+    public JSONObject newRecord() throws SQLException, GuanzonException {
+<span class="nc" id="L48">        JSONObject loJSON = super.newRecord();</span>
+<span class="nc bnc" id="L49" title="All 2 branches missed.">        if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L50">            getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+        }
+<span class="nc" id="L52">        return loJSON;</span>
+    }
+
+    @Override
+    public JSONObject isEntryOkay() throws SQLException {
+<span class="nc" id="L57">        getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+<span class="nc" id="L58">        return super.isEntryOkay();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Account_ChartX.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Account_ChartX.java</span></div><h1>Model_Account_ChartX.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L13">public class Model_Account_ChartX extends Model {</span>
+    Model_Transaction_Account_Chart poGL;
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L19">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L21">            poEntity.last();</span>
+<span class="nc" id="L22">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L24">            MiscUtil.initRowSet(poEntity);</span>
+
+            //assign default values
+<span class="nc" id="L27">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+            //end - assign default values
+
+<span class="nc" id="L30">            poEntity.insertRow();</span>
+<span class="nc" id="L31">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L33">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L35">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+
+<span class="nc" id="L37">            poGL = new ParamModels(poGRider).TransactionAccountChart();</span>
+
+<span class="nc" id="L39">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L40">        } catch (SQLException e) {</span>
+<span class="nc" id="L41">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L42">            System.exit(1);</span>
+<span class="nc" id="L43">        }</span>
+<span class="nc" id="L44">    }</span>
+
+    public JSONObject setAccountCode(String accountCode) {
+<span class="nc" id="L47">        return setValue(&quot;sAcctCode&quot;, accountCode);</span>
+    }
+
+    public String getAccountCode() {
+<span class="nc" id="L51">        return (String) getValue(&quot;sAcctCode&quot;);</span>
+    }
+
+    public JSONObject setDescription(String description) {
+<span class="nc" id="L55">        return setValue(&quot;sDescript&quot;, description);</span>
+    }
+
+    public String getDescription() {
+<span class="nc" id="L59">        return (String) getValue(&quot;sDescript&quot;);</span>
+    }
+
+    public JSONObject setParentAccountCode(String accountCode) {
+<span class="nc" id="L63">        return setValue(&quot;sParentCd&quot;, accountCode);</span>
+    }
+
+    public String getParentAccountCode() {
+<span class="nc" id="L67">        return (String) getValue(&quot;sParentCd&quot;);</span>
+    }
+
+    public JSONObject isBasedAccount(boolean value) {
+<span class="nc bnc" id="L71" title="All 2 branches missed.">        return setValue(&quot;cBasedAct&quot;, value ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+
+    public boolean isBasedAccount() {
+<span class="nc" id="L75">        return (boolean) getValue(&quot;cBasedAct&quot;).equals(&quot;1&quot;);</span>
+    }
+
+    public JSONObject setAccountGroup(String accountGroup) {
+<span class="nc" id="L79">        return setValue(&quot;sAcctGrpx&quot;, accountGroup);</span>
+    }
+
+    public String getAccountGroup() {
+<span class="nc" id="L83">        return (String) getValue(&quot;sAcctGrpx&quot;);</span>
+    }
+
+    public JSONObject setReportGroup(String reportGroup) {
+<span class="nc" id="L87">        return setValue(&quot;sReprtGrp&quot;, reportGroup);</span>
+    }
+
+    public String getReportGroup() {
+<span class="nc" id="L91">        return (String) getValue(&quot;sReprtGrp&quot;);</span>
+    }
+
+    public JSONObject setAccountType(String accountType){
+<span class="nc" id="L95">        return setValue(&quot;cAcctType&quot;, accountType);</span>
+    }
+
+    public String getAccountType() {
+<span class="nc" id="L99">        return (String) getValue(&quot;cAcctType&quot;);</span>
+    }
+
+    public JSONObject setBalanceType(String balanceType){
+<span class="nc" id="L103">        return setValue(&quot;cBalTypex&quot;, balanceType);</span>
+    }
+
+    public String getBalanceType() {
+<span class="nc" id="L107">        return (String) getValue(&quot;cBalTypex&quot;);</span>
+    }
+
+    public JSONObject setGLCode(String glCode){
+<span class="nc" id="L111">        return setValue(&quot;sGLCodexx&quot;, glCode);</span>
+    }
+
+    public String getGLCode() {
+<span class="nc" id="L115">        return (String) getValue(&quot;sGLCodexx&quot;);</span>
+    }
+
+    public JSONObject setIndustryId(String industryId){
+<span class="nc" id="L119">        return setValue(&quot;sIndstCde&quot;, industryId);</span>
+    }
+
+    public String getIndustryId() {
+<span class="nc" id="L123">        return (String) getValue(&quot;sIndstCde&quot;);</span>
+    }
+
+    public JSONObject setRecordStatus(String recordStatus){
+<span class="nc" id="L127">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L131">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L135">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L139">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L143">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L147">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    public Model_Transaction_Account_Chart General_Ledger() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L151" title="All 2 branches missed.">        if (!&quot;&quot;.equals((String) getValue(&quot;sGLCodexx&quot;))){</span>
+<span class="nc bnc" id="L152" title="All 2 branches missed.">            if (poGL.getEditMode() == EditMode.READY &amp;&amp;</span>
+<span class="nc bnc" id="L153" title="All 2 branches missed.">                poGL.getGLCode().equals((String) getValue(&quot;sGLCodexx&quot;)))</span>
+<span class="nc" id="L154">                return poGL;</span>
+            else{
+<span class="nc" id="L156">                poJSON = poGL.openRecord((String) getValue(&quot;sGLCodexx&quot;));</span>
+
+<span class="nc bnc" id="L158" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;)))</span>
+<span class="nc" id="L159">                    return poGL;</span>
+                else {
+<span class="nc" id="L161">                    poGL.initialize();</span>
+<span class="nc" id="L162">                    return poGL;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L166">            poGL.initialize();</span>
+<span class="nc" id="L167">            return poGL;</span>
+        }
+    }
+
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

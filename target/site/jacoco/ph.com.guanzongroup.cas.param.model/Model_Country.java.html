@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Country.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Country.java</span></div><h1>Model_Country.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L11">public class Model_Country extends Model{</span>
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L15">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+            
+<span class="nc" id="L17">            poEntity.last();</span>
+<span class="nc" id="L18">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L20">            MiscUtil.initRowSet(poEntity);</span>
+            
+            //assign default values
+<span class="nc" id="L23">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+            //end - assign default values
+
+<span class="nc" id="L26">            poEntity.insertRow();</span>
+<span class="nc" id="L27">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L29">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L31">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+            
+<span class="nc" id="L33">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L34">        } catch (SQLException e) {</span>
+<span class="nc" id="L35">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L36">            System.exit(1);</span>
+<span class="nc" id="L37">        }</span>
+<span class="nc" id="L38">    }</span>
+    
+    public JSONObject setCountryId(String countryId){
+<span class="nc" id="L41">        return setValue(&quot;sCntryIDx&quot;, countryId);</span>
+    }
+    
+    public String getCountryId(){
+<span class="nc" id="L45">        return (String) getValue(&quot;sCntryIDx&quot;);</span>
+    }
+    
+    public JSONObject setDescription(String description){
+<span class="nc" id="L49">        return setValue(&quot;sDescript&quot;, description);</span>
+    }
+    
+    public String getDescription(){
+<span class="nc" id="L53">        return (String) getValue(&quot;sDescript&quot;);</span>
+    }
+    
+    public JSONObject setNationality(String nationality){
+<span class="nc" id="L57">        return setValue(&quot;sNational&quot;, nationality);</span>
+    }
+    
+    public String getNationality(){
+<span class="nc" id="L61">        return (String) getValue(&quot;sNational&quot;);</span>
+    }
+    
+    public JSONObject setRecordStatus(String recordStatus){
+<span class="nc" id="L65">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+    
+    public String getRecordStatus(){
+<span class="nc" id="L69">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+    
+    public JSONObject setModifyingId(String modifyingId){
+<span class="nc" id="L73">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+    
+    public String getModifyingId(){
+<span class="nc" id="L77">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+    
+    public JSONObject setModifiedDate(Date modifiedDate){
+<span class="nc" id="L81">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+    
+    public Date getModifiedDate(){
+<span class="nc" id="L85">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L90">        return MiscUtil.getNextCode(getTable(), ID, false, poGRider.getGConnection().getConnection(), &quot;&quot;);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
