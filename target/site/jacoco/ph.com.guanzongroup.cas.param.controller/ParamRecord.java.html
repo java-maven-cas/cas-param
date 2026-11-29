@@ -162,79 +162,85 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
      */
     @Override
     public JSONObject searchRecord(String fsValue, boolean fbByCode) throws SQLException, GuanzonException {
-<span class="fc" id="L165">        ParamForm loForm = form();</span>
-<span class="pc bpc" id="L166" title="1 of 2 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, getSQ_Browse(), fsValue == null ? &quot;&quot; : fsValue,</span>
-<span class="fc bfc" id="L167" title="All 2 branches covered.">                loForm.getSearchHeaders(), loForm.getSearchColumns(), loForm.getSearchCriteria(), fbByCode ? 0 : 1);</span>
-<span class="fc bfc" id="L168" title="All 2 branches covered.">        if (loRow == null) {</span>
-<span class="fc" id="L169">            return error(&quot;No record loaded.&quot;);</span>
+<span class="fc" id="L165">        return searchWhere(fsValue, fbByCode, null);</span>
+    }
+
+    /** {@link #searchRecord(String, boolean)} on rows matching one more condition (null: none). */
+    protected JSONObject searchWhere(String fsValue, boolean fbByCode, String fsCondition) throws SQLException, GuanzonException {
+<span class="fc" id="L170">        ParamForm loForm = form();</span>
+<span class="pc bpc" id="L171" title="1 of 4 branches missed.">        String lsSQL = fsCondition == null || fsCondition.isEmpty() ? getSQ_Browse() : MiscUtil.addCondition(getSQ_Browse(), fsCondition);</span>
+<span class="pc bpc" id="L172" title="1 of 2 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, fsValue == null ? &quot;&quot; : fsValue,</span>
+<span class="fc bfc" id="L173" title="All 2 branches covered.">                loForm.getSearchHeaders(), loForm.getSearchColumns(), loForm.getSearchCriteria(), fbByCode ? 0 : 1);</span>
+<span class="fc bfc" id="L174" title="All 2 branches covered.">        if (loRow == null) {</span>
+<span class="fc" id="L175">            return error(&quot;No record loaded.&quot;);</span>
         }
-<span class="fc" id="L171">        return remember(openPicked(loRow));</span>
+<span class="fc" id="L177">        return remember(openPicked(loRow));</span>
     }
 
     /** Opens the row picked in the search. Default: by the key column. */
     protected JSONObject openPicked(JSONObject foRow) throws SQLException, GuanzonException {
-<span class="fc" id="L176">        return openKeys(new String[]{str(foRow.get(form().getKeyColumn()))});</span>
+<span class="fc" id="L182">        return openKeys(new String[]{str(foRow.get(form().getKeyColumn()))});</span>
     }
 
     /** The keys of the record as it is now (default: the key column). */
     protected String[] currentKeys() {
-<span class="fc" id="L181">        return new String[]{getText(form().getKeyColumn())};</span>
+<span class="fc" id="L187">        return new String[]{getText(form().getKeyColumn())};</span>
     }
 
     /** Opens a record by its keys (as {@link #currentKeys()} gives them). */
     protected JSONObject openKeys(String[] faKeys) throws SQLException, GuanzonException {
-<span class="fc" id="L186">        return poModel.openRecord(faKeys[0]);</span>
+<span class="fc" id="L192">        return poModel.openRecord(faKeys[0]);</span>
     }
 
     /** Opens the current record again by its keys as they are now (after a save or a status change). */
     public JSONObject reopen() throws SQLException, GuanzonException {
-<span class="fc" id="L191">        return remember(openKeys(currentKeys()));</span>
+<span class="fc" id="L197">        return remember(openKeys(currentKeys()));</span>
     }
 
     /** Opens the record as it was last loaded (cancelling an update, even one that changed its keys). */
     public JSONObject reload() throws SQLException, GuanzonException {
-<span class="fc bfc" id="L196" title="All 2 branches covered.">        return paLoadedKeys == null ? error(&quot;No record loaded.&quot;) : remember(openKeys(paLoadedKeys));</span>
+<span class="fc bfc" id="L202" title="All 2 branches covered.">        return paLoadedKeys == null ? error(&quot;No record loaded.&quot;) : remember(openKeys(paLoadedKeys));</span>
     }
 
     @Override
     public JSONObject newRecord() throws SQLException, GuanzonException {
-<span class="nc" id="L201">        paLoadedKeys = null;</span>
-<span class="nc" id="L202">        return super.newRecord();</span>
+<span class="nc" id="L207">        paLoadedKeys = null;</span>
+<span class="nc" id="L208">        return super.newRecord();</span>
     }
 
     private JSONObject remember(JSONObject foJSON) {
-<span class="pc bpc" id="L206" title="2 of 4 branches missed.">        if (foJSON != null &amp;&amp; &quot;success&quot;.equals(foJSON.get(&quot;result&quot;))) {</span>
-<span class="fc" id="L207">            paLoadedKeys = currentKeys();</span>
+<span class="pc bpc" id="L212" title="2 of 4 branches missed.">        if (foJSON != null &amp;&amp; &quot;success&quot;.equals(foJSON.get(&quot;result&quot;))) {</span>
+<span class="fc" id="L213">            paLoadedKeys = currentKeys();</span>
         }
-<span class="fc" id="L209">        return foJSON;</span>
+<span class="fc" id="L215">        return foJSON;</span>
     }
 
     protected static String str(Object foValue) {
-<span class="pc bpc" id="L213" title="1 of 2 branches missed.">        return foValue == null ? &quot;&quot; : foValue.toString();</span>
+<span class="pc bpc" id="L219" title="1 of 2 branches missed.">        return foValue == null ? &quot;&quot; : foValue.toString();</span>
     }
 
     @Override
     protected void saveComplete() {
         //lookups of this record elsewhere are served from ReferenceCache: drop the old copy
-<span class="nc" id="L219">        Object loKey = poModel.getValue(form().getKeyColumn());</span>
-<span class="nc bnc" id="L220" title="All 2 branches missed.">        if (loKey != null) {</span>
-<span class="nc" id="L221">            ReferenceCache.invalidate(poModel.getTable(), loKey.toString());</span>
+<span class="nc" id="L225">        Object loKey = poModel.getValue(form().getKeyColumn());</span>
+<span class="nc bnc" id="L226" title="All 2 branches missed.">        if (loKey != null) {</span>
+<span class="nc" id="L227">            ReferenceCache.invalidate(poModel.getTable(), loKey.toString());</span>
         }
-<span class="nc" id="L223">    }</span>
+<span class="nc" id="L229">    }</span>
 
     // =====================================================================
     // Values as the screen shows them
     // =====================================================================
     /** The record's value of a column as the screen shows it (&quot;&quot; for none; dates as yyyy-MM-dd). */
     public String getText(String fsColumn) {
-<span class="fc" id="L230">        Object loValue = poModel.getValue(fsColumn);</span>
-<span class="fc bfc" id="L231" title="All 2 branches covered.">        if (loValue == null) {</span>
-<span class="fc" id="L232">            return &quot;&quot;;</span>
+<span class="fc" id="L236">        Object loValue = poModel.getValue(fsColumn);</span>
+<span class="fc bfc" id="L237" title="All 2 branches covered.">        if (loValue == null) {</span>
+<span class="fc" id="L238">            return &quot;&quot;;</span>
         }
-<span class="fc bfc" id="L234" title="All 2 branches covered.">        if (loValue instanceof Date) {</span>
-<span class="fc" id="L235">            return new SimpleDateFormat(&quot;yyyy-MM-dd&quot;).format((Date) loValue);</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">        if (loValue instanceof Date) {</span>
+<span class="fc" id="L241">            return new SimpleDateFormat(&quot;yyyy-MM-dd&quot;).format((Date) loValue);</span>
         }
-<span class="fc" id="L237">        return loValue.toString();</span>
+<span class="fc" id="L243">        return loValue.toString();</span>
     }
 
     /**
@@ -243,39 +249,39 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
      * blank: none), other fields the trimmed text.
      */
     public JSONObject setText(String fsColumn, String fsText) {
-<span class="fc" id="L246">        FormField loField = form().field(fsColumn);</span>
-<span class="pc bpc" id="L247" title="1 of 2 branches missed.">        String lsText = fsText == null ? &quot;&quot; : fsText.trim();</span>
-<span class="fc" id="L248">        Object loValue = lsText;</span>
-<span class="pc bpc" id="L249" title="1 of 4 branches missed.">        if (loField != null &amp;&amp; loField.getType() == FieldType.NUMBER) {</span>
-<span class="fc" id="L250">            String lsNumber = lsText.replace(&quot;,&quot;, &quot;&quot;);</span>
+<span class="fc" id="L252">        FormField loField = form().field(fsColumn);</span>
+<span class="pc bpc" id="L253" title="1 of 2 branches missed.">        String lsText = fsText == null ? &quot;&quot; : fsText.trim();</span>
+<span class="fc" id="L254">        Object loValue = lsText;</span>
+<span class="pc bpc" id="L255" title="1 of 4 branches missed.">        if (loField != null &amp;&amp; loField.getType() == FieldType.NUMBER) {</span>
+<span class="fc" id="L256">            String lsNumber = lsText.replace(&quot;,&quot;, &quot;&quot;);</span>
             try {
-<span class="fc bfc" id="L252" title="All 2 branches covered.">                if (lsNumber.isEmpty()) {</span>
-<span class="pc bpc" id="L253" title="1 of 2 branches missed.">                    loValue = loField.isWholeNumber() ? (Object) 0 : (Object) 0.0;</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">                if (lsNumber.isEmpty()) {</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">                    loValue = loField.isWholeNumber() ? (Object) 0 : (Object) 0.0;</span>
                 } else {
-<span class="fc bfc" id="L255" title="All 2 branches covered.">                    loValue = loField.isWholeNumber() ? (Object) Integer.parseInt(lsNumber) : (Object) Double.parseDouble(lsNumber);</span>
+<span class="fc bfc" id="L261" title="All 2 branches covered.">                    loValue = loField.isWholeNumber() ? (Object) Integer.parseInt(lsNumber) : (Object) Double.parseDouble(lsNumber);</span>
                 }
-<span class="fc" id="L257">            } catch (NumberFormatException ex) {</span>
-<span class="fc" id="L258">                return error(loField.getLabel() + &quot; must be a number.&quot;);</span>
-<span class="fc" id="L259">            }</span>
-<span class="pc bpc" id="L260" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.CHECK) {</span>
-<span class="pc bpc" id="L261" title="1 of 4 branches missed.">            loValue = &quot;1&quot;.equals(lsText) || &quot;true&quot;.equalsIgnoreCase(lsText) ? Logical.YES : Logical.NO;</span>
-<span class="pc bpc" id="L262" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.DATE) {</span>
-<span class="fc bfc" id="L263" title="All 2 branches covered.">            if (lsText.isEmpty()) {</span>
-<span class="fc" id="L264">                loValue = null;</span>
+<span class="fc" id="L263">            } catch (NumberFormatException ex) {</span>
+<span class="fc" id="L264">                return error(loField.getLabel() + &quot; must be a number.&quot;);</span>
+<span class="fc" id="L265">            }</span>
+<span class="pc bpc" id="L266" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.CHECK) {</span>
+<span class="pc bpc" id="L267" title="1 of 4 branches missed.">            loValue = &quot;1&quot;.equals(lsText) || &quot;true&quot;.equalsIgnoreCase(lsText) ? Logical.YES : Logical.NO;</span>
+<span class="pc bpc" id="L268" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.DATE) {</span>
+<span class="fc bfc" id="L269" title="All 2 branches covered.">            if (lsText.isEmpty()) {</span>
+<span class="fc" id="L270">                loValue = null;</span>
             } else {
                 try {
-<span class="fc" id="L267">                    loValue = java.sql.Date.valueOf(LocalDate.parse(lsText));</span>
-<span class="fc" id="L268">                } catch (DateTimeParseException ex) {</span>
-<span class="fc" id="L269">                    return error(loField.getLabel() + &quot; must be a date (yyyy-mm-dd).&quot;);</span>
-<span class="fc" id="L270">                }</span>
+<span class="fc" id="L273">                    loValue = java.sql.Date.valueOf(LocalDate.parse(lsText));</span>
+<span class="fc" id="L274">                } catch (DateTimeParseException ex) {</span>
+<span class="fc" id="L275">                    return error(loField.getLabel() + &quot; must be a date (yyyy-mm-dd).&quot;);</span>
+<span class="fc" id="L276">                }</span>
             }
         }
-<span class="fc" id="L273">        return poModel.setValue(fsColumn, loValue);</span>
+<span class="fc" id="L279">        return poModel.setValue(fsColumn, loValue);</span>
     }
 
     /** The record status column (&quot;&quot; when none). */
     public String getStatus() {
-<span class="fc" id="L278">        return getText(&quot;cRecdStat&quot;);</span>
+<span class="fc" id="L284">        return getText(&quot;cRecdStat&quot;);</span>
     }
 
     // =====================================================================
@@ -283,29 +289,29 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
     // =====================================================================
     /** One more condition for a lookup's search from this record (e.g. its industry); null: none. */
     public String lookupCondition(FormField foField) {
-<span class="nc" id="L286">        return null;</span>
+<span class="nc" id="L292">        return null;</span>
     }
 
     /** SQL reading the name of a lookup field's code (default: by the code alone). */
     public String lookupNameSql(FormField foField, String fsQuotedCode) {
-<span class="fc" id="L291">        return foField.getLookup().nameSql(fsQuotedCode);</span>
+<span class="fc" id="L297">        return foField.getLookup().nameSql(fsQuotedCode);</span>
     }
 
     /** Sets a lookup field to a picked code after {@link #checkLookup}; blank clears it. */
     public JSONObject setLookup(String fsColumn, String fsCode) throws SQLException {
-<span class="fc" id="L296">        FormField loField = form().field(fsColumn);</span>
-<span class="pc bpc" id="L297" title="3 of 6 branches missed.">        if (loField != null &amp;&amp; fsCode != null &amp;&amp; !fsCode.isEmpty()) {</span>
-<span class="fc" id="L298">            JSONObject loJSON = checkLookup(loField, fsCode);</span>
-<span class="fc bfc" id="L299" title="All 2 branches covered.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="fc" id="L300">                return loJSON;</span>
+<span class="fc" id="L302">        FormField loField = form().field(fsColumn);</span>
+<span class="pc bpc" id="L303" title="3 of 6 branches missed.">        if (loField != null &amp;&amp; fsCode != null &amp;&amp; !fsCode.isEmpty()) {</span>
+<span class="fc" id="L304">            JSONObject loJSON = checkLookup(loField, fsCode);</span>
+<span class="fc bfc" id="L305" title="All 2 branches covered.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="fc" id="L306">                return loJSON;</span>
             }
         }
-<span class="fc" id="L303">        return setText(fsColumn, fsCode);</span>
+<span class="fc" id="L309">        return setText(fsColumn, fsCode);</span>
     }
 
     /** Refuses a picked code (e.g. a parent that is the record itself). Default: any. */
     protected JSONObject checkLookup(FormField foField, String fsCode) throws SQLException {
-<span class="nc" id="L308">        return success();</span>
+<span class="nc" id="L314">        return success();</span>
     }
 
     // =====================================================================
@@ -313,99 +319,99 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
     // =====================================================================
     /** Whether the screen offers Activate / Deactivate (records with cRecdStat 1 / 0). */
     public boolean hasActivation() {
-<span class="fc" id="L316">        return true;</span>
+<span class="fc" id="L322">        return true;</span>
     }
 
     /** Whether a loaded record may be updated. Default: always. */
     public boolean canUpdate() {
-<span class="fc" id="L321">        return true;</span>
+<span class="fc" id="L327">        return true;</span>
     }
 
     /** The name of a status for the screen's chip and the history (&quot;ACTIVE&quot;, &quot;VOID&quot;). */
     public String statusName(String fsStatus) {
-<span class="fc bfc" id="L326" title="All 2 branches covered.">        return Logical.YES.equals(fsStatus) ? &quot;ACTIVE&quot; : &quot;INACTIVE&quot;;</span>
+<span class="fc bfc" id="L332" title="All 2 branches covered.">        return Logical.YES.equals(fsStatus) ? &quot;ACTIVE&quot; : &quot;INACTIVE&quot;;</span>
     }
 
     /** Whether a status counts as usable (green chip); others are grey. */
     public boolean isStatusActive(String fsStatus) {
-<span class="nc" id="L331">        return Logical.YES.equals(fsStatus);</span>
+<span class="nc" id="L337">        return Logical.YES.equals(fsStatus);</span>
     }
 
     /** The parameter's own buttons (Confirm, Void, ...). Default: none. */
     public List&lt;ParamAction&gt; actions() {
-<span class="fc" id="L336">        return new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L342">        return new ArrayList&lt;&gt;();</span>
     }
 
     /** An action offered right after a save (e.g. &quot;Confirm this record?&quot;); null: none. */
     public ParamAction afterSave() {
-<span class="fc" id="L341">        return null;</span>
+<span class="fc" id="L347">        return null;</span>
     }
 
     /** A table shown under the fields for the loaded record; null: none. */
     public RelatedList relatedList() throws SQLException {
-<span class="nc" id="L346">        return null;</span>
+<span class="nc" id="L352">        return null;</span>
     }
 
     /** Whether the screen has a History button (Parameter_Status_History). */
     public boolean hasHistory() {
-<span class="fc" id="L351">        return false;</span>
+<span class="fc" id="L357">        return false;</span>
     }
 
     /** Shows the record's status history (statuses named by {@link #statusName(String)}). */
     public void showHistory() throws Exception {
-<span class="nc" id="L356">        CachedRowSet loRS = getStatusHistory();</span>
-<span class="nc" id="L357">        loRS.beforeFirst();</span>
-<span class="nc bnc" id="L358" title="All 2 branches missed.">        while (loRS.next()) {</span>
+<span class="nc" id="L362">        CachedRowSet loRS = getStatusHistory();</span>
+<span class="nc" id="L363">        loRS.beforeFirst();</span>
+<span class="nc bnc" id="L364" title="All 2 branches missed.">        while (loRS.next()) {</span>
             //4th column: the status (cRefrStat); a letter for a requested status ('B' = 1)
-<span class="nc" id="L360">            String lsStatus = loRS.getString(4);</span>
+<span class="nc" id="L366">            String lsStatus = loRS.getString(4);</span>
             String lsName;
-<span class="nc bnc" id="L362" title="All 4 branches missed.">            if (lsStatus == null || lsStatus.isEmpty()) {</span>
-<span class="nc" id="L363">                lsName = &quot;-&quot;;</span>
-<span class="nc bnc" id="L364" title="All 2 branches missed.">            } else if (Character.isLetter(lsStatus.charAt(0))) {</span>
-<span class="nc" id="L365">                lsName = statusName(String.valueOf((int) lsStatus.charAt(0) - 64));</span>
+<span class="nc bnc" id="L368" title="All 4 branches missed.">            if (lsStatus == null || lsStatus.isEmpty()) {</span>
+<span class="nc" id="L369">                lsName = &quot;-&quot;;</span>
+<span class="nc bnc" id="L370" title="All 2 branches missed.">            } else if (Character.isLetter(lsStatus.charAt(0))) {</span>
+<span class="nc" id="L371">                lsName = statusName(String.valueOf((int) lsStatus.charAt(0) - 64));</span>
             } else {
-<span class="nc" id="L367">                lsName = statusName(lsStatus);</span>
+<span class="nc" id="L373">                lsName = statusName(lsStatus);</span>
             }
-<span class="nc" id="L369">            loRS.updateString(4, lsName);</span>
-<span class="nc" id="L370">            loRS.updateRow();</span>
-<span class="nc" id="L371">        }</span>
-<span class="nc" id="L372">        String[] laEntry = entryBy();</span>
-<span class="nc" id="L373">        showStatusHistoryUI(form().getTitle(), getText(form().getKeyColumn()), laEntry[0], laEntry[1], loRS);</span>
-<span class="nc" id="L374">    }</span>
+<span class="nc" id="L375">            loRS.updateString(4, lsName);</span>
+<span class="nc" id="L376">            loRS.updateRow();</span>
+<span class="nc" id="L377">        }</span>
+<span class="nc" id="L378">        String[] laEntry = entryBy();</span>
+<span class="nc" id="L379">        showStatusHistoryUI(form().getTitle(), getText(form().getKeyColumn()), laEntry[0], laEntry[1], loRS);</span>
+<span class="nc" id="L380">    }</span>
 
     /** Who added the record and when (from the audit log): {name, &quot;MM-dd-yyyy HH:mm:ss&quot;}. */
     protected String[] entryBy() throws SQLException {
-<span class="nc" id="L378">        String lsSQL = &quot;SELECT sModified, dModified FROM xxxAuditLogMaster&quot;</span>
-<span class="nc" id="L379">                + &quot; WHERE sSourceNo = &quot; + SQLUtil.toSQL(getText(form().getKeyColumn()))</span>
+<span class="nc" id="L384">        String lsSQL = &quot;SELECT sModified, dModified FROM xxxAuditLogMaster&quot;</span>
+<span class="nc" id="L385">                + &quot; WHERE sSourceNo = &quot; + SQLUtil.toSQL(getText(form().getKeyColumn()))</span>
                 + &quot; AND sEventNme LIKE 'ADD%NEW'&quot;
-<span class="nc" id="L381">                + &quot; AND sRemarksx = &quot; + SQLUtil.toSQL(poModel.getTable())</span>
+<span class="nc" id="L387">                + &quot; AND sRemarksx = &quot; + SQLUtil.toSQL(poModel.getTable())</span>
                 + &quot; ORDER BY dModified LIMIT 1&quot;;
-<span class="nc" id="L383">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc" id="L389">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
         try {
-<span class="nc bnc" id="L385" title="All 4 branches missed.">            if (loRS != null &amp;&amp; loRS.next()) {</span>
-<span class="nc" id="L386">                String lsUser = loRS.getString(&quot;sModified&quot;);</span>
-<span class="nc" id="L387">                Timestamp ldDate = loRS.getTimestamp(&quot;dModified&quot;);</span>
-<span class="nc bnc" id="L388" title="All 4 branches missed.">                if (lsUser != null &amp;&amp; !lsUser.isEmpty()) {</span>
-<span class="nc bnc" id="L389" title="All 2 branches missed.">                    lsUser = userName(lsUser.length() &gt; 10 ? poGRider.Decrypt(lsUser) : lsUser);</span>
+<span class="nc bnc" id="L391" title="All 4 branches missed.">            if (loRS != null &amp;&amp; loRS.next()) {</span>
+<span class="nc" id="L392">                String lsUser = loRS.getString(&quot;sModified&quot;);</span>
+<span class="nc" id="L393">                Timestamp ldDate = loRS.getTimestamp(&quot;dModified&quot;);</span>
+<span class="nc bnc" id="L394" title="All 4 branches missed.">                if (lsUser != null &amp;&amp; !lsUser.isEmpty()) {</span>
+<span class="nc bnc" id="L395" title="All 2 branches missed.">                    lsUser = userName(lsUser.length() &gt; 10 ? poGRider.Decrypt(lsUser) : lsUser);</span>
                 }
-<span class="nc bnc" id="L391" title="All 4 branches missed.">                return new String[]{lsUser == null ? &quot;&quot; : lsUser,</span>
-<span class="nc" id="L392">                    ldDate == null ? &quot;&quot; : new SimpleDateFormat(&quot;MM-dd-yyyy HH:mm:ss&quot;).format(ldDate)};</span>
+<span class="nc bnc" id="L397" title="All 4 branches missed.">                return new String[]{lsUser == null ? &quot;&quot; : lsUser,</span>
+<span class="nc" id="L398">                    ldDate == null ? &quot;&quot; : new SimpleDateFormat(&quot;MM-dd-yyyy HH:mm:ss&quot;).format(ldDate)};</span>
             }
-<span class="nc" id="L394">            return new String[]{&quot;&quot;, &quot;&quot;};</span>
+<span class="nc" id="L400">            return new String[]{&quot;&quot;, &quot;&quot;};</span>
         } finally {
-<span class="nc" id="L396">            MiscUtil.close(loRS);</span>
+<span class="nc" id="L402">            MiscUtil.close(loRS);</span>
         }
     }
 
     /** The name of a system user. */
     protected String userName(String fsUserId) throws SQLException {
-<span class="nc" id="L402">        ResultSet loRS = poGRider.executeQuery(&quot;SELECT b.sCompnyNm FROM xxxSysUser a&quot;</span>
+<span class="nc" id="L408">        ResultSet loRS = poGRider.executeQuery(&quot;SELECT b.sCompnyNm FROM xxxSysUser a&quot;</span>
                 + &quot; LEFT JOIN Client_Master b ON b.sClientID = a.sEmployNo&quot;
-<span class="nc" id="L404">                + &quot; WHERE a.sUserIDxx = &quot; + SQLUtil.toSQL(fsUserId));</span>
+<span class="nc" id="L410">                + &quot; WHERE a.sUserIDxx = &quot; + SQLUtil.toSQL(fsUserId));</span>
         try {
-<span class="nc bnc" id="L406" title="All 6 branches missed.">            return loRS != null &amp;&amp; loRS.next() &amp;&amp; loRS.getString(1) != null ? loRS.getString(1) : &quot;&quot;;</span>
+<span class="nc bnc" id="L412" title="All 6 branches missed.">            return loRS != null &amp;&amp; loRS.next() &amp;&amp; loRS.getString(1) != null ? loRS.getString(1) : &quot;&quot;;</span>
         } finally {
-<span class="nc" id="L408">            MiscUtil.close(loRS);</span>
+<span class="nc" id="L414">            MiscUtil.close(loRS);</span>
         }
     }
 
@@ -414,30 +420,30 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
      * Confirm / Void / ... procedures): an encoder needs an approving officer.
      */
     protected JSONObject changeStatus(String fsStatus, String fsAlready, String fsDone) throws Exception {
-<span class="fc" id="L417">        int lnMode = getEditMode();</span>
-<span class="pc bpc" id="L418" title="1 of 4 branches missed.">        if (lnMode != EditMode.READY &amp;&amp; lnMode != EditMode.UPDATE) {</span>
-<span class="fc" id="L419">            return error(&quot;No record loaded.&quot;);</span>
+<span class="fc" id="L423">        int lnMode = getEditMode();</span>
+<span class="pc bpc" id="L424" title="1 of 4 branches missed.">        if (lnMode != EditMode.READY &amp;&amp; lnMode != EditMode.UPDATE) {</span>
+<span class="fc" id="L425">            return error(&quot;No record loaded.&quot;);</span>
         }
-<span class="fc bfc" id="L421" title="All 2 branches covered.">        if (fsStatus.equals(getStatus())) {</span>
-<span class="fc" id="L422">            return error(fsAlready);</span>
+<span class="fc bfc" id="L427" title="All 2 branches covered.">        if (fsStatus.equals(getStatus())) {</span>
+<span class="fc" id="L428">            return error(fsAlready);</span>
         }
-<span class="fc" id="L424">        JSONObject loJSON = isEntryOkay();</span>
-<span class="pc bpc" id="L425" title="1 of 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="fc" id="L426">            return loJSON;</span>
+<span class="fc" id="L430">        JSONObject loJSON = isEntryOkay();</span>
+<span class="pc bpc" id="L431" title="1 of 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="fc" id="L432">            return loJSON;</span>
         }
-<span class="nc bnc" id="L428" title="All 2 branches missed.">        if (!pbWthParent) {</span>
-<span class="nc" id="L429">            loJSON = seekApproval(UserRight.ENCODER);</span>
-<span class="nc bnc" id="L430" title="All 2 branches missed.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L431">                return loJSON;</span>
+<span class="nc bnc" id="L434" title="All 2 branches missed.">        if (!pbWthParent) {</span>
+<span class="nc" id="L435">            loJSON = seekApproval(UserRight.ENCODER);</span>
+<span class="nc bnc" id="L436" title="All 2 branches missed.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L437">                return loJSON;</span>
             }
         }
-<span class="nc" id="L434">        loJSON = statusChange(poModel.getTable(), getText(form().getKeyColumn()), &quot;&quot;, fsStatus, false, false);</span>
-<span class="nc bnc" id="L435" title="All 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L436">            return loJSON;</span>
+<span class="nc" id="L440">        loJSON = statusChange(poModel.getTable(), getText(form().getKeyColumn()), &quot;&quot;, fsStatus, false, false);</span>
+<span class="nc bnc" id="L441" title="All 2 branches missed.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L442">            return loJSON;</span>
         }
-<span class="nc" id="L438">        JSONObject loDone = success();</span>
-<span class="nc" id="L439">        loDone.put(&quot;message&quot;, fsDone);</span>
-<span class="nc" id="L440">        return loDone;</span>
+<span class="nc" id="L444">        JSONObject loDone = success();</span>
+<span class="nc" id="L445">        loDone.put(&quot;message&quot;, fsDone);</span>
+<span class="nc" id="L446">        return loDone;</span>
     }
 
     /**
@@ -445,49 +451,49 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
      * fnUpTo (ShowDialogFX.getUserApproval); the officer must be above it.
      */
     protected JSONObject seekApproval(int fnUpTo) throws SQLException, GuanzonException {
-<span class="fc bfc" id="L448" title="All 2 branches covered.">        if (poGRider.getUserLevel() &gt; fnUpTo) {</span>
-<span class="fc" id="L449">            return success();</span>
+<span class="fc bfc" id="L454" title="All 2 branches covered.">        if (poGRider.getUserLevel() &gt; fnUpTo) {</span>
+<span class="fc" id="L455">            return success();</span>
         }
-<span class="fc" id="L451">        JSONObject loJSON = ShowDialogFX.getUserApproval(poGRider);</span>
-<span class="pc bpc" id="L452" title="2 of 4 branches missed.">        if (loJSON == null || !&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc bnc" id="L453" title="All 2 branches missed.">            return loJSON == null ? error(&quot;Approval cancelled.&quot;) : loJSON;</span>
+<span class="fc" id="L457">        JSONObject loJSON = ShowDialogFX.getUserApproval(poGRider);</span>
+<span class="pc bpc" id="L458" title="2 of 4 branches missed.">        if (loJSON == null || !&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc bnc" id="L459" title="All 2 branches missed.">            return loJSON == null ? error(&quot;Approval cancelled.&quot;) : loJSON;</span>
         }
-<span class="pc bpc" id="L455" title="1 of 2 branches missed.">        if (Integer.parseInt(loJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= fnUpTo) {</span>
-<span class="fc" id="L456">            return error(&quot;User is not an authorized approving officer.&quot;);</span>
+<span class="pc bpc" id="L461" title="1 of 2 branches missed.">        if (Integer.parseInt(loJSON.get(&quot;nUserLevl&quot;).toString()) &lt;= fnUpTo) {</span>
+<span class="fc" id="L462">            return error(&quot;User is not an authorized approving officer.&quot;);</span>
         }
-<span class="nc" id="L458">        return success();</span>
+<span class="nc" id="L464">        return success();</span>
     }
 
     // =====================================================================
     // Helpers
     // =====================================================================
     static boolean isBlank(Object foValue) {
-<span class="pc bpc" id="L465" title="1 of 4 branches missed.">        return foValue == null || foValue.toString().trim().isEmpty();</span>
+<span class="pc bpc" id="L471" title="1 of 4 branches missed.">        return foValue == null || foValue.toString().trim().isEmpty();</span>
     }
 
     /** True when a query finds a row. */
     protected boolean exists(String fsSQL) throws SQLException {
-<span class="nc" id="L470">        ResultSet loRS = poGRider.executeQuery(fsSQL);</span>
+<span class="nc" id="L476">        ResultSet loRS = poGRider.executeQuery(fsSQL);</span>
         try {
-<span class="nc bnc" id="L472" title="All 4 branches missed.">            return loRS != null &amp;&amp; loRS.next();</span>
+<span class="nc bnc" id="L478" title="All 4 branches missed.">            return loRS != null &amp;&amp; loRS.next();</span>
         } finally {
-<span class="nc" id="L474">            MiscUtil.close(loRS);</span>
+<span class="nc" id="L480">            MiscUtil.close(loRS);</span>
         }
     }
 
     @SuppressWarnings(&quot;unchecked&quot;)
     protected static JSONObject error(String fsMessage) {
-<span class="fc" id="L480">        JSONObject loJSON = new JSONObject();</span>
-<span class="fc" id="L481">        loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="fc" id="L482">        loJSON.put(&quot;message&quot;, fsMessage);</span>
-<span class="fc" id="L483">        return loJSON;</span>
+<span class="fc" id="L486">        JSONObject loJSON = new JSONObject();</span>
+<span class="fc" id="L487">        loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="fc" id="L488">        loJSON.put(&quot;message&quot;, fsMessage);</span>
+<span class="fc" id="L489">        return loJSON;</span>
     }
 
     @SuppressWarnings(&quot;unchecked&quot;)
     protected static JSONObject success() {
-<span class="fc" id="L488">        JSONObject loJSON = new JSONObject();</span>
-<span class="fc" id="L489">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="fc" id="L490">        return loJSON;</span>
+<span class="fc" id="L494">        JSONObject loJSON = new JSONObject();</span>
+<span class="fc" id="L495">        loJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="fc" id="L496">        return loJSON;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

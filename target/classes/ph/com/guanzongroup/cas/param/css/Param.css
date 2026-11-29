@@ -133,3 +133,54 @@
 .related-table { -fx-font-size: 13px; -fx-background-color: #E2E4E8, #FFFFFF; -fx-background-insets: 0, 1; }
 .related-table .column-header-background { -fx-background-color: #F4F5F7; }
 .related-table .column-header .label { -fx-font-weight: bold; -fx-text-fill: #3A414B; }
+
+/******************************************************************************
+ * STANDARD SCREEN LOOK (2026-11-27, approved; same values as cas-po,         *
+ * cas-poqt and cas-clt): body #F4F5F7 with white cards, footer white,         *
+ * 12px labels and fields, darker outlines and table lines.                    *
+ ******************************************************************************/
+.param-footer {
+    -fx-border-color: #D5D8DD transparent transparent transparent;
+}
+.param-card {
+    -fx-border-color: #C3C8CF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.text-field, .text-area, .check-box {
+    -fx-font-size: 12px;
+}
+.text-field, .text-area {
+    -fx-background-color: #A9AFB8, #FFFFFF;
+}
+.text-field:focused, .text-area:focused {
+    -fx-background-color: #FF8201, #FFFFFF;
+}
+.text-field:disabled, .text-field.read-only {
+    -fx-background-color: #B8BDC5, #F4F5F7;
+}
+.tool-button {
+    -fx-background-color: #A9AFB8, #FFFFFF;
+}
+.tool-button:hover { -fx-background-color: #FF8201, #FFF6EC; }
+.tool-button:focused { -fx-background-color: #FF8201, #FFFFFF; }
+.tool-button.tool-primary { -fx-background-color: #FF8201, #FF8201; }
+.tool-button.tool-primary:hover { -fx-background-color: #F07800, #F07800; }
+.check-box > .box {
+    -fx-border-color: #8E959F;
+    -fx-border-radius: 3;
+    -fx-background-color: #FFFFFF;
+}
+.table-view {
+    -fx-border-color: #A9AFB8;
+}
+.table-view .column-header-background {
+    -fx-background-color: #E6E9ED;
+    -fx-border-color: transparent transparent #A9AFB8 transparent;
+}
+.combo-box, .date-picker {
+    -fx-background-color: #A9AFB8, #FFFFFF;
+    -fx-font-size: 12px;
+}
+.combo-box:focused, .date-picker:focused { -fx-background-color: #FF8201, #FFFFFF; }
+.date-picker .text-field { -fx-background-color: transparent; }

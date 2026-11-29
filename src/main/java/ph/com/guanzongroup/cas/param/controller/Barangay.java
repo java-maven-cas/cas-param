@@ -37,4 +37,9 @@ public class Barangay extends ParamRecord {
     protected String browseSql() {
         return "SELECT a.sBrgyIDxx, a.sBrgyName, a.sTownIDxx, a.cHasRoute, a.cBlackLst, a.cRecdStat, IFNULL(b.sTownName, '') xTownName, IFNULL(c.sDescript, '') xProvName FROM Barangay a LEFT JOIN TownCity b ON a.sTownIDxx = b.sTownIDxx LEFT JOIN Province c ON b.sProvIDxx = c.sProvIDxx";
     }
+
+    /** Searches the barangays of one town (null: all), as cas-parameter's searchRecord(value, byCode, id). */
+    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsTownId) throws java.sql.SQLException, org.guanzon.appdriver.base.GuanzonException {
+        return searchWhere(fsValue, fbByCode, fsTownId == null ? null : "a.sTownIDxx = " + org.guanzon.appdriver.base.SQLUtil.toSQL(fsTownId));
+    }
 }

@@ -45,6 +45,7 @@ ph\com\guanzongroup\cas\param\ui\RegionScreen.class
 ph\com\guanzongroup\cas\param\model\Model_Bin.class
 ph\com\guanzongroup\cas\param\ui\ModelScreen.class
 ph\com\guanzongroup\cas\param\controller\Term.class
+ph\com\guanzongroup\cas\param\model\Model_xxxTransactionSource.class
 ph\com\guanzongroup\cas\param\model\Model_Banks_Branch.class
 ph\com\guanzongroup\cas\param\controller\ColorDetail.class
 ph\com\guanzongroup\cas\param\model\Model_Country.class

@@ -217,4 +217,15 @@ public class ParamRecordTest {
     public void reloadNeedsALoadedRecord() throws Exception {
         assertEquals("No record loaded.", record.reload().get("message"));
     }
+
+    @Test
+    public void searchWithACondition() throws Exception {
+        try (MockedStatic<ShowDialogFX> dialog = mockStatic(ShowDialogFX.class)) {
+            dialog.when(() -> ShowDialogFX.Search(any(), anyString(), anyString(), anyString(),
+                    anyString(), anyString(), anyInt())).thenReturn(null);
+            record.searchWhere("x", false, "a.sProvIDxx = '01'");
+            dialog.verify(() -> ShowDialogFX.Search(any(), contains("a.sProvIDxx = '01'"), eq("x"), anyString(),
+                    anyString(), anyString(), eq(1)));
+        }
+    }
 }

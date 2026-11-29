@@ -37,4 +37,9 @@ public class TownCity extends ParamRecord {
     protected String browseSql() {
         return "SELECT a.sTownIDxx, a.sTownName, a.sZippCode, a.sProvIDxx, a.sMuncplCd, a.cRecdStat, a.sModified, a.dModified, IFNULL(b.sDescript, '') xProvName FROM TownCity a LEFT JOIN Province b ON a.sProvIDxx = b.sProvIDxx";
     }
+
+    /** Searches the towns of one province (null: all), as cas-parameter's searchRecord(value, byCode, id). */
+    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsProvinceId) throws java.sql.SQLException, org.guanzon.appdriver.base.GuanzonException {
+        return searchWhere(fsValue, fbByCode, fsProvinceId == null ? null : "a.sProvIDxx = " + org.guanzon.appdriver.base.SQLUtil.toSQL(fsProvinceId));
+    }
 }

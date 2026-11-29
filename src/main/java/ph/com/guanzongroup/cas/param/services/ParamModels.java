@@ -30,6 +30,7 @@ import ph.com.guanzongroup.cas.param.model.Model_TownCity;
 import ph.com.guanzongroup.cas.param.model.Model_Transaction_Account_Chart;
 import ph.com.guanzongroup.cas.param.model.Model_Unit_Conversion;
 import ph.com.guanzongroup.cas.param.model.Model_Warehouse;
+import ph.com.guanzongroup.cas.param.model.Model_xxxTransactionSource;
 import ph.com.guanzongroup.cas.param.model.Model_Brand;
 import ph.com.guanzongroup.cas.param.model.Model_Company;
 import ph.com.guanzongroup.cas.param.model.Model_Department;
@@ -183,6 +184,10 @@ public class ParamModels {
 
     public Model_Warehouse Warehouse() {
         return init(new Model_Warehouse(), "Model_Warehouse", "Warehouse");
+    }
+
+    public Model_xxxTransactionSource TransactionSource() {
+        return init(new Model_xxxTransactionSource(), "Model_xxxTransactionSource", "xxxTransactionSource");
     }
 
     private <T extends Model> T init(T foModel, String fsXml, String fsTable) {

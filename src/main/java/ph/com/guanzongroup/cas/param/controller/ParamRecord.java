@@ -162,8 +162,14 @@ public abstract class ParamRecord extends Parameter {
      */
     @Override
     public JSONObject searchRecord(String fsValue, boolean fbByCode) throws SQLException, GuanzonException {
+        return searchWhere(fsValue, fbByCode, null);
+    }
+
+    /** {@link #searchRecord(String, boolean)} on rows matching one more condition (null: none). */
+    protected JSONObject searchWhere(String fsValue, boolean fbByCode, String fsCondition) throws SQLException, GuanzonException {
         ParamForm loForm = form();
-        JSONObject loRow = ShowDialogFX.Search(poGRider, getSQ_Browse(), fsValue == null ? "" : fsValue,
+        String lsSQL = fsCondition == null || fsCondition.isEmpty() ? getSQ_Browse() : MiscUtil.addCondition(getSQ_Browse(), fsCondition);
+        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, fsValue == null ? "" : fsValue,
                 loForm.getSearchHeaders(), loForm.getSearchColumns(), loForm.getSearchCriteria(), fbByCode ? 0 : 1);
         if (loRow == null) {
             return error("No record loaded.");
