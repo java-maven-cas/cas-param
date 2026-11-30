@@ -243,7 +243,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L243">            } else {</span>
 <span class="nc bnc" id="L244" title="All 4 branches missed.">                Label loLabel = new Label(loField.getLabel() + (loField.isRequired() &amp;&amp; !loField.isReadOnly() ? &quot; *&quot; : &quot;&quot;));</span>
 <span class="nc" id="L245">                loLabel.getStyleClass().add(&quot;field-label&quot;);</span>
-<span class="nc" id="L246">                loCell = new VBox(6, loLabel, loControl);</span>
+<span class="nc" id="L246">                loCell = new VBox(2, loLabel, loControl); //compact: label right above its field</span>
             }
 <span class="nc bnc" id="L248" title="All 2 branches missed.">            if (loField.getType() == FieldType.AREA) {</span>
 <span class="nc bnc" id="L249" title="All 2 branches missed.">                if (lnCol == 1) {</span>

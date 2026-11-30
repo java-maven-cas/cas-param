@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Branch_Cluster_Delivery.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Branch_Cluster_Delivery.java</span></div><h1>Model_Branch_Cluster_Delivery.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.json.simple.JSONObject;
+
+/**
+ *
+ * @author maynevval 07-26-2025
+ */
+<span class="nc" id="L14">public class Model_Branch_Cluster_Delivery extends Model {</span>
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L19">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L21">            poEntity.last();</span>
+<span class="nc" id="L22">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L24">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L26">            poEntity.insertRow();</span>
+<span class="nc" id="L27">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L28">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L30">            poEntity.updateString(&quot;cTrckSize&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L31">            poEntity.updateInt(&quot;nAllocatn&quot;, 0);</span>
+<span class="nc" id="L32">            poEntity.updateInt(&quot;nDelivery&quot;, 0);</span>
+
+<span class="nc" id="L34">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+<span class="nc" id="L35">            ID2 = poEntity.getMetaData().getColumnLabel(2);</span>
+
+<span class="nc" id="L37">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L38">        } catch (SQLException e) {</span>
+<span class="nc" id="L39">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L40">            System.exit(1);</span>
+<span class="nc" id="L41">        }</span>
+<span class="nc" id="L42">    }</span>
+    //Getter &amp; Setter 
+    //sClustrID
+    //cTrckSize*
+    //nAllocatn*
+    //nDelivery*
+
+    //sClustrID
+    public JSONObject setClusterID(String clusterID) {
+<span class="nc" id="L51">        return setValue(&quot;sClustrID&quot;, clusterID);</span>
+    }
+
+    public String getClusterID() {
+<span class="nc" id="L55">        return (String) getValue(&quot;sClustrID&quot;);</span>
+    }
+
+    //cTrckSize
+    public JSONObject setTruckSize(String truckSize) {
+<span class="nc" id="L60">        return setValue(&quot;cTrckSize&quot;, truckSize);</span>
+    }
+
+    public String getTruckSize() {
+<span class="nc" id="L64">        return (String) getValue(&quot;cTrckSize&quot;);</span>
+    }
+
+    //nAllocatn
+    public JSONObject setAllocation(Number allocation) {
+<span class="nc" id="L69">        return setValue(&quot;nAllocatn&quot;, allocation);</span>
+    }
+
+    public Number getAllocation() {
+<span class="nc" id="L73">        return (Number) getValue(&quot;nAllocatn&quot;);</span>
+    }
+
+    //nDelivery
+    public JSONObject setDelivery(Number allocation) {
+<span class="nc" id="L78">        return setValue(&quot;nDelivery&quot;, allocation);</span>
+    }
+
+    public Number getDelivery() {
+<span class="nc" id="L82">        return (Number) getValue(&quot;nDelivery&quot;);</span>
+    }
+
+    //sModified
+    public JSONObject setModifyingId(String modifyingId) {
+<span class="nc" id="L87">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+
+    public String getModifyingId() {
+<span class="nc" id="L91">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    //dModified
+    public JSONObject setModifiedDate(Date modifiedDate) {
+<span class="nc" id="L96">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L100">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L105">        return MiscUtil.getNextCode(this.getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode());</span>
+    }
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

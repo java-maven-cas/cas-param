@@ -1,5 +1,9 @@
 package ph.com.guanzongroup.cas.param.controller;
 
+import java.sql.SQLException;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
 import ph.com.guanzongroup.cas.param.form.Lookup;
 import ph.com.guanzongroup.cas.param.form.ParamForm;
@@ -40,5 +44,16 @@ public class BanksBranch extends ParamRecord {
     @Override
     protected String browseSql() {
         return "SELECT a.sBrBankID, a.sBrBankNm, a.sBrBankCD, a.sBankIDxx, a.cRecdStat, a.sModified, a.dModified, IFNULL(b.sBankName, '') xBankName FROM Banks_Branches a LEFT JOIN Banks b ON a.sBankIDxx = b.sBankIDxx";
+    }
+
+    /**
+     * Searches the branches of one bank (all banks when empty), as
+     * cas-parameter's BanksBranch.searchRecord(value, bankID, byCode). The
+     * record status filter now applies too (cas-parameter dropped it when a
+     * bank was given, so inactive branches could be picked).
+     */
+    public JSONObject searchRecord(String value, String bankID, boolean byCode) throws SQLException, GuanzonException {
+        return searchWhere(value, byCode,
+                bankID == null || bankID.isEmpty() ? null : "a.sBankIDxx = " + SQLUtil.toSQL(bankID));
     }
 }

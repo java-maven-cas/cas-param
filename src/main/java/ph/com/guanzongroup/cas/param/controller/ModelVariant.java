@@ -1,5 +1,11 @@
 package ph.com.guanzongroup.cas.param.controller;
 
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
 import ph.com.guanzongroup.cas.param.form.Lookup;
 import ph.com.guanzongroup.cas.param.form.ParamForm;
@@ -34,6 +40,26 @@ public class ModelVariant extends ParamRecord {
     @Override
     public Model_Model_Variant getModel() {
         return (Model_Model_Variant) super.getModel();
+    }
+
+    /**
+     * Searches the variants of a brand's models (all when the brand is null),
+     * with the columns of cas-parameter's ModelVariant.searchRecordByModel.
+     */
+    public JSONObject searchRecordByModel(String value, boolean byCode, String brandId) throws SQLException, GuanzonException {
+        String lsSQL = getSQ_Browse();
+        if (brandId != null) {
+            lsSQL = MiscUtil.addCondition(lsSQL, "b.sBrandIDx = " + SQLUtil.toSQL(brandId));
+        }
+        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? "" : value,
+                "Code»Model Name»Variant»Year Model»Color",
+                "xModelCde»xModelNme»sDescript»nYearMdlx»xColorNme",
+                "IFNULL(b.sModelCde, '')»IFNULL(b.sDescript, '')»a.sDescript»a.nYearMdlx»IFNULL(c.sDescript, '')",
+                byCode ? 0 : 1);
+        if (loRow == null) {
+            return error("No record loaded.");
+        }
+        return remember(openPicked(loRow));
     }
 
     @Override

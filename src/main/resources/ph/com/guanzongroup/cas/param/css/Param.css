@@ -184,3 +184,15 @@
 }
 .combo-box:focused, .date-picker:focused { -fx-background-color: #FF8201, #FFFFFF; }
 .date-picker .text-field { -fx-background-color: transparent; }
+
+/* COMPACT SCREENS (2026-11-29, approved): 24 px fields, 28 px buttons, tighter padding; text stays 12-13px */
+.param-footer { -fx-padding: 6 12 6 12; -fx-spacing: 4; -fx-min-height: 40; }
+.footer-divider { -fx-min-height: 22; -fx-max-height: 22; }
+.tool-button { -fx-min-height: 28; -fx-pref-height: 28; -fx-padding: 0 10 0 9; -fx-graphic-text-gap: 6; }
+.param-body { -fx-padding: 8 10 10 10; -fx-spacing: 8; }
+.param-card { -fx-padding: 8 10 10 10; }
+.text-field { -fx-min-height: 24; -fx-pref-height: 24; }
+.text-field.search-field { -fx-padding: 0 24px 0 7px; }
+.combo-box, .date-picker { -fx-min-height: 24; -fx-pref-height: 24px; }
+.date-picker .text-field, .combo-box .text-field { -fx-min-height: 0; -fx-pref-height: -1; }
+.related-table .table-row-cell { -fx-cell-size: 24px; }

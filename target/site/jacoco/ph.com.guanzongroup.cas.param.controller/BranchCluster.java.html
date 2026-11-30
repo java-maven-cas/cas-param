@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BranchCluster.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">BranchCluster.java</span></div><h1>BranchCluster.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.Lookup;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/** Branch clusters (from cas-parameter's BranchCluster). */
+<span class="nc" id="L16">public class BranchCluster extends ParamRecord {</span>
+
+<span class="nc" id="L18">    private static final ParamForm FORM = ParamForm.of(&quot;Branch Cluster&quot;, &quot;sClustrID&quot;, &quot;sClustrDs&quot;)</span>
+<span class="nc" id="L19">            .search(&quot;ID»Cluster Name&quot;, &quot;sClustrID»sClustrDs&quot;, &quot;a.sClustrID»a.sClustrDs&quot;)</span>
+<span class="nc" id="L20">            .field(FormField.text(&quot;sClustrID&quot;, &quot;Cluster ID&quot;).newOnly().required(&quot;Cluster ID must not be empty.&quot;))</span>
+<span class="nc" id="L21">            .field(FormField.text(&quot;sClustrDs&quot;, &quot;Cluster name&quot;).required(&quot;Cluster Description must not be empty.&quot;))</span>
+<span class="nc" id="L22">            .field(FormField.lookup(&quot;sIndstCdx&quot;, &quot;Industry&quot;, Lookup.of(&quot;Industry&quot;, &quot;sIndstCdx&quot;, &quot;sDescript&quot;, &quot;ID»Industry&quot;)))</span>
+<span class="nc" id="L23">            .field(FormField.lookup(&quot;sHeadOffc&quot;, &quot;Head office&quot;, Lookup.of(&quot;Branch&quot;, &quot;sBranchCd&quot;, &quot;sBranchNm&quot;, &quot;Code»Branch&quot;)));</span>
+
+    @Override
+    public ParamForm form() {
+<span class="nc" id="L27">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Branch_Cluster createModel() {
+<span class="nc" id="L32">        return new ParamModels(poGRider).BranchCluster();</span>
+    }
+
+    @Override
+    public Model_Branch_Cluster getModel() {
+<span class="nc" id="L37">        return (Model_Branch_Cluster) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L42">        return &quot;SELECT a.sClustrID, a.sClustrDs, a.sIndstCdx, a.sHeadOffc, a.cRecdStat FROM Branch_Cluster a&quot;;</span>
+    }
+
+    /** The clusters of the model's industry (opened by cluster + industry, as before). */
+    @SuppressWarnings(&quot;unchecked&quot;)
+    public JSONObject searchRecordbyIndustry(String value, boolean byCode) throws SQLException, GuanzonException {
+<span class="nc" id="L48">        String lsIndustry = getModel().getIndustryCode();</span>
+<span class="nc bnc" id="L49" title="All 4 branches missed.">        if (lsIndustry == null || lsIndustry.isEmpty()) {</span>
+<span class="nc" id="L50">            return error(&quot;Industry is not set.&quot;);</span>
+        }
+<span class="nc" id="L52">        String lsSQL = MiscUtil.addCondition(browseSql(), &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(lsIndustry));</span>
+<span class="nc bnc" id="L53" title="All 4 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
+                &quot;ID»Cluster Name&quot;, &quot;sClustrID»sClustrDs&quot;, &quot;a.sClustrID»a.sClustrDs&quot;, byCode ? 0 : 1);
+<span class="nc bnc" id="L55" title="All 2 branches missed.">        if (loRow == null) {</span>
+<span class="nc" id="L56">            return error(&quot;No record loaded.&quot;);</span>
+        }
+<span class="nc" id="L58">        return getModel().openRecord(str(loRow.get(&quot;sClustrID&quot;)), lsIndustry);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

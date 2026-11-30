@@ -2,6 +2,14 @@ package ph.com.guanzongroup.cas.param.services;
 
 import org.guanzon.appdriver.agent.services.Model;
 import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.cas.param.model.Model_Category_Level4;
+import ph.com.guanzongroup.cas.param.model.Model_Category_Level3;
+import ph.com.guanzongroup.cas.param.model.Model_Category_Level2;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster_Delivery;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Cluster;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Others;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Area;
+import ph.com.guanzongroup.cas.param.model.Model_Branch;
 import ph.com.guanzongroup.cas.param.model.Model_Account_Chart;
 import ph.com.guanzongroup.cas.param.model.Model_Account_ChartX;
 import ph.com.guanzongroup.cas.param.model.Model_Affiliated_Company;
@@ -184,6 +192,40 @@ public class ParamModels {
 
     public Model_Warehouse Warehouse() {
         return init(new Model_Warehouse(), "Model_Warehouse", "Warehouse");
+    }
+
+    // ---- added 2026-11-29 for cas-invx / cas-po (were only in cas-parameter) ----
+
+    public Model_Branch Branch() {
+        return init(new Model_Branch(), "Model_Branch", "Branch");
+    }
+
+    public Model_Branch_Area BranchArea() {
+        return init(new Model_Branch_Area(), "Model_Branch_Area", "Branch_Area");
+    }
+
+    public Model_Branch_Others BranchOthers() {
+        return init(new Model_Branch_Others(), "Model_Branch_Others", "Branch_Others");
+    }
+
+    public Model_Branch_Cluster BranchCluster() {
+        return init(new Model_Branch_Cluster(), "Model_Branch_Cluster", "Branch_Cluster");
+    }
+
+    public Model_Branch_Cluster_Delivery BranchClusterDelivery() {
+        return init(new Model_Branch_Cluster_Delivery(), "Model_Branch_Cluster_Delivery", "Branch_Cluster_Delivery");
+    }
+
+    public Model_Category_Level2 Category2() {
+        return init(new Model_Category_Level2(), "Model_Category_Level2", "Category_Level2");
+    }
+
+    public Model_Category_Level3 Category3() {
+        return init(new Model_Category_Level3(), "Model_Category_Level3", "Category_Level3");
+    }
+
+    public Model_Category_Level4 Category4() {
+        return init(new Model_Category_Level4(), "Model_Category_Level4", "Category_Level4");
     }
 
     public Model_xxxTransactionSource TransactionSource() {

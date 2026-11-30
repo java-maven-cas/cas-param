@@ -208,7 +208,8 @@ public abstract class ParamRecord extends Parameter {
         return super.newRecord();
     }
 
-    private JSONObject remember(JSONObject foJSON) {
+    /** Notes the keys of a record a search opened (for reopen and the edit checks). */
+    protected JSONObject remember(JSONObject foJSON) {
         if (foJSON != null && "success".equals(foJSON.get("result"))) {
             paLoadedKeys = currentKeys();
         }

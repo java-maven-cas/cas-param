@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Branch.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Branch.java</span></div><h1>Model_Branch.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L13">public class Model_Branch extends Model {</span>
+    
+    private Model_TownCity poTown;
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L19">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+            
+<span class="nc" id="L21">            poEntity.last();</span>
+<span class="nc" id="L22">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L24">            MiscUtil.initRowSet(poEntity);</span>
+            
+            //assign default values
+<span class="nc" id="L27">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+            //end - assign default values
+
+<span class="nc" id="L30">            poEntity.insertRow();</span>
+<span class="nc" id="L31">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L33">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L35">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+            //poTown is intentionally NOT constructed here - see TownCity() below, which builds
+            //it lazily on first access so opening this record never touches the TownCity table.
+
+<span class="nc" id="L39">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L40">        } catch (SQLException e) {</span>
+<span class="nc" id="L41">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L42">            System.exit(1);</span>
+<span class="nc" id="L43">        }</span>
+<span class="nc" id="L44">    }</span>
+    
+    public Model_TownCity TownCity() throws SQLException, GuanzonException{
+<span class="nc bnc" id="L47" title="All 2 branches missed.">        if (poTown == null) {</span>
+<span class="nc" id="L48">            poTown = new Model_TownCity();</span>
+<span class="nc" id="L49">            poTown.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L50">            poTown.setXML(&quot;Model_TownCity&quot;);</span>
+<span class="nc" id="L51">            poTown.setTableName(&quot;TownCity&quot;);</span>
+<span class="nc" id="L52">            poTown.initialize();</span>
+        }
+
+<span class="nc bnc" id="L55" title="All 2 branches missed.">        String townId = (String) (getValue(&quot;sTownIDxx&quot;) == null ? &quot;&quot; : getValue(&quot;sTownIDxx&quot;));</span>
+
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        if (!&quot;&quot;.equals(townId)){</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">            if (poTown.getEditMode() == EditMode.READY &amp;&amp;</span>
+<span class="nc bnc" id="L59" title="All 2 branches missed.">                poTown.getTownId().equals(townId))</span>
+<span class="nc" id="L60">                return poTown;</span>
+            else{
+<span class="nc bnc" id="L62" title="All 2 branches missed.">                if (ReferenceCache.tryLoad(&quot;TownCity&quot;, townId, poTown)) {</span>
+<span class="nc" id="L63">                    return poTown;</span>
+                }
+
+<span class="nc" id="L66">                poJSON = poTown.openRecord(townId);</span>
+
+<span class="nc bnc" id="L68" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))){</span>
+<span class="nc" id="L69">                    ReferenceCache.store(&quot;TownCity&quot;, townId, poTown);</span>
+<span class="nc" id="L70">                    return poTown;</span>
+                }
+                else {
+<span class="nc" id="L73">                    poTown.initialize();</span>
+<span class="nc" id="L74">                    return poTown;</span>
+                }
+            }
+        } else {
+<span class="nc" id="L78">            poTown.initialize();</span>
+<span class="nc" id="L79">            return poTown;</span>
+        }
+    }
+    
+    
+    public JSONObject setBranchCode(String branchCode) {
+<span class="nc" id="L85">        return setValue(&quot;sBranchCd&quot;, branchCode);</span>
+    }
+
+    public String getBranchCode() {
+<span class="nc" id="L89">        return (String) getValue(&quot;sBranchCd&quot;);</span>
+    }
+
+    public JSONObject setBranchName(String modelCode) {
+<span class="nc" id="L93">        return setValue(&quot;sBranchNm&quot;, modelCode);</span>
+    }
+
+    public String getBranchName() {
+<span class="nc" id="L97">        return (String) getValue(&quot;sBranchNm&quot;);</span>
+    }
+
+    public JSONObject setDescription(String description) {
+<span class="nc" id="L101">        return setValue(&quot;sDescript&quot;, description);</span>
+    }
+
+    public String getDescription() {
+<span class="nc" id="L105">        return (String) getValue(&quot;sDescript&quot;);</span>
+    }
+
+    
+    public JSONObject setCompanyId(String companyId) {
+<span class="nc" id="L110">        return setValue(&quot;sCompnyID&quot;, companyId);</span>
+    }
+
+    public String getCompanyId() {
+<span class="nc" id="L114">        return (String) getValue(&quot;sCompnyID&quot;);</span>
+    }
+    
+    public JSONObject setIndustryCode(String industryCode) {
+<span class="nc" id="L118">        return setValue(&quot;sIndstCdx&quot;, industryCode);</span>
+    }
+
+    public String getIndustryCode() {
+<span class="nc" id="L122">        return (String) getValue(&quot;sIndstCdx&quot;);</span>
+    }
+    
+    public JSONObject setAddress(String address) {
+<span class="nc" id="L126">        return setValue(&quot;sAddressx&quot;, address);</span>
+    }
+
+    public String getAddress() {
+<span class="nc" id="L130">        return (String) getValue(&quot;sAddressx&quot;);</span>
+    }
+    
+    public JSONObject setTownId(String townId) {
+<span class="nc" id="L134">        return setValue(&quot;sTownIDxx&quot;, townId);</span>
+    }
+
+    public String getTownId() {
+<span class="nc" id="L138">        return (String) getValue(&quot;sTownIDxx&quot;);</span>
+    }
+    
+    public JSONObject setManagerId(String managerId) {
+<span class="nc" id="L142">        return setValue(&quot;sManagerx&quot;, managerId);</span>
+    }
+
+    public String getManagerId() {
+<span class="nc" id="L146">        return (String) getValue(&quot;sManagerx&quot;);</span>
+    }
+    
+    public JSONObject setSellerCode(String sellerCode) {
+<span class="nc" id="L150">        return setValue(&quot;sSellCode&quot;, sellerCode);</span>
+    }
+
+    public String getSellerCode() {
+<span class="nc" id="L154">        return (String) getValue(&quot;sSellCode&quot;);</span>
+    }
+    
+    public JSONObject isWarehouse(boolean isWarehouse){
+<span class="nc bnc" id="L158" title="All 2 branches missed.">        return setValue(&quot;cWareHous&quot;, isWarehouse == true ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+    
+    public boolean isWarehouse(){
+<span class="nc" id="L162">        return &quot;1&quot;.equals((String) getValue(&quot;cWareHous&quot;));</span>
+    }
+    
+    public JSONObject isServiceCentre(boolean isServiceCentre){
+<span class="nc bnc" id="L166" title="All 2 branches missed.">        return setValue(&quot;cSrvcCntr&quot;, isServiceCentre == true ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+    
+    public boolean isServiceCentre(){
+<span class="nc" id="L170">        return &quot;1&quot;.equals((String) getValue(&quot;cSrvcCntr&quot;));</span>
+    }
+    
+    public JSONObject isAutomate(boolean isAutomate){
+<span class="nc bnc" id="L174" title="All 2 branches missed.">        return setValue(&quot;cAutomate&quot;, isAutomate == true ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+    
+    public boolean isAutomate(){
+<span class="nc" id="L178">        return &quot;1&quot;.equals((String) getValue(&quot;cAutomate&quot;));</span>
+    }
+    
+    public JSONObject isMainOffice(boolean isAutomate){
+<span class="nc bnc" id="L182" title="All 2 branches missed.">        return setValue(&quot;cMainOffc&quot;, isAutomate == true ? &quot;1&quot; : &quot;0&quot;);</span>
+    }
+    
+    public boolean isMainOffice(){
+<span class="nc" id="L186">        return &quot;1&quot;.equals((String) getValue(&quot;cMainOffc&quot;));</span>
+    }
+    
+    public JSONObject setLandLine(String landlineNo) {
+<span class="nc" id="L190">        return setValue(&quot;sTelNumbr&quot;, landlineNo);</span>
+    }
+
+    public String getLandLine() {
+<span class="nc" id="L194">        return (String) getValue(&quot;sTelNumbr&quot;);</span>
+    }
+    
+    public JSONObject setMobile(String mobileNo) {
+<span class="nc" id="L198">        return setValue(&quot;sContactx&quot;, mobileNo);</span>
+    }
+
+    public String getMobile() {
+<span class="nc" id="L202">        return (String) getValue(&quot;sContactx&quot;);</span>
+    }
+
+    public JSONObject setRecordStatus(String recordStatus) {
+<span class="nc" id="L206">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L210">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    } 
+    
+    public JSONObject setModifyingId(String modifyingId){
+<span class="nc" id="L214">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+    }
+    
+    public String getModifyingId(){
+<span class="nc" id="L218">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+    
+    public JSONObject setModifiedDate(Date modifiedDate){
+<span class="nc" id="L222">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+    }
+    
+    public Date getModifiedDate(){
+<span class="nc" id="L226">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+    
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L231">        return &quot;&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

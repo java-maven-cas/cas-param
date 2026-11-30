@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ModelVariant.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">ModelVariant.java</span></div><h1>ModelVariant.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
 
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
 import ph.com.guanzongroup.cas.param.form.Lookup;
 import ph.com.guanzongroup.cas.param.form.ParamForm;
@@ -7,38 +13,58 @@ import ph.com.guanzongroup.cas.param.model.Model_Model_Variant;
 import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 /** Variant of a model: its color, year model and selling price. */
-<span class="fc" id="L10">public class ModelVariant extends ParamRecord {</span>
+<span class="fc" id="L16">public class ModelVariant extends ParamRecord {</span>
 
-<span class="fc" id="L12">    private static final ParamForm FORM = ParamForm.of(&quot;Model Variant&quot;, &quot;sVrntIDxx&quot;, &quot;sDescript&quot;)</span>
-<span class="fc" id="L13">            .search(&quot;ID»Model»Variant»Year Model»Color&quot;, &quot;sVrntIDxx»xModelNme»sDescript»nYearMdlx»xColorNme&quot;,</span>
+<span class="fc" id="L18">    private static final ParamForm FORM = ParamForm.of(&quot;Model Variant&quot;, &quot;sVrntIDxx&quot;, &quot;sDescript&quot;)</span>
+<span class="fc" id="L19">            .search(&quot;ID»Model»Variant»Year Model»Color&quot;, &quot;sVrntIDxx»xModelNme»sDescript»nYearMdlx»xColorNme&quot;,</span>
                     &quot;a.sVrntIDxx»IFNULL(b.sDescript, '')»a.sDescript»a.nYearMdlx»IFNULL(c.sDescript, '')&quot;)
-<span class="fc" id="L15">            .field(FormField.text(&quot;sVrntIDxx&quot;, &quot;Model variant ID&quot;).readOnly())</span>
-<span class="fc" id="L16">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
-<span class="fc" id="L17">            .field(FormField.lookup(&quot;sModelIDx&quot;, &quot;Model&quot;, Lookup.of(&quot;Model&quot;, &quot;sModelIDx&quot;, &quot;sDescript&quot;, &quot;ID»Model&quot;))</span>
-<span class="fc" id="L18">                    .required(&quot;Model must not be empty.&quot;))</span>
-<span class="fc" id="L19">            .field(FormField.lookup(&quot;sColorIDx&quot;, &quot;Color&quot;, Lookup.of(&quot;Color&quot;, &quot;sColorIDx&quot;, &quot;sDescript&quot;, &quot;ID»Color&quot;))</span>
-<span class="fc" id="L20">                    .required(&quot;Color must not be empty.&quot;))</span>
-<span class="fc" id="L21">            .field(FormField.number(&quot;nYearMdlx&quot;, &quot;Year model&quot;).wholeNumber().required(&quot;Invalid year model.&quot;))</span>
-<span class="fc" id="L22">            .field(FormField.number(&quot;nSelPrice&quot;, &quot;Selling price&quot;));</span>
+<span class="fc" id="L21">            .field(FormField.text(&quot;sVrntIDxx&quot;, &quot;Model variant ID&quot;).readOnly())</span>
+<span class="fc" id="L22">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
+<span class="fc" id="L23">            .field(FormField.lookup(&quot;sModelIDx&quot;, &quot;Model&quot;, Lookup.of(&quot;Model&quot;, &quot;sModelIDx&quot;, &quot;sDescript&quot;, &quot;ID»Model&quot;))</span>
+<span class="fc" id="L24">                    .required(&quot;Model must not be empty.&quot;))</span>
+<span class="fc" id="L25">            .field(FormField.lookup(&quot;sColorIDx&quot;, &quot;Color&quot;, Lookup.of(&quot;Color&quot;, &quot;sColorIDx&quot;, &quot;sDescript&quot;, &quot;ID»Color&quot;))</span>
+<span class="fc" id="L26">                    .required(&quot;Color must not be empty.&quot;))</span>
+<span class="fc" id="L27">            .field(FormField.number(&quot;nYearMdlx&quot;, &quot;Year model&quot;).wholeNumber().required(&quot;Invalid year model.&quot;))</span>
+<span class="fc" id="L28">            .field(FormField.number(&quot;nSelPrice&quot;, &quot;Selling price&quot;));</span>
 
     @Override
     public ParamForm form() {
-<span class="fc" id="L26">        return FORM;</span>
+<span class="fc" id="L32">        return FORM;</span>
     }
 
     @Override
     protected Model_Model_Variant createModel() {
-<span class="nc" id="L31">        return new ParamModels(poGRider).ModelVariant();</span>
+<span class="nc" id="L37">        return new ParamModels(poGRider).ModelVariant();</span>
     }
 
     @Override
     public Model_Model_Variant getModel() {
-<span class="nc" id="L36">        return (Model_Model_Variant) super.getModel();</span>
+<span class="nc" id="L42">        return (Model_Model_Variant) super.getModel();</span>
+    }
+
+    /**
+     * Searches the variants of a brand's models (all when the brand is null),
+     * with the columns of cas-parameter's ModelVariant.searchRecordByModel.
+     */
+    public JSONObject searchRecordByModel(String value, boolean byCode, String brandId) throws SQLException, GuanzonException {
+<span class="nc" id="L50">        String lsSQL = getSQ_Browse();</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        if (brandId != null) {</span>
+<span class="nc" id="L52">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;b.sBrandIDx = &quot; + SQLUtil.toSQL(brandId));</span>
+        }
+<span class="nc bnc" id="L54" title="All 4 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
+                &quot;Code»Model Name»Variant»Year Model»Color&quot;,
+                &quot;xModelCde»xModelNme»sDescript»nYearMdlx»xColorNme&quot;,
+                &quot;IFNULL(b.sModelCde, '')»IFNULL(b.sDescript, '')»a.sDescript»a.nYearMdlx»IFNULL(c.sDescript, '')&quot;,
+                byCode ? 0 : 1);
+<span class="nc bnc" id="L59" title="All 2 branches missed.">        if (loRow == null) {</span>
+<span class="nc" id="L60">            return error(&quot;No record loaded.&quot;);</span>
+        }
+<span class="nc" id="L62">        return remember(openPicked(loRow));</span>
     }
 
     @Override
     protected String browseSql() {
-<span class="nc" id="L41">        return &quot;SELECT a.sVrntIDxx, a.sDescript, a.nSelPrice, a.nYearMdlx, a.sModelIDx, a.sColorIDx, a.cRecdStat,&quot;</span>
+<span class="nc" id="L67">        return &quot;SELECT a.sVrntIDxx, a.sDescript, a.nSelPrice, a.nYearMdlx, a.sModelIDx, a.sColorIDx, a.cRecdStat,&quot;</span>
                 + &quot; IFNULL(b.sModelCde, '') xModelCde, IFNULL(b.sDescript, '') xModelNme, IFNULL(c.sDescript, '') xColorNme&quot;
                 + &quot; FROM Model_Variant a&quot;
                 + &quot; LEFT JOIN Model b ON a.sModelIDx = b.sModelIDx&quot;

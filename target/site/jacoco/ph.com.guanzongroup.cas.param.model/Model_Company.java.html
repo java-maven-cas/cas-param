@@ -11,163 +11,194 @@ import org.guanzon.appdriver.constant.EditMode;
 import org.guanzon.appdriver.agent.services.ReferenceCache;
 import org.guanzon.appdriver.constant.RecordStatus;
 import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
 
-<span class="nc" id="L15">public class Model_Company extends Model {</span>
+<span class="nc" id="L16">public class Model_Company extends Model {</span>
     
     @Override
     public void initialize() {
         try {
-<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+<span class="nc" id="L21">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
 
-<span class="nc" id="L22">            poEntity.last();</span>
-<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+<span class="nc" id="L23">            poEntity.last();</span>
+<span class="nc" id="L24">            poEntity.moveToInsertRow();</span>
 
-<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+<span class="nc" id="L26">            MiscUtil.initRowSet(poEntity);</span>
 
             //assign default values
-<span class="nc" id="L28">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
+<span class="nc" id="L29">            poEntity.updateString(&quot;cRecdStat&quot;, RecordStatus.ACTIVE);</span>
             //end - assign default values
 
-<span class="nc" id="L31">            poEntity.insertRow();</span>
-<span class="nc" id="L32">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L32">            poEntity.insertRow();</span>
+<span class="nc" id="L33">            poEntity.moveToCurrentRow();</span>
 
-<span class="nc" id="L34">            poEntity.absolute(1);</span>
+<span class="nc" id="L35">            poEntity.absolute(1);</span>
 
-<span class="nc" id="L36">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
+<span class="nc" id="L37">            ID = poEntity.getMetaData().getColumnLabel(1);</span>
 
-<span class="nc" id="L38">            pnEditMode = EditMode.UNKNOWN;</span>
-<span class="nc" id="L39">        } catch (SQLException e) {</span>
-<span class="nc" id="L40">            logwrapr.severe(e.getMessage());</span>
-<span class="nc" id="L41">            System.exit(1);</span>
-<span class="nc" id="L42">        }</span>
-<span class="nc" id="L43">    }</span>
+<span class="nc" id="L39">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L40">        } catch (SQLException e) {</span>
+<span class="nc" id="L41">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L42">            System.exit(1);</span>
+<span class="nc" id="L43">        }</span>
+<span class="nc" id="L44">    }</span>
 
     public JSONObject setCompanyId(String companyId) {
-<span class="nc" id="L46">        return setValue(&quot;sCompnyID&quot;, companyId);</span>
+<span class="nc" id="L47">        return setValue(&quot;sCompnyID&quot;, companyId);</span>
     }
 
     public String getCompanyId() {
-<span class="nc" id="L50">        return (String) getValue(&quot;sCompnyID&quot;);</span>
+<span class="nc" id="L51">        return (String) getValue(&quot;sCompnyID&quot;);</span>
     }
 
     public JSONObject setCompanyName(String companyName) {
-<span class="nc" id="L54">        return setValue(&quot;sCompnyNm&quot;, companyName);</span>
+<span class="nc" id="L55">        return setValue(&quot;sCompnyNm&quot;, companyName);</span>
     }
 
     public String getCompanyName() {
-<span class="nc" id="L58">        return (String) getValue(&quot;sCompnyNm&quot;);</span>
+<span class="nc" id="L59">        return (String) getValue(&quot;sCompnyNm&quot;);</span>
     }
     
     public JSONObject setCompanyCode(String companyCode) {
-<span class="nc" id="L62">        return setValue(&quot;sCompnyCd&quot;, companyCode);</span>
+<span class="nc" id="L63">        return setValue(&quot;sCompnyCd&quot;, companyCode);</span>
     }
 
     public String getCompanyCode() {
-<span class="nc" id="L66">        return (String) getValue(&quot;sCompnyCd&quot;);</span>
+<span class="nc" id="L67">        return (String) getValue(&quot;sCompnyCd&quot;);</span>
     }
     
     public JSONObject setCompanyAddress(String companyAddress) {
-<span class="nc" id="L70">        return setValue(&quot;sAddressx&quot;, companyAddress);</span>
+<span class="nc" id="L71">        return setValue(&quot;sAddressx&quot;, companyAddress);</span>
     }
 
     public String getCompanyAddress() {
-<span class="nc" id="L74">        return (String) getValue(&quot;sAddressx&quot;);</span>
+<span class="nc" id="L75">        return (String) getValue(&quot;sAddressx&quot;);</span>
     }
     
-    /** The company's town (TownCity.sTownIDxx). The TownCity reference comes back when TownCity moves to cas-param. */
+    /** The company's town (TownCity.sTownIDxx); see {@link #TownCity()}. */
     public JSONObject setCompanyTownId(String companyTownId) {
-<span class="nc" id="L79">        return setValue(&quot;sTownIDxx&quot;, companyTownId);</span>
+<span class="nc" id="L80">        return setValue(&quot;sTownIDxx&quot;, companyTownId);</span>
     }
 
     public String getCompanyTownId() {
-<span class="nc" id="L83">        return (String) getValue(&quot;sTownIDxx&quot;);</span>
+<span class="nc" id="L84">        return (String) getValue(&quot;sTownIDxx&quot;);</span>
     }
     
     public JSONObject setTIN(String TIN) {
-<span class="nc" id="L87">        return setValue(&quot;sTaxIDNox&quot;, TIN);</span>
+<span class="nc" id="L88">        return setValue(&quot;sTaxIDNox&quot;, TIN);</span>
     }
 
     public String getTIN() {
-<span class="nc" id="L91">        return (String) getValue(&quot;sTaxIDNox&quot;);</span>
+<span class="nc" id="L92">        return (String) getValue(&quot;sTaxIDNox&quot;);</span>
     }
     
     public JSONObject setEmployerNo(String employerNo) {
-<span class="nc" id="L95">        return setValue(&quot;sEmplyrNo&quot;, employerNo);</span>
+<span class="nc" id="L96">        return setValue(&quot;sEmplyrNo&quot;, employerNo);</span>
     }
 
     public String getEmployerNo() {
-<span class="nc" id="L99">        return (String) getValue(&quot;sEmplyrNo&quot;);</span>
+<span class="nc" id="L100">        return (String) getValue(&quot;sEmplyrNo&quot;);</span>
     }
     
     public JSONObject setRecordStatus(String recordStatus){
-<span class="nc" id="L103">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
+<span class="nc" id="L104">        return setValue(&quot;cRecdStat&quot;, recordStatus);</span>
     }
 
     public String getRecordStatus() {
-<span class="nc" id="L107">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+<span class="nc" id="L108">        return (String) getValue(&quot;cRecdStat&quot;);</span>
     }
 
     public JSONObject setModifyingId(String modifyingId) {
-<span class="nc" id="L111">        return setValue(&quot;sModified&quot;, modifyingId);</span>
+<span class="nc" id="L112">        return setValue(&quot;sModified&quot;, modifyingId);</span>
     }
 
     public String getModifyingId() {
-<span class="nc" id="L115">        return (String) getValue(&quot;sModified&quot;);</span>
+<span class="nc" id="L116">        return (String) getValue(&quot;sModified&quot;);</span>
     }
 
     public JSONObject setModifiedDate(Date modifiedDate) {
-<span class="nc" id="L119">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
+<span class="nc" id="L120">        return setValue(&quot;dModified&quot;, modifiedDate);</span>
     }
 
     public Date getModifiedDate() {
-<span class="nc" id="L123">        return (Date) getValue(&quot;dModified&quot;);</span>
+<span class="nc" id="L124">        return (Date) getValue(&quot;dModified&quot;);</span>
     }
     
     
     @Override
     public String getNextCode() {
-<span class="nc" id="L129">        return &quot;&quot;;</span>
+<span class="nc" id="L130">        return &quot;&quot;;</span>
     }
     
     @Override
     public JSONObject openRecord(String id) throws SQLException, GuanzonException {
-<span class="nc" id="L134">        poJSON = new JSONObject();</span>
+<span class="nc" id="L135">        poJSON = new JSONObject();</span>
 
-<span class="nc" id="L136">        String lsSQL = MiscUtil.makeSelect(this);</span>
+<span class="nc" id="L137">        String lsSQL = MiscUtil.makeSelect(this);</span>
 
         //replace the condition based on the primary key column of the record
-<span class="nc" id="L139">        lsSQL = MiscUtil.addCondition(lsSQL, ID + &quot; = &quot; + SQLUtil.toSQL(id));</span>
+<span class="nc" id="L140">        lsSQL = MiscUtil.addCondition(lsSQL, ID + &quot; = &quot; + SQLUtil.toSQL(id));</span>
 
-<span class="nc" id="L141">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
+<span class="nc" id="L142">        ResultSet loRS = poGRider.executeQuery(lsSQL);</span>
 
         try {
-<span class="nc bnc" id="L144" title="All 2 branches missed.">            if (loRS.next()) {</span>
-<span class="nc bnc" id="L145" title="All 2 branches missed.">                for (int lnCtr = 1; lnCtr &lt;= loRS.getMetaData().getColumnCount(); lnCtr++) {</span>
-<span class="nc" id="L146">                    setValue(lnCtr, loRS.getObject(lnCtr));</span>
+<span class="nc bnc" id="L145" title="All 2 branches missed.">            if (loRS.next()) {</span>
+<span class="nc bnc" id="L146" title="All 2 branches missed.">                for (int lnCtr = 1; lnCtr &lt;= loRS.getMetaData().getColumnCount(); lnCtr++) {</span>
+<span class="nc" id="L147">                    setValue(lnCtr, loRS.getObject(lnCtr));</span>
                 }
                 
-<span class="nc" id="L149">                MiscUtil.close(loRS);               </span>
+<span class="nc" id="L150">                MiscUtil.close(loRS);               </span>
                 
-<span class="nc" id="L151">                setCompanyTownId((String) getValue(&quot;sTownIDxx&quot;));</span>
+<span class="nc" id="L152">                setCompanyTownId((String) getValue(&quot;sTownIDxx&quot;));</span>
                 
-<span class="nc" id="L153">                pnEditMode = EditMode.READY;</span>
+<span class="nc" id="L154">                pnEditMode = EditMode.READY;</span>
 
-<span class="nc" id="L155">                poJSON = new JSONObject();</span>
-<span class="nc" id="L156">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
-<span class="nc" id="L157">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
+<span class="nc" id="L156">                poJSON = new JSONObject();</span>
+<span class="nc" id="L157">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
+<span class="nc" id="L158">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
             } else {
-<span class="nc" id="L159">                poJSON = new JSONObject();</span>
-<span class="nc" id="L160">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L161">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
+<span class="nc" id="L160">                poJSON = new JSONObject();</span>
+<span class="nc" id="L161">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L162">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
             }
-<span class="nc" id="L163">        } catch (SQLException e) {</span>
-<span class="nc" id="L164">            logError(getCurrentMethodName() + &quot;»&quot; + e.getMessage());</span>
-<span class="nc" id="L165">            poJSON = new JSONObject();</span>
-<span class="nc" id="L166">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
-<span class="nc" id="L167">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L168">        }</span>
+<span class="nc" id="L164">        } catch (SQLException e) {</span>
+<span class="nc" id="L165">            logError(getCurrentMethodName() + &quot;»&quot; + e.getMessage());</span>
+<span class="nc" id="L166">            poJSON = new JSONObject();</span>
+<span class="nc" id="L167">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
+<span class="nc" id="L168">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
+<span class="nc" id="L169">        }</span>
 
-<span class="nc" id="L170">        return poJSON;</span>
+<span class="nc" id="L171">        return poJSON;</span>
+    }
+
+    private Model_TownCity poTownCity;
+
+    /**
+     * The company's town (as cas-parameter's Model_Company.TownCity()), loaded
+     * on first use and kept in ReferenceCache like the other TownCity lookups.
+     */
+    public Model_TownCity TownCity() throws SQLException, GuanzonException {
+<span class="nc bnc" id="L181" title="All 2 branches missed.">        if (poTownCity == null) {</span>
+<span class="nc" id="L182">            poTownCity = new ParamModels(poGRider).TownCity();</span>
+        }
+<span class="nc bnc" id="L184" title="All 2 branches missed.">        String lsTownId = getCompanyTownId() == null ? &quot;&quot; : getCompanyTownId();</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">        if (lsTownId.isEmpty()) {</span>
+<span class="nc" id="L186">            poTownCity.initialize();</span>
+<span class="nc" id="L187">            return poTownCity;</span>
+        }
+<span class="nc bnc" id="L189" title="All 4 branches missed.">        if (poTownCity.getEditMode() == EditMode.READY &amp;&amp; lsTownId.equals(poTownCity.getTownId())) {</span>
+<span class="nc" id="L190">            return poTownCity;</span>
+        }
+<span class="nc bnc" id="L192" title="All 2 branches missed.">        if (ReferenceCache.tryLoad(&quot;TownCity&quot;, lsTownId, poTownCity)) {</span>
+<span class="nc" id="L193">            return poTownCity;</span>
+        }
+<span class="nc" id="L195">        poJSON = poTownCity.openRecord(lsTownId);</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L197">            ReferenceCache.store(&quot;TownCity&quot;, lsTownId, poTownCity);</span>
+        } else {
+<span class="nc" id="L199">            poTownCity.initialize();</span>
+        }
+<span class="nc" id="L201">        return poTownCity;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

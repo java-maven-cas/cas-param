@@ -1,0 +1,50 @@
+package ph.com.guanzongroup.cas.param.controller;
+
+import java.sql.SQLException;
+import org.guanzon.appdriver.agent.services.ReferenceCache;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Category_Level3;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/** Category level 3 (from cas-parameter's CategoryLevel3). */
+public class CategoryLevel3 extends ParamRecord {
+
+    private static final ParamForm FORM = ParamForm.of("Category Level 3", "sCategrCd", "sDescript")
+            .search("ID»Description", "sCategrCd»sDescript", "a.sCategrCd»a.sDescript")
+            .field(FormField.text("sCategrCd", "Category code").readOnly().required("Category must not be empty."))
+            .field(FormField.text("sDescript", "Description").required("Description must not be empty."));
+
+    @Override
+    public ParamForm form() {
+        return FORM;
+    }
+
+    @Override
+    protected Model_Category_Level3 createModel() {
+        return new ParamModels(poGRider).Category3();
+    }
+
+    @Override
+    public Model_Category_Level3 getModel() {
+        return (Model_Category_Level3) super.getModel();
+    }
+
+    @Override
+    protected String browseSql() {
+        return "SELECT a.* FROM Category_Level3 a";
+    }
+
+    /** Same as searchRecord (kept: cas-parameter had both). */
+    public JSONObject searchRecordWithStatus(String value, boolean byCode) throws SQLException, GuanzonException {
+        return searchRecord(value, byCode);
+    }
+
+    @Override
+    protected void saveComplete() {
+        super.saveComplete();
+        ReferenceCache.invalidate("Category_Level3", getModel().getCategoryId());
+    }
+}

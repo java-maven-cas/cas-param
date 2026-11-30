@@ -4,6 +4,11 @@ import java.sql.SQLException;
 import org.guanzon.appdriver.base.GRiderCAS;
 import org.guanzon.appdriver.base.GuanzonException;
 import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel4;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel3;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel2;
+import ph.com.guanzongroup.cas.param.controller.BranchCluster;
+import ph.com.guanzongroup.cas.param.controller.Branch;
 import ph.com.guanzongroup.cas.param.controller.AccountChart;
 import ph.com.guanzongroup.cas.param.controller.AffiliatedCompany;
 import ph.com.guanzongroup.cas.param.controller.Banks;
@@ -182,6 +187,28 @@ public class ParamControllers {
 
     public Warehouse Warehouse() throws SQLException, GuanzonException {
         return init(new Warehouse());
+    }
+
+    // ---- added 2026-11-29 for cas-invx / cas-po (were only in cas-parameter) ----
+
+    public Branch Branch() throws SQLException, GuanzonException {
+        return init(new Branch());
+    }
+
+    public BranchCluster BranchCluster() throws SQLException, GuanzonException {
+        return init(new BranchCluster());
+    }
+
+    public CategoryLevel2 CategoryLevel2() throws SQLException, GuanzonException {
+        return init(new CategoryLevel2());
+    }
+
+    public CategoryLevel3 CategoryLevel3() throws SQLException, GuanzonException {
+        return init(new CategoryLevel3());
+    }
+
+    public CategoryLevel4 CategoryLevel4() throws SQLException, GuanzonException {
+        return init(new CategoryLevel4());
     }
 
     private <T extends ParamRecord> T init(T foRecord) throws SQLException, GuanzonException {

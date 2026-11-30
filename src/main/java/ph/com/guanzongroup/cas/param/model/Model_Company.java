@@ -11,6 +11,7 @@ import org.guanzon.appdriver.constant.EditMode;
 import org.guanzon.appdriver.agent.services.ReferenceCache;
 import org.guanzon.appdriver.constant.RecordStatus;
 import org.json.simple.JSONObject;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 public class Model_Company extends Model {
     
@@ -74,7 +75,7 @@ public class Model_Company extends Model {
         return (String) getValue("sAddressx");
     }
     
-    /** The company's town (TownCity.sTownIDxx). The TownCity reference comes back when TownCity moves to cas-param. */
+    /** The company's town (TownCity.sTownIDxx); see {@link #TownCity()}. */
     public JSONObject setCompanyTownId(String companyTownId) {
         return setValue("sTownIDxx", companyTownId);
     }
@@ -168,5 +169,35 @@ public class Model_Company extends Model {
         }
 
         return poJSON;
+    }
+
+    private Model_TownCity poTownCity;
+
+    /**
+     * The company's town (as cas-parameter's Model_Company.TownCity()), loaded
+     * on first use and kept in ReferenceCache like the other TownCity lookups.
+     */
+    public Model_TownCity TownCity() throws SQLException, GuanzonException {
+        if (poTownCity == null) {
+            poTownCity = new ParamModels(poGRider).TownCity();
+        }
+        String lsTownId = getCompanyTownId() == null ? "" : getCompanyTownId();
+        if (lsTownId.isEmpty()) {
+            poTownCity.initialize();
+            return poTownCity;
+        }
+        if (poTownCity.getEditMode() == EditMode.READY && lsTownId.equals(poTownCity.getTownId())) {
+            return poTownCity;
+        }
+        if (ReferenceCache.tryLoad("TownCity", lsTownId, poTownCity)) {
+            return poTownCity;
+        }
+        poJSON = poTownCity.openRecord(lsTownId);
+        if ("success".equals((String) poJSON.get("result"))) {
+            ReferenceCache.store("TownCity", lsTownId, poTownCity);
+        } else {
+            poTownCity.initialize();
+        }
+        return poTownCity;
     }
 }

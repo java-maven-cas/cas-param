@@ -243,7 +243,7 @@ public abstract class ParamScreen implements Initializable, ScreenInterface {
             } else {
                 Label loLabel = new Label(loField.getLabel() + (loField.isRequired() && !loField.isReadOnly() ? " *" : ""));
                 loLabel.getStyleClass().add("field-label");
-                loCell = new VBox(6, loLabel, loControl);
+                loCell = new VBox(2, loLabel, loControl); //compact: label right above its field
             }
             if (loField.getType() == FieldType.AREA) {
                 if (lnCol == 1) {

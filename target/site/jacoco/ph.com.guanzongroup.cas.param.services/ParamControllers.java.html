@@ -4,6 +4,11 @@ import java.sql.SQLException;
 import org.guanzon.appdriver.base.GRiderCAS;
 import org.guanzon.appdriver.base.GuanzonException;
 import org.guanzon.appdriver.base.LogWrapper;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel4;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel3;
+import ph.com.guanzongroup.cas.param.controller.CategoryLevel2;
+import ph.com.guanzongroup.cas.param.controller.BranchCluster;
+import ph.com.guanzongroup.cas.param.controller.Branch;
 import ph.com.guanzongroup.cas.param.controller.AccountChart;
 import ph.com.guanzongroup.cas.param.controller.AffiliatedCompany;
 import ph.com.guanzongroup.cas.param.controller.Banks;
@@ -51,148 +56,170 @@ public class ParamControllers {
     private final GRiderCAS poGRider;
     private final LogWrapper poLogWrapper;
 
-<span class="nc" id="L54">    public ParamControllers(GRiderCAS foGRider, LogWrapper foLogWrapper) {</span>
-<span class="nc" id="L55">        poGRider = foGRider;</span>
-<span class="nc" id="L56">        poLogWrapper = foLogWrapper;</span>
-<span class="nc" id="L57">    }</span>
+<span class="nc" id="L59">    public ParamControllers(GRiderCAS foGRider, LogWrapper foLogWrapper) {</span>
+<span class="nc" id="L60">        poGRider = foGRider;</span>
+<span class="nc" id="L61">        poLogWrapper = foLogWrapper;</span>
+<span class="nc" id="L62">    }</span>
 
     public AccountChart AccountChart() throws SQLException, GuanzonException {
-<span class="nc" id="L60">        return init(new AccountChart());</span>
+<span class="nc" id="L65">        return init(new AccountChart());</span>
     }
 
     public AffiliatedCompany AffiliatedCompany() throws SQLException, GuanzonException {
-<span class="nc" id="L64">        return init(new AffiliatedCompany());</span>
+<span class="nc" id="L69">        return init(new AffiliatedCompany());</span>
     }
 
     public Banks Banks() throws SQLException, GuanzonException {
-<span class="nc" id="L68">        return init(new Banks());</span>
+<span class="nc" id="L73">        return init(new Banks());</span>
     }
 
     public BanksBranch BanksBranch() throws SQLException, GuanzonException {
-<span class="nc" id="L72">        return init(new BanksBranch());</span>
+<span class="nc" id="L77">        return init(new BanksBranch());</span>
     }
 
     public Barangay Barangay() throws SQLException, GuanzonException {
-<span class="nc" id="L76">        return init(new Barangay());</span>
+<span class="nc" id="L81">        return init(new Barangay());</span>
     }
 
     public Bin Bin() throws SQLException, GuanzonException {
-<span class="nc" id="L80">        return init(new Bin());</span>
+<span class="nc" id="L85">        return init(new Bin());</span>
     }
 
     public Brand Brand() throws SQLException, GuanzonException {
-<span class="nc" id="L84">        return init(new Brand());</span>
+<span class="nc" id="L89">        return init(new Brand());</span>
     }
 
     public Category Category() throws SQLException, GuanzonException {
-<span class="nc" id="L88">        return init(new Category());</span>
+<span class="nc" id="L93">        return init(new Category());</span>
     }
 
     public Color Color() throws SQLException, GuanzonException {
-<span class="nc" id="L92">        return init(new Color());</span>
+<span class="nc" id="L97">        return init(new Color());</span>
     }
 
     public ColorDetail ColorDetail() throws SQLException, GuanzonException {
-<span class="nc" id="L96">        return init(new ColorDetail());</span>
+<span class="nc" id="L101">        return init(new ColorDetail());</span>
     }
 
     public Company Company() throws SQLException, GuanzonException {
-<span class="nc" id="L100">        return init(new Company());</span>
+<span class="nc" id="L105">        return init(new Company());</span>
     }
 
     public Country Country() throws SQLException, GuanzonException {
-<span class="nc" id="L104">        return init(new Country());</span>
+<span class="nc" id="L109">        return init(new Country());</span>
     }
 
     public Department Department() throws SQLException, GuanzonException {
-<span class="nc" id="L108">        return init(new Department());</span>
+<span class="nc" id="L113">        return init(new Department());</span>
     }
 
     public Industry Industry() throws SQLException, GuanzonException {
-<span class="nc" id="L112">        return init(new Industry());</span>
+<span class="nc" id="L117">        return init(new Industry());</span>
     }
 
     public InventoryCountType InventoryCountType() throws SQLException, GuanzonException {
-<span class="nc" id="L116">        return init(new InventoryCountType());</span>
+<span class="nc" id="L121">        return init(new InventoryCountType());</span>
     }
 
     public InventoryLocation InventoryLocation() throws SQLException, GuanzonException {
-<span class="nc" id="L120">        return init(new InventoryLocation());</span>
+<span class="nc" id="L125">        return init(new InventoryLocation());</span>
     }
 
     public InventoryType InventoryType() throws SQLException, GuanzonException {
-<span class="nc" id="L124">        return init(new InventoryType());</span>
+<span class="nc" id="L129">        return init(new InventoryType());</span>
     }
 
     public Made Made() throws SQLException, GuanzonException {
-<span class="nc" id="L128">        return init(new Made());</span>
+<span class="nc" id="L133">        return init(new Made());</span>
     }
 
     public Measure Measurement() throws SQLException, GuanzonException {
-<span class="nc" id="L132">        return init(new Measure());</span>
+<span class="nc" id="L137">        return init(new Measure());</span>
     }
 
     public Model Model() throws SQLException, GuanzonException {
-<span class="nc" id="L136">        return init(new Model());</span>
+<span class="nc" id="L141">        return init(new Model());</span>
     }
 
     public ModelVariant ModelVariant() throws SQLException, GuanzonException {
-<span class="nc" id="L140">        return init(new ModelVariant());</span>
+<span class="nc" id="L145">        return init(new ModelVariant());</span>
     }
 
     public Project Project() throws SQLException, GuanzonException {
-<span class="nc" id="L144">        return init(new Project());</span>
+<span class="nc" id="L149">        return init(new Project());</span>
     }
 
     public Province Province() throws SQLException, GuanzonException {
-<span class="nc" id="L148">        return init(new Province());</span>
+<span class="nc" id="L153">        return init(new Province());</span>
     }
 
     public Region Region() throws SQLException, GuanzonException {
-<span class="nc" id="L152">        return init(new Region());</span>
+<span class="nc" id="L157">        return init(new Region());</span>
     }
 
     public Relationship Relationship() throws SQLException, GuanzonException {
-<span class="nc" id="L156">        return init(new Relationship());</span>
+<span class="nc" id="L161">        return init(new Relationship());</span>
     }
 
     public Section Section() throws SQLException, GuanzonException {
-<span class="nc" id="L160">        return init(new Section());</span>
+<span class="nc" id="L165">        return init(new Section());</span>
     }
 
     public TaxCode TaxCode() throws SQLException, GuanzonException {
-<span class="nc" id="L164">        return init(new TaxCode());</span>
+<span class="nc" id="L169">        return init(new TaxCode());</span>
     }
 
     public Term Term() throws SQLException, GuanzonException {
-<span class="nc" id="L168">        return init(new Term());</span>
+<span class="nc" id="L173">        return init(new Term());</span>
     }
 
     public TownCity TownCity() throws SQLException, GuanzonException {
-<span class="nc" id="L172">        return init(new TownCity());</span>
+<span class="nc" id="L177">        return init(new TownCity());</span>
     }
 
     public TransactionAccountChart TransactionAccountChart() throws SQLException, GuanzonException {
-<span class="nc" id="L176">        return init(new TransactionAccountChart());</span>
+<span class="nc" id="L181">        return init(new TransactionAccountChart());</span>
     }
 
     public UnitConversion UnitConversion() throws SQLException, GuanzonException {
-<span class="nc" id="L180">        return init(new UnitConversion());</span>
+<span class="nc" id="L185">        return init(new UnitConversion());</span>
     }
 
     public Warehouse Warehouse() throws SQLException, GuanzonException {
-<span class="nc" id="L184">        return init(new Warehouse());</span>
+<span class="nc" id="L189">        return init(new Warehouse());</span>
+    }
+
+    // ---- added 2026-11-29 for cas-invx / cas-po (were only in cas-parameter) ----
+
+    public Branch Branch() throws SQLException, GuanzonException {
+<span class="nc" id="L195">        return init(new Branch());</span>
+    }
+
+    public BranchCluster BranchCluster() throws SQLException, GuanzonException {
+<span class="nc" id="L199">        return init(new BranchCluster());</span>
+    }
+
+    public CategoryLevel2 CategoryLevel2() throws SQLException, GuanzonException {
+<span class="nc" id="L203">        return init(new CategoryLevel2());</span>
+    }
+
+    public CategoryLevel3 CategoryLevel3() throws SQLException, GuanzonException {
+<span class="nc" id="L207">        return init(new CategoryLevel3());</span>
+    }
+
+    public CategoryLevel4 CategoryLevel4() throws SQLException, GuanzonException {
+<span class="nc" id="L211">        return init(new CategoryLevel4());</span>
     }
 
     private &lt;T extends ParamRecord&gt; T init(T foRecord) throws SQLException, GuanzonException {
-<span class="nc bnc" id="L188" title="All 2 branches missed.">        if (poGRider == null) {</span>
-<span class="nc" id="L189">            throw new IllegalStateException(&quot;ParamControllers: the application driver is not set.&quot;);</span>
+<span class="nc bnc" id="L215" title="All 2 branches missed.">        if (poGRider == null) {</span>
+<span class="nc" id="L216">            throw new IllegalStateException(&quot;ParamControllers: the application driver is not set.&quot;);</span>
         }
-<span class="nc" id="L191">        foRecord.setApplicationDriver(poGRider);</span>
-<span class="nc" id="L192">        foRecord.setWithParentClass(false);</span>
-<span class="nc" id="L193">        foRecord.setLogWrapper(poLogWrapper);</span>
-<span class="nc" id="L194">        foRecord.initialize();</span>
-<span class="nc" id="L195">        return foRecord;</span>
+<span class="nc" id="L218">        foRecord.setApplicationDriver(poGRider);</span>
+<span class="nc" id="L219">        foRecord.setWithParentClass(false);</span>
+<span class="nc" id="L220">        foRecord.setLogWrapper(poLogWrapper);</span>
+<span class="nc" id="L221">        foRecord.initialize();</span>
+<span class="nc" id="L222">        return foRecord;</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

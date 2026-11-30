@@ -90,6 +90,21 @@ public class AccountChart extends ParamRecord {
         return 0;
     }
 
+    /**
+     * Searches the accounts of an industry and GL code (no filter when null),
+     * as cas-cashflow's AccountChart.searchRecord(value, byCode, industryCode, glCode).
+     */
+    public JSONObject searchRecord(String value, boolean byCode, String industryCode, String glCode) throws SQLException, GuanzonException {
+        String lsCondition = "";
+        if (industryCode != null) {
+            lsCondition = "a.sIndstCde = " + SQLUtil.toSQL(industryCode);
+        }
+        if (glCode != null) {
+            lsCondition += (lsCondition.isEmpty() ? "" : " AND ") + "a.sGLCodexx = " + SQLUtil.toSQL(glCode);
+        }
+        return searchWhere(value, byCode, lsCondition);
+    }
+
     /** Account code, parent and industry. */
     @Override
     protected JSONObject openPicked(JSONObject foRow) throws SQLException, GuanzonException {

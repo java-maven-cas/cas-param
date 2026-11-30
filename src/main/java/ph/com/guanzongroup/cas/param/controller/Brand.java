@@ -2,6 +2,7 @@ package ph.com.guanzongroup.cas.param.controller;
 
 import java.sql.SQLException;
 import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.SQLUtil;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
 import ph.com.guanzongroup.cas.param.form.Lookup;
@@ -38,6 +39,20 @@ public class Brand extends ParamRecord {
     protected String browseSql() {
         return "SELECT a.sBrandIDx, a.sDescript, a.sIndstCdx, a.cRecdStat, a.sModified, a.dModified, b.sDescript xIndstDsc"
                 + " FROM Brand a LEFT JOIN Industry b ON a.sIndstCdx = b.sIndstCdx";
+    }
+
+    /**
+     * Searches the brands of an industry (all industries when null), as
+     * cas-parameter's Brand.searchRecord(value, byCode, industryCode): the
+     * result also carries the picked "sBrandIDx".
+     */
+    public JSONObject searchRecord(String value, boolean byCode, String industryCode) throws SQLException, GuanzonException {
+        JSONObject loJSON = searchWhere(value, byCode,
+                industryCode == null ? null : "a.sIndstCdx = " + SQLUtil.toSQL(industryCode));
+        if ("success".equals(loJSON.get("result"))) {
+            loJSON.put("sBrandIDx", getModel().getBrandId());
+        }
+        return loJSON;
     }
 
     /** A new brand belongs to the user's industry. */
