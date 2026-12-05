@@ -1,8 +1,8 @@
 package ph.com.guanzongroup.cas.param.ui;
 
 import java.util.ServiceLoader;
-import org.guanzon.appdriver.agent.screen.ScreenEntry;
-import org.guanzon.appdriver.agent.screen.ScreenProvider;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenEntry;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenProvider;
 import org.junit.Test;
 
 import static org.junit.Assert.*;

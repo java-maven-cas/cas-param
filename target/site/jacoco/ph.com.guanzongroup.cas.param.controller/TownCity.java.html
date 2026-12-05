@@ -39,8 +39,8 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
     }
 
     /** Searches the towns of one province (null: all), as cas-parameter's searchRecord(value, byCode, id). */
-    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsProvinceId) throws java.sql.SQLException, org.guanzon.appdriver.base.GuanzonException {
-<span class="nc bnc" id="L43" title="All 2 branches missed.">        return searchWhere(fsValue, fbByCode, fsProvinceId == null ? null : &quot;a.sProvIDxx = &quot; + org.guanzon.appdriver.base.SQLUtil.toSQL(fsProvinceId));</span>
+    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsProvinceId) throws java.sql.SQLException, ph.com.guanzongroup.appdriver.base.GuanzonException {
+<span class="nc bnc" id="L43" title="All 2 branches missed.">        return searchWhere(fsValue, fbByCode, fsProvinceId == null ? null : &quot;a.sProvIDxx = &quot; + ph.com.guanzongroup.appdriver.base.SQLUtil.toSQL(fsProvinceId));</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

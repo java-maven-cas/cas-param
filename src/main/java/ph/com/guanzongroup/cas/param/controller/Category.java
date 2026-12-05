@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.param.controller;
 
 import java.sql.SQLException;
-import org.guanzon.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
 import ph.com.guanzongroup.cas.param.form.Lookup;
@@ -45,7 +45,7 @@ public class Category extends ParamRecord {
 
     /** Categories of one industry, as cas-parameter's Category.searchRecord(value, byCode, industryCode). */
     public JSONObject searchRecord(String value, boolean byCode, String industryCode) throws SQLException, GuanzonException {
-        return searchWhere(value, byCode, "a.sIndstCdx = " + org.guanzon.appdriver.base.SQLUtil.toSQL(industryCode));
+        return searchWhere(value, byCode, "a.sIndstCdx = " + ph.com.guanzongroup.appdriver.base.SQLUtil.toSQL(industryCode));
     }
 
     @Override

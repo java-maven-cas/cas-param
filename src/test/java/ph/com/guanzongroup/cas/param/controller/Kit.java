@@ -2,10 +2,10 @@ package ph.com.guanzongroup.cas.param.controller;
 
 import java.util.HashMap;
 import java.util.Map;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import org.json.simple.JSONObject;
 
 import static org.mockito.ArgumentMatchers.any;
