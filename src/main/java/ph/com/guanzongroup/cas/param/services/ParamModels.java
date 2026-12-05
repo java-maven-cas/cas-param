@@ -38,7 +38,9 @@ import ph.com.guanzongroup.cas.param.model.Model_TownCity;
 import ph.com.guanzongroup.cas.param.model.Model_Transaction_Account_Chart;
 import ph.com.guanzongroup.cas.param.model.Model_Unit_Conversion;
 import ph.com.guanzongroup.cas.param.model.Model_Warehouse;
+import ph.com.guanzongroup.cas.param.model.Model_Insurance_Type;
 import ph.com.guanzongroup.cas.param.model.Model_xxxTransactionSource;
+import ph.com.guanzongroup.cas.param.model.Model_xxxTransactionSourceTable;
 import ph.com.guanzongroup.cas.param.model.Model_Brand;
 import ph.com.guanzongroup.cas.param.model.Model_Company;
 import ph.com.guanzongroup.cas.param.model.Model_Department;
@@ -228,8 +230,17 @@ public class ParamModels {
         return init(new Model_Category_Level4(), "Model_Category_Level4", "Category_Level4");
     }
 
+    /** Insurance types (Insurance_Type; from cas-parameter, 2026-12-05). */
+    public Model_Insurance_Type InsuranceType() {
+        return init(new Model_Insurance_Type(), "Model_Insurance_Type", "Insurance_Type");
+    }
+
     public Model_xxxTransactionSource TransactionSource() {
         return init(new Model_xxxTransactionSource(), "Model_xxxTransactionSource", "xxxTransactionSource");
+    }
+
+    public Model_xxxTransactionSourceTable TransactionSourceTable() {
+        return init(new Model_xxxTransactionSourceTable(), "Model_xxxTransactionSourceTable", "xxxTransactionSourceTable");
     }
 
     private <T extends Model> T init(T foModel, String fsXml, String fsTable) {

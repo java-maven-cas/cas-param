@@ -4,6 +4,7 @@ ph\com\guanzongroup\cas\param\controller\BranchCluster.class
 ph\com\guanzongroup\cas\param\form\FormField.class
 ph\com\guanzongroup\cas\param\model\Model_Inv_Type.class
 ph\com\guanzongroup\cas\param\controller\Brand.class
+ph\com\guanzongroup\cas\param\controller\TransactionSource.class
 ph\com\guanzongroup\cas\param\model\Model_TownCity.class
 ph\com\guanzongroup\cas\param\model\Model_Section.class
 ph\com\guanzongroup\cas\param\controller\UnitConversion.class
@@ -17,6 +18,7 @@ ph\com\guanzongroup\cas\param\model\Model_Region.class
 ph\com\guanzongroup\cas\param\ui\BrandScreen.class
 ph\com\guanzongroup\cas\param\model\Model_Made.class
 ph\com\guanzongroup\cas\param\ui\BarangayScreen.class
+ph\com\guanzongroup\cas\param\controller\TransactionSourceTable.class
 ph\com\guanzongroup\cas\param\controller\Barangay.class
 ph\com\guanzongroup\cas\param\ui\InventoryLocationScreen.class
 ph\com\guanzongroup\cas\param\ui\MadeScreen.class
@@ -29,10 +31,13 @@ ph\com\guanzongroup\cas\param\ui\TermScreen.class
 ph\com\guanzongroup\cas\param\controller\CategoryLevel3.class
 ph\com\guanzongroup\cas\param\model\Model_Province.class
 ph\com\guanzongroup\cas\param\services\ParamModels.class
+ph\com\guanzongroup\cas\param\model\Model_Insurance_Type.class
 ph\com\guanzongroup\cas\param\controller\Bin.class
 ph\com\guanzongroup\cas\param\form\ParamForm.class
 ph\com\guanzongroup\cas\param\ui\ProvinceScreen.class
 ph\com\guanzongroup\cas\param\ui\TaxCodeScreen.class
+ph\com\guanzongroup\cas\param\controller\BranchArea.class
+ph\com\guanzongroup\cas\param\controller\InsuranceType.class
 ph\com\guanzongroup\cas\param\controller\Banks.class
 ph\com\guanzongroup\cas\param\controller\Region.class
 ph\com\guanzongroup\cas\param\ui\CompanyScreen.class
@@ -67,6 +72,7 @@ ph\com\guanzongroup\cas\param\model\Model_Barangay.class
 ph\com\guanzongroup\cas\param\model\Model_Account_ChartX.class
 ph\com\guanzongroup\cas\param\services\ParamControllers.class
 ph\com\guanzongroup\cas\param\controller\Category.class
+ph\com\guanzongroup\cas\param\model\Model_xxxTransactionSourceTable.class
 ph\com\guanzongroup\cas\param\model\Model_Term.class
 ph\com\guanzongroup\cas\param\model\Model_Branch_Cluster.class
 ph\com\guanzongroup\cas\param\ui\InventoryCountTypeScreen.class

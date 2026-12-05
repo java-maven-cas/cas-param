@@ -43,19 +43,24 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
                 + &quot; LEFT JOIN Inv_Type c ON a.sInvTypCd = c.sInvTypCd&quot;;
     }
 
+    /** Categories of one industry, as cas-parameter's Category.searchRecord(value, byCode, industryCode). */
+    public JSONObject searchRecord(String value, boolean byCode, String industryCode) throws SQLException, GuanzonException {
+<span class="nc" id="L48">        return searchWhere(value, byCode, &quot;a.sIndstCdx = &quot; + org.guanzon.appdriver.base.SQLUtil.toSQL(industryCode));</span>
+    }
+
     @Override
     public JSONObject newRecord() throws SQLException, GuanzonException {
-<span class="nc" id="L48">        JSONObject loJSON = super.newRecord();</span>
-<span class="nc bnc" id="L49" title="All 2 branches missed.">        if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
-<span class="nc" id="L50">            getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+<span class="nc" id="L53">        JSONObject loJSON = super.newRecord();</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">        if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
+<span class="nc" id="L55">            getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
         }
-<span class="nc" id="L52">        return loJSON;</span>
+<span class="nc" id="L57">        return loJSON;</span>
     }
 
     @Override
     public JSONObject isEntryOkay() throws SQLException {
-<span class="nc" id="L57">        getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
-<span class="nc" id="L58">        return super.isEntryOkay();</span>
+<span class="nc" id="L62">        getModel().setValue(&quot;sIndstCdx&quot;, poGRider.getIndustry());</span>
+<span class="nc" id="L63">        return super.isEntryOkay();</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

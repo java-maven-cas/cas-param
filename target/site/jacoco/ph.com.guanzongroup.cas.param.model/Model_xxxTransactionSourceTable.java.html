@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_xxxTransactionSourceTable.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_xxxTransactionSourceTable.java</span></div><h1>Model_xxxTransactionSourceTable.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.GuanzonException;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.guanzon.appdriver.constant.Logical;
+import org.guanzon.appdriver.constant.RecordStatus;
+import org.json.simple.JSONObject;
+
+<span class="nc" id="L15">public class Model_xxxTransactionSourceTable extends Model {</span>
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L20">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;) + XML, getTable());</span>
+
+<span class="nc" id="L22">            poEntity.last();</span>
+<span class="nc" id="L23">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L25">            MiscUtil.initRowSet(poEntity);</span>
+
+<span class="nc" id="L27">            poEntity.insertRow();</span>
+<span class="nc" id="L28">            poEntity.moveToCurrentRow();</span>
+
+<span class="nc" id="L30">            poEntity.absolute(1);</span>
+
+            //assign default values
+<span class="nc" id="L33">            poEntity.updateString(&quot;cTablePri&quot;, &quot;1&quot;);</span>
+<span class="nc" id="L34">            poEntity.updateString(&quot;cTableTyp&quot;, &quot;0&quot;);</span>
+<span class="nc" id="L35">            poEntity.updateString(&quot;cRecdStat&quot;, &quot;1&quot;);</span>
+           
+            //end - assign default values
+
+<span class="nc" id="L39">            ID = &quot;sSourceCD&quot;;</span>
+<span class="nc" id="L40">            ID2 = &quot;sTableNme&quot;;</span>
+
+            //initialize other connections
+            //end - initialize other connections
+<span class="nc" id="L44">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L45">        } catch (SQLException e) {</span>
+<span class="nc" id="L46">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L47">            System.exit(1);</span>
+<span class="nc" id="L48">        }</span>
+<span class="nc" id="L49">    }</span>
+
+    public JSONObject setSourceCode(String sourceCode) {
+<span class="nc" id="L52">        return setValue(&quot;sSourceCD&quot;, sourceCode);</span>
+    }
+
+    public String getSourceCode() {
+<span class="nc" id="L56">        return (String) getValue(&quot;sSourceCD&quot;);</span>
+    }
+
+    public JSONObject setTableNme(String tblName) {
+<span class="nc" id="L60">        return setValue(&quot;sTableNme&quot;, tblName);</span>
+    }
+
+    public String getTableNme() {
+<span class="nc" id="L64">        return (String) getValue(&quot;sTableNme&quot;);</span>
+    }
+
+    public JSONObject setTablePri(String tblPri) {
+<span class="nc" id="L68">        return setValue(&quot;cTablePri&quot;, tblPri);</span>
+    }
+
+    public String getTablePri() {
+<span class="nc" id="L72">        return (String) getValue(&quot;cTablePri&quot;);</span>
+    }
+
+    public JSONObject setTableType(String tblType) {
+<span class="nc" id="L76">        return setValue(&quot;cTableTyp&quot;, tblType);</span>
+    }
+
+    public String getTableType() {
+<span class="nc" id="L80">        return (String) getValue(&quot;cTableTyp&quot;);</span>
+    }
+    
+    public JSONObject setRecordStatus(String status) {
+<span class="nc" id="L84">        return setValue(&quot;cRecdStat&quot;, status);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L88">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+    
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L94">        return MiscUtil.getNextCode(getTable(), ID, true, poGRider.getGConnection().getConnection(), poGRider.getBranchCode());</span>
+    }
+    
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -43,6 +43,11 @@ public class Category extends ParamRecord {
                 + " LEFT JOIN Inv_Type c ON a.sInvTypCd = c.sInvTypCd";
     }
 
+    /** Categories of one industry, as cas-parameter's Category.searchRecord(value, byCode, industryCode). */
+    public JSONObject searchRecord(String value, boolean byCode, String industryCode) throws SQLException, GuanzonException {
+        return searchWhere(value, byCode, "a.sIndstCdx = " + org.guanzon.appdriver.base.SQLUtil.toSQL(industryCode));
+    }
+
     @Override
     public JSONObject newRecord() throws SQLException, GuanzonException {
         JSONObject loJSON = super.newRecord();

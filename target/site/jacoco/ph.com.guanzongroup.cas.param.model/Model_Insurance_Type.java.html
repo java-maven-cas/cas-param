@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Model_Insurance_Type.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.model</a> &gt; <span class="el_source">Model_Insurance_Type.java</span></div><h1>Model_Insurance_Type.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.model;
+
+import java.sql.SQLException;
+import java.util.Date;
+import org.guanzon.appdriver.agent.services.Model;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.constant.EditMode;
+import org.json.simple.JSONObject;
+<span class="nc" id="L9">public class Model_Insurance_Type extends Model {</span>
+
+    @Override
+    public void initialize() {
+        try {
+<span class="nc" id="L14">            poEntity = MiscUtil.xml2ResultSet(System.getProperty(&quot;sys.default.path.metadata&quot;)</span>
+<span class="nc" id="L15">                    + &quot;/Model_Insurance_Type.xml&quot;, getTable());</span>
+
+<span class="nc" id="L17">            poEntity.last();</span>
+<span class="nc" id="L18">            poEntity.moveToInsertRow();</span>
+
+<span class="nc" id="L20">            MiscUtil.initRowSet(poEntity);</span>
+<span class="nc" id="L21">            poEntity.updateString(&quot;cRecdStat&quot;, &quot;1&quot;);   // ACTIVE</span>
+
+<span class="nc" id="L23">            poEntity.insertRow();</span>
+<span class="nc" id="L24">            poEntity.moveToCurrentRow();</span>
+<span class="nc" id="L25">            poEntity.absolute(1);</span>
+
+<span class="nc" id="L27">            ID = &quot;sInsTypID&quot;;</span>
+
+<span class="nc" id="L29">            pnEditMode = EditMode.UNKNOWN;</span>
+<span class="nc" id="L30">        } catch (SQLException e) {</span>
+<span class="nc" id="L31">            logwrapr.severe(e.getMessage());</span>
+<span class="nc" id="L32">            System.exit(1);</span>
+<span class="nc" id="L33">        }</span>
+<span class="nc" id="L34">    }</span>
+
+    public JSONObject setInsuranceTypeID(String value) {
+<span class="nc" id="L37">        return setValue(&quot;sInsTypID&quot;, value);</span>
+    }
+
+    public String getInsuranceTypeID() {
+<span class="nc" id="L41">        return (String) getValue(&quot;sInsTypID&quot;);</span>
+    }
+
+    public JSONObject setInsuranceTypeName(String value) {
+<span class="nc" id="L45">        return setValue(&quot;sInsTypNm&quot;, value);</span>
+    }
+
+    public String getInsuranceTypeName() {
+<span class="nc" id="L49">        return (String) getValue(&quot;sInsTypNm&quot;);</span>
+    }
+
+    public JSONObject setRegistrationType(String value) {
+<span class="nc" id="L53">        return setValue(&quot;cRegisTyp&quot;, value);</span>
+    }
+
+    public String getRegistrationType() {
+<span class="nc" id="L57">        return (String) getValue(&quot;cRegisTyp&quot;);</span>
+    }
+
+    public JSONObject setMonitor(String value) {
+<span class="nc" id="L61">        return setValue(&quot;cMonitorx&quot;, value);</span>
+    }
+
+    public String getMonitor() {
+<span class="nc" id="L65">        return (String) getValue(&quot;cMonitorx&quot;);</span>
+    }
+
+    public JSONObject setRecordStatus(String value) {
+<span class="nc" id="L69">        return setValue(&quot;cRecdStat&quot;, value);</span>
+    }
+
+    public String getRecordStatus() {
+<span class="nc" id="L73">        return (String) getValue(&quot;cRecdStat&quot;);</span>
+    }
+
+    public JSONObject setModifiedBy(String value) {
+<span class="nc" id="L77">        return setValue(&quot;sModified&quot;, value);</span>
+    }
+
+    public String getModifiedBy() {
+<span class="nc" id="L81">        return (String) getValue(&quot;sModified&quot;);</span>
+    }
+
+    public JSONObject setModifiedDate(Date value) {
+<span class="nc" id="L85">        return setValue(&quot;dModified&quot;, value);</span>
+    }
+
+    public Date getModifiedDate() {
+<span class="nc" id="L89">        return (Date) getValue(&quot;dModified&quot;);</span>
+    }
+
+    @Override
+    public String getNextCode() {
+<span class="nc" id="L94">        return MiscUtil.getNextCode(getTable(), ID, true,</span>
+<span class="nc" id="L95">                poGRider.getGConnection().getConnection(), poGRider.getBranchCode());</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

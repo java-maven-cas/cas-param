@@ -1,6 +1,9 @@
 package ph.com.guanzongroup.cas.param.controller;
 
 import java.sql.SQLException;
+import org.guanzon.appdriver.agent.ShowDialogFX;
+import org.guanzon.appdriver.base.MiscUtil;
+import org.guanzon.appdriver.base.SQLUtil;
 import org.guanzon.appdriver.base.GuanzonException;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FormField;
@@ -73,5 +76,29 @@ public class Model extends ParamRecord {
     public JSONObject isEntryOkay() throws SQLException {
         getModel().setValue("sIndstCdx", poGRider.getIndustry());
         return super.isEntryOkay();
+    }
+
+    /**
+     * Models of an industry (all when null) with an extra SQL condition (none
+     * when null), searched by model code, or by ID when byCode: as
+     * cas-parameter's searchRecordbyIndustryWCondition (used by the MC promos).
+     */
+    public JSONObject searchRecordbyIndustryWCondition(String value, boolean byCode, String industryId, String condition) throws SQLException, GuanzonException {
+        String lsSQL = getSQ_Browse();
+        if (industryId != null) {
+            lsSQL = MiscUtil.addCondition(lsSQL, "a.sIndstCdx = " + SQLUtil.toSQL(industryId));
+        }
+        if (condition != null) {
+            lsSQL = MiscUtil.addCondition(lsSQL, condition);
+        }
+        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? "" : value,
+                "ID»Description»Model Code»Mfg. Year»Brand",
+                "sModelIDx»sDescript»sModelCde»nMfgYearx»xBrandNme",
+                "a.sModelIDx»a.sDescript»a.sModelCde»a.nMfgYearx»b.sDescript",
+                byCode ? 0 : 2); //as cas-parameter: not by code = by Model Code (third column)
+        if (loRow == null) {
+            return error("No record loaded.");
+        }
+        return remember(openPicked(loRow));
     }
 }

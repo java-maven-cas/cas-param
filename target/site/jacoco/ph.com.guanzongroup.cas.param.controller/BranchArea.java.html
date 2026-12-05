@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BranchArea.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">cas-param</a> &gt; <a href="index.source.html" class="el_package">ph.com.guanzongroup.cas.param.controller</a> &gt; <span class="el_source">BranchArea.java</span></div><h1>BranchArea.java</h1><pre class="source lang-java linenums">package ph.com.guanzongroup.cas.param.controller;
+
+import ph.com.guanzongroup.cas.param.form.FormField;
+import ph.com.guanzongroup.cas.param.form.ParamForm;
+import ph.com.guanzongroup.cas.param.model.Model_Branch_Area;
+import ph.com.guanzongroup.cas.param.services.ParamModels;
+
+/**
+ * Branch area: a group of branches with its manager (cas-parameter's
+ * BranchArea; searched by code and area name). Used by the MC promos' area
+ * filter (cas-sls); no parameter screen yet.
+ */
+<span class="nc" id="L13">public class BranchArea extends ParamRecord {</span>
+
+<span class="nc" id="L15">    private static final ParamForm FORM = ParamForm.of(&quot;Branch Area&quot;, &quot;sAreaCode&quot;, &quot;sAreaDesc&quot;)</span>
+<span class="nc" id="L16">            .search(&quot;Code»Area Name&quot;, &quot;sAreaCode»sAreaDesc&quot;, &quot;a.sAreaCode»a.sAreaDesc&quot;)</span>
+<span class="nc" id="L17">            .field(FormField.text(&quot;sAreaCode&quot;, &quot;Area code&quot;).readOnly())</span>
+<span class="nc" id="L18">            .field(FormField.text(&quot;sAreaDesc&quot;, &quot;Area name&quot;).required(&quot;Area name must not be empty.&quot;))</span>
+<span class="nc" id="L19">            .field(FormField.text(&quot;sAreaMngr&quot;, &quot;Area manager&quot;))</span>
+<span class="nc" id="L20">            .field(FormField.text(&quot;sAreaMail&quot;, &quot;E-mail&quot;));</span>
+
+    @Override
+    public ParamForm form() {
+<span class="nc" id="L24">        return FORM;</span>
+    }
+
+    @Override
+    protected Model_Branch_Area createModel() {
+<span class="nc" id="L29">        return new ParamModels(poGRider).BranchArea();</span>
+    }
+
+    @Override
+    public Model_Branch_Area getModel() {
+<span class="nc" id="L34">        return (Model_Branch_Area) super.getModel();</span>
+    }
+
+    @Override
+    protected String browseSql() {
+<span class="nc" id="L39">        return &quot;SELECT a.sAreaCode, a.sAreaDesc, a.sAreaMngr, a.sAreaMail, a.cDivision, a.cRecdStat, a.sModified, a.dModified FROM Branch_Area a&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

@@ -32,6 +32,7 @@ import ph.com.guanzongroup.cas.param.controller.Model;
 import ph.com.guanzongroup.cas.param.controller.ModelVariant;
 import ph.com.guanzongroup.cas.param.controller.Project;
 import ph.com.guanzongroup.cas.param.controller.Province;
+import ph.com.guanzongroup.cas.param.controller.BranchArea;
 import ph.com.guanzongroup.cas.param.controller.Region;
 import ph.com.guanzongroup.cas.param.controller.Relationship;
 import ph.com.guanzongroup.cas.param.controller.Section;
@@ -42,6 +43,9 @@ import ph.com.guanzongroup.cas.param.controller.TransactionAccountChart;
 import ph.com.guanzongroup.cas.param.controller.UnitConversion;
 import ph.com.guanzongroup.cas.param.controller.Warehouse;
 import ph.com.guanzongroup.cas.param.controller.ParamRecord;
+import ph.com.guanzongroup.cas.param.controller.InsuranceType;
+import ph.com.guanzongroup.cas.param.controller.TransactionSource;
+import ph.com.guanzongroup.cas.param.controller.TransactionSourceTable;
 
 /**
  * Creates the parameter controllers, ready to search or start a new record.
@@ -153,6 +157,10 @@ public class ParamControllers {
         return init(new Province());
     }
 
+    public BranchArea BranchArea() throws SQLException, GuanzonException {
+        return init(new BranchArea());
+    }
+
     public Region Region() throws SQLException, GuanzonException {
         return init(new Region());
     }
@@ -209,6 +217,35 @@ public class ParamControllers {
 
     public CategoryLevel4 CategoryLevel4() throws SQLException, GuanzonException {
         return init(new CategoryLevel4());
+    }
+
+    /**
+     * Insurance types (Insurance_Type; lookups only, no screen yet). From cas-parameter (2026-12-05); its factory
+     * kept one per factory and called newRecord() - here a new one per call, without newRecord(), like the others.
+     */
+    public InsuranceType InsuranceType() throws SQLException, GuanzonException {
+        return initParameter(new InsuranceType());
+    }
+
+    /** Transaction sources (xxxTransactionSource; lookups only, no screen). As cas-parameter, without newRecord(). */
+    public TransactionSource TransactionSource() throws SQLException, GuanzonException {
+        return initParameter(new TransactionSource());
+    }
+
+    /** Tables of a transaction source (xxxTransactionSourceTable; lookups only, no screen). */
+    public TransactionSourceTable TransactionSourceTable() throws SQLException, GuanzonException {
+        return initParameter(new TransactionSourceTable());
+    }
+
+    private <T extends org.guanzon.appdriver.agent.services.Parameter> T initParameter(T foRecord) throws SQLException, GuanzonException {
+        if (poGRider == null) {
+            throw new IllegalStateException("ParamControllers: the application driver is not set.");
+        }
+        foRecord.setApplicationDriver(poGRider);
+        foRecord.setWithParentClass(false);
+        foRecord.setLogWrapper(poLogWrapper);
+        foRecord.initialize();
+        return foRecord;
     }
 
     private <T extends ParamRecord> T init(T foRecord) throws SQLException, GuanzonException {
