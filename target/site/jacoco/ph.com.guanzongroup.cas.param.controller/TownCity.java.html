@@ -11,7 +11,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L12">    private static final ParamForm FORM = ParamForm.of(&quot;Town / City&quot;, &quot;sTownIDxx&quot;, &quot;sTownName&quot;)</span>
 <span class="fc" id="L13">            .search(&quot;ID»Town»Province»Zip Code»Municipal Code&quot;, &quot;sTownIDxx»sTownName»xProvName»sZippCode»sMuncplCd&quot;,</span>
-                    &quot;a.sTownIDxx»a.sTownName»IFNULL(b.sDescript, '')»a.sZippCode»a.sMuncplCd&quot;)
+<span class="fc" id="L14">                    &quot;a.sTownIDxx»a.sTownName»IFNULL(b.sDescript, '')»a.sZippCode»a.sMuncplCd&quot;)</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sTownIDxx&quot;, &quot;Town ID&quot;).readOnly())</span>
 <span class="fc" id="L16">            .field(FormField.text(&quot;sTownName&quot;, &quot;Town name&quot;).required(&quot;Town must not be empty.&quot;))</span>
 <span class="fc" id="L17">            .field(FormField.lookup(&quot;sProvIDxx&quot;, &quot;Province&quot;, Lookup.of(&quot;Province&quot;, &quot;sProvIDxx&quot;, &quot;sDescript&quot;, &quot;ID»Province&quot;)).required(&quot;Province must not be empty.&quot;))</span>

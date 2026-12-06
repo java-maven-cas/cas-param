@@ -38,7 +38,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L39">    private static final ParamForm FORM = ParamForm.of(&quot;Account Chart&quot;, &quot;sAcctCode&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L40">            .search(&quot;ID»Description»GL Code»Industry&quot;, &quot;sAcctCode»sDescript»sGLCodexx»xIndustry&quot;,</span>
-                    &quot;a.sAcctCode»a.sDescript»a.sGLCodexx»IFNULL(b.sDescript, '')&quot;)
+<span class="fc" id="L41">                    &quot;a.sAcctCode»a.sDescript»a.sGLCodexx»IFNULL(b.sDescript, '')&quot;)</span>
 <span class="fc" id="L42">            .field(FormField.text(&quot;sAcctCode&quot;, &quot;Account code&quot;).required(&quot;Account code must not be empty.&quot;))</span>
 <span class="fc" id="L43">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
 <span class="fc" id="L44">            .field(FormField.lookup(&quot;sIndstCde&quot;, &quot;Industry&quot;, Lookup.of(&quot;Industry&quot;, &quot;sIndstCdx&quot;, &quot;sDescript&quot;, &quot;ID»Industry&quot;))</span>
@@ -49,7 +49,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="fc" id="L49">                    Lookup.of(&quot;Transaction_Account_Chart&quot;, &quot;sGLCodexx&quot;, &quot;sGLDescxx&quot;, &quot;Code»General Ledger&quot;))</span>
 <span class="fc" id="L50">                    .required(&quot;GL code must not be empty.&quot;))</span>
 <span class="fc" id="L51">            .field(FormField.choice(&quot;cAcctType&quot;, &quot;Account type&quot;,</span>
-                    &quot;A&quot;, &quot;Asset&quot;, &quot;L&quot;, &quot;Liability&quot;, &quot;O&quot;, &quot;Owner's Equity&quot;, &quot;R&quot;, &quot;Revenue&quot;, &quot;E&quot;, &quot;Expenses&quot;)
+<span class="fc" id="L52">                    &quot;A&quot;, &quot;Asset&quot;, &quot;L&quot;, &quot;Liability&quot;, &quot;O&quot;, &quot;Owner's Equity&quot;, &quot;R&quot;, &quot;Revenue&quot;, &quot;E&quot;, &quot;Expenses&quot;)</span>
 <span class="fc" id="L53">                    .required(&quot;Account Type must not be empty.&quot;))</span>
 <span class="fc" id="L54">            .field(FormField.choice(&quot;cBalTypex&quot;, &quot;Balance type&quot;, &quot;D&quot;, &quot;Debit&quot;, &quot;C&quot;, &quot;Credit&quot;)</span>
 <span class="fc" id="L55">                    .required(&quot;Balance Type must not be empty.&quot;))</span>

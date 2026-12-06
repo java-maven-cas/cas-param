@@ -50,8 +50,8 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L50">            return error(&quot;Industry is not set.&quot;);</span>
         }
 <span class="nc" id="L52">        String lsSQL = MiscUtil.addCondition(browseSql(), &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(lsIndustry));</span>
-<span class="nc bnc" id="L53" title="All 4 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
-                &quot;ID»Cluster Name&quot;, &quot;sClustrID»sClustrDs&quot;, &quot;a.sClustrID»a.sClustrDs&quot;, byCode ? 0 : 1);
+<span class="nc bnc" id="L53" title="All 2 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
+<span class="nc bnc" id="L54" title="All 2 branches missed.">                &quot;ID»Cluster Name&quot;, &quot;sClustrID»sClustrDs&quot;, &quot;a.sClustrID»a.sClustrDs&quot;, byCode ? 0 : 1);</span>
 <span class="nc bnc" id="L55" title="All 2 branches missed.">        if (loRow == null) {</span>
 <span class="nc" id="L56">            return error(&quot;No record loaded.&quot;);</span>
         }

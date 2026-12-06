@@ -21,7 +21,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L22">    private static final ParamForm FORM = ParamForm.of(&quot;Model&quot;, &quot;sModelIDx&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L23">            .search(&quot;ID»Description»Model Code»Mfg. Year»Brand&quot;, &quot;sModelIDx»sDescript»sModelCde»nMfgYearx»xBrandNme&quot;,</span>
-                    &quot;a.sModelIDx»a.sDescript»a.sModelCde»a.nMfgYearx»b.sDescript&quot;)
+<span class="fc" id="L24">                    &quot;a.sModelIDx»a.sDescript»a.sModelCde»a.nMfgYearx»b.sDescript&quot;)</span>
 <span class="fc" id="L25">            .field(FormField.text(&quot;sModelIDx&quot;, &quot;Model ID&quot;).readOnly())</span>
 <span class="fc" id="L26">            .field(FormField.lookup(&quot;sBrandIDx&quot;, &quot;Brand&quot;, Lookup.of(&quot;Brand&quot;, &quot;sBrandIDx&quot;, &quot;sDescript&quot;, &quot;ID»Brand&quot;))</span>
 <span class="fc" id="L27">                    .required(&quot;Brand must not be empty.&quot;))</span>
@@ -91,11 +91,11 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc bnc" id="L91" title="All 2 branches missed.">        if (condition != null) {</span>
 <span class="nc" id="L92">            lsSQL = MiscUtil.addCondition(lsSQL, condition);</span>
         }
-<span class="nc bnc" id="L94" title="All 4 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
-                &quot;ID»Description»Model Code»Mfg. Year»Brand&quot;,
-                &quot;sModelIDx»sDescript»sModelCde»nMfgYearx»xBrandNme&quot;,
-                &quot;a.sModelIDx»a.sDescript»a.sModelCde»a.nMfgYearx»b.sDescript&quot;,
-                byCode ? 0 : 2); //as cas-parameter: not by code = by Model Code (third column)
+<span class="nc bnc" id="L94" title="All 2 branches missed.">        JSONObject loRow = ShowDialogFX.Search(poGRider, lsSQL, value == null ? &quot;&quot; : value,</span>
+<span class="nc" id="L95">                &quot;ID»Description»Model Code»Mfg. Year»Brand&quot;,</span>
+<span class="nc" id="L96">                &quot;sModelIDx»sDescript»sModelCde»nMfgYearx»xBrandNme&quot;,</span>
+<span class="nc" id="L97">                &quot;a.sModelIDx»a.sDescript»a.sModelCde»a.nMfgYearx»b.sDescript&quot;,</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                byCode ? 0 : 2); //as cas-parameter: not by code = by Model Code (third column)</span>
 <span class="nc bnc" id="L99" title="All 2 branches missed.">        if (loRow == null) {</span>
 <span class="nc" id="L100">            return error(&quot;No record loaded.&quot;);</span>
         }

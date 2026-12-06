@@ -85,13 +85,13 @@ import org.json.simple.JSONObject;
     @Override
     public JSONObject searchRecord(String value, boolean byCode) throws SQLException, GuanzonException {
 <span class="nc" id="L87">        String lsSQL = getSQ_Browse();</span>
-<span class="nc bnc" id="L88" title="All 2 branches missed.">        poJSON = ShowDialogFX.Search(poGRider,</span>
-                lsSQL,
-                value,
-                &quot;ID»Description»Registration Type&quot;,
-                &quot;sInsTypID»sInsTypNm»xRegisTyp&quot;,
-                &quot;a.sInsTypID»a.sInsTypNm»a.cRegisTyp&quot;,
-                byCode ? 0 : 1);
+<span class="nc" id="L88">        poJSON = ShowDialogFX.Search(poGRider,</span>
+<span class="nc" id="L89">                lsSQL,</span>
+<span class="nc" id="L90">                value,</span>
+<span class="nc" id="L91">                &quot;ID»Description»Registration Type&quot;,</span>
+<span class="nc" id="L92">                &quot;sInsTypID»sInsTypNm»xRegisTyp&quot;,</span>
+<span class="nc" id="L93">                &quot;a.sInsTypID»a.sInsTypNm»a.cRegisTyp&quot;,</span>
+<span class="nc bnc" id="L94" title="All 2 branches missed.">                byCode ? 0 : 1);</span>
 
 <span class="nc bnc" id="L96" title="All 2 branches missed.">        if (poJSON != null) {</span>
 <span class="nc" id="L97">            return poModel.openRecord((String) poJSON.get(&quot;sInsTypID&quot;));</span>
@@ -113,7 +113,7 @@ import org.json.simple.JSONObject;
             }
 
 <span class="nc" id="L115">            lsCondition = &quot;a.cRecdStat IN (&quot; + lsCondition.substring(2) + &quot;)&quot;;</span>
-        } else {
+<span class="nc" id="L116">        } else {</span>
 <span class="nc" id="L117">            lsCondition = &quot;a.cRecdStat = &quot; + SQLUtil.toSQL(psRecdStat);</span>
         }
 
@@ -136,7 +136,7 @@ import org.json.simple.JSONObject;
 
 <span class="nc bnc" id="L137" title="All 2 branches missed.">        if (pbInsuranceOnly) {</span>
 <span class="nc" id="L138">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;cRegisTyp IS NULL OR cRegisTyp = ''&quot;);</span>
-        } else {
+<span class="nc" id="L139">        } else {</span>
 <span class="nc" id="L140">            lsSQL = MiscUtil.addCondition(lsSQL, &quot;cRegisTyp &lt;&gt;''&quot;);</span>
         }
 <span class="nc" id="L142">        return MiscUtil.addCondition(lsSQL, lsCondition);</span>

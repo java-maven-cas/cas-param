@@ -40,7 +40,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L40">        } catch (SQLException e) {</span>
 <span class="nc" id="L41">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L42">            System.exit(1);</span>
-<span class="nc" id="L43">        }</span>
+        }
 <span class="nc" id="L44">    }</span>
 
     public JSONObject setCompanyId(String companyId) {
@@ -156,7 +156,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L156">                poJSON = new JSONObject();</span>
 <span class="nc" id="L157">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L158">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L159">            } else {</span>
 <span class="nc" id="L160">                poJSON = new JSONObject();</span>
 <span class="nc" id="L161">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L162">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -166,7 +166,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L166">            poJSON = new JSONObject();</span>
 <span class="nc" id="L167">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L168">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L169">        }</span>
+        }
 
 <span class="nc" id="L171">        return poJSON;</span>
     }
@@ -195,7 +195,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc" id="L195">        poJSON = poTownCity.openRecord(lsTownId);</span>
 <span class="nc bnc" id="L196" title="All 2 branches missed.">        if (&quot;success&quot;.equals((String) poJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L197">            ReferenceCache.store(&quot;TownCity&quot;, lsTownId, poTownCity);</span>
-        } else {
+<span class="nc" id="L198">        } else {</span>
 <span class="nc" id="L199">            poTownCity.initialize();</span>
         }
 <span class="nc" id="L201">        return poTownCity;</span>

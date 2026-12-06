@@ -11,7 +11,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L12">    private static final ParamForm FORM = ParamForm.of(&quot;Color Detail&quot;, &quot;sColorIDx&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L13">            .search(&quot;ID»Description»Main Color&quot;, &quot;sColorIDx»sDescript»xMainColr&quot;,</span>
-                    &quot;a.sColorIDx»a.sDescript»IFNULL(b.sDescript, '')&quot;)
+<span class="fc" id="L14">                    &quot;a.sColorIDx»a.sDescript»IFNULL(b.sDescript, '')&quot;)</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sColorIDx&quot;, &quot;Color ID&quot;).newOnly().required(&quot;Color ID must not be empty.&quot;))</span>
 <span class="fc" id="L16">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Color must not be empty.&quot;))</span>
 <span class="fc" id="L17">            .field(FormField.lookup(&quot;sColorCde&quot;, &quot;Main color&quot;, Lookup.of(&quot;Color&quot;, &quot;sColorIDx&quot;, &quot;sDescript&quot;, &quot;ID»Color&quot;)).required(&quot;Main Color must not be empty.&quot;));</span>

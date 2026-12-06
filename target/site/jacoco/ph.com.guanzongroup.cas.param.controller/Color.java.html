@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Color&quot;, &quot;sColorIDx&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;ID»Description»Color Code&quot;, &quot;sColorIDx»sDescript»sColorCde&quot;,</span>
-                    &quot;a.sColorIDx»a.sDescript»a.sColorCde&quot;)
+<span class="fc" id="L13">                    &quot;a.sColorIDx»a.sDescript»a.sColorCde&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sColorIDx&quot;, &quot;Color ID&quot;).readOnly().required(&quot;Color must not be empty.&quot;))</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Color must not be empty.&quot;));</span>
 

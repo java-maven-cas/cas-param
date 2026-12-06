@@ -48,7 +48,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L48">        } catch (SQLException e) {</span>
 <span class="nc" id="L49">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L50">            System.exit(1);</span>
-<span class="nc" id="L51">        }</span>
+        }
 <span class="nc" id="L52">    }</span>
     
     public JSONObject setTownId(String townId){
@@ -108,7 +108,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L108">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L109">                        poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L110">                        return poJSON;</span>
-<span class="nc" id="L111">                    }</span>
+                    }
                 }
             }
         }
@@ -216,7 +216,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L216">                poJSON = new JSONObject();</span>
 <span class="nc" id="L217">                poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L218">                poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L219">            } else {</span>
 <span class="nc" id="L220">                poJSON = new JSONObject();</span>
 <span class="nc" id="L221">                poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L222">                poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -226,7 +226,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L226">            poJSON = new JSONObject();</span>
 <span class="nc" id="L227">            poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L228">            poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L229">        }</span>
+        }
 
 <span class="nc" id="L231">        return poJSON;</span>
     }

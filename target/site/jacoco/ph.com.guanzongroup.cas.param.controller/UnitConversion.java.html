@@ -44,7 +44,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L45">    private static final ParamForm FORM = ParamForm.of(&quot;Unit Conversion&quot;, &quot;sCnvrsnID&quot;, &quot;sCnvrsnID&quot;)</span>
 <span class="fc" id="L46">            .search(&quot;ID»Convert From»Convert To»Qty Convert&quot;, &quot;sCnvrsnID»xMeasurFr»xMeasurTo»nQtyCnvrt&quot;,</span>
-                    &quot;a.sCnvrsnID»b.sDescript»c.sDescript»a.nQtyCnvrt&quot;)
+<span class="fc" id="L47">                    &quot;a.sCnvrsnID»b.sDescript»c.sDescript»a.nQtyCnvrt&quot;)</span>
 <span class="fc" id="L48">            .field(FormField.text(&quot;sCnvrsnID&quot;, &quot;Conversion ID&quot;).readOnly())</span>
 <span class="fc" id="L49">            .field(FormField.lookup(&quot;sMeasurID&quot;, &quot;From unit&quot;, MEASURE).required(&quot;From unit must not be empty.&quot;))</span>
 <span class="fc" id="L50">            .field(FormField.lookup(&quot;sConvrtID&quot;, &quot;To unit&quot;, MEASURE).required(&quot;To unit must not be empty.&quot;))</span>
@@ -104,9 +104,9 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
     String otherConversion(String fsFrom, String fsTo, String fsSelf) throws SQLException {
 <span class="fc" id="L105">        ResultSet loRS = poGRider.executeQuery(&quot;SELECT sCnvrsnID FROM Unit_Conversion&quot;</span>
 <span class="fc" id="L106">                + &quot; WHERE sMeasurID = &quot; + SQLUtil.toSQL(fsFrom)</span>
-<span class="pc bpc" id="L107" title="1 of 2 branches missed.">                + &quot; AND sConvrtID = &quot; + SQLUtil.toSQL(fsTo)</span>
+<span class="fc" id="L107">                + &quot; AND sConvrtID = &quot; + SQLUtil.toSQL(fsTo)</span>
                 + &quot; AND cRecdStat IN ('0', '1', '3')&quot;
-<span class="fc" id="L109">                + &quot; AND sCnvrsnID &lt;&gt; &quot; + SQLUtil.toSQL(fsSelf == null ? &quot;&quot; : fsSelf));</span>
+<span class="pc bpc" id="L109" title="1 of 2 branches missed.">                + &quot; AND sCnvrsnID &lt;&gt; &quot; + SQLUtil.toSQL(fsSelf == null ? &quot;&quot; : fsSelf));</span>
         try {
 <span class="pc bpc" id="L111" title="1 of 4 branches missed.">            return loRS != null &amp;&amp; loRS.next() ? loRS.getString(1) : null;</span>
         } finally {
@@ -201,7 +201,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="pc bpc" id="L201" title="1 of 4 branches missed.">            while (loRS != null &amp;&amp; loRS.next()) {</span>
 <span class="fc" id="L202">                loList.add(Arrays.asList(loRS.getString(1), loRS.getString(2), loRS.getString(3), statusName(loRS.getString(4))));</span>
             }
-        } finally {
+<span class="fc" id="L204">        } finally {</span>
 <span class="fc" id="L205">            MiscUtil.close(loRS);</span>
         }
 <span class="fc" id="L207">        return loList;</span>

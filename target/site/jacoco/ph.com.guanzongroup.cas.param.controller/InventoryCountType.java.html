@@ -96,7 +96,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
                 }
 <span class="nc" id="L97">            } catch (NumberFormatException ex) {</span>
 <span class="nc" id="L98">                return error(&quot;Quantity must not be 0.&quot;);</span>
-<span class="nc" id="L99">            }</span>
+            }
         }
 <span class="fc" id="L101">        return success();</span>
     }
@@ -126,13 +126,13 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 <span class="nc bnc" id="L126" title="All 2 branches missed.">            if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L127">                return loJSON;</span>
             }
-<span class="nc bnc" id="L129" title="All 2 branches missed.">            if (exists(&quot;SELECT sInvCtrID FROM Inventory_Count_Master&quot;</span>
-<span class="nc" id="L130">                    + &quot; WHERE sInvCtrID = &quot; + SQLUtil.toSQL(getText(&quot;sInvCtrID&quot;)) + &quot; LIMIT 1&quot;)) {</span>
+<span class="nc" id="L129">            if (exists(&quot;SELECT sInvCtrID FROM Inventory_Count_Master&quot;</span>
+<span class="nc bnc" id="L130" title="All 2 branches missed.">                    + &quot; WHERE sInvCtrID = &quot; + SQLUtil.toSQL(getText(&quot;sInvCtrID&quot;)) + &quot; LIMIT 1&quot;)) {</span>
 <span class="nc" id="L131">                return error(&quot;User is not allowed to update Inventory Type Count. Rule's is already used in Transaction&quot;);</span>
             }
 <span class="nc" id="L133">        } catch (SQLException | GuanzonException ex) {</span>
 <span class="nc" id="L134">            return error(ex.getMessage());</span>
-<span class="nc" id="L135">        }</span>
+        }
 <span class="nc" id="L136">        return super.updateRecord();</span>
     }
 

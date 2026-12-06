@@ -14,7 +14,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L15">    private static final ParamForm FORM = ParamForm.of(&quot;Category&quot;, &quot;sCategrCd&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L16">            .search(&quot;ID»Description»Industry»Inv. Type&quot;, &quot;sCategrCd»sDescript»xIndstDsc»xInvTypNm&quot;,</span>
-                    &quot;a.sCategrCd»a.sDescript»b.sDescript»c.sDescript&quot;)
+<span class="fc" id="L17">                    &quot;a.sCategrCd»a.sDescript»b.sDescript»c.sDescript&quot;)</span>
 <span class="fc" id="L18">            .field(FormField.text(&quot;sCategrCd&quot;, &quot;Category code&quot;).readOnly().required(&quot;Category must not be empty.&quot;))</span>
 <span class="fc" id="L19">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
 <span class="fc" id="L20">            .field(FormField.lookup(&quot;sIndstCdx&quot;, &quot;Industry&quot;, Lookup.of(&quot;Industry&quot;, &quot;sIndstCdx&quot;, &quot;sDescript&quot;, &quot;ID»Industry&quot;)).readOnly())</span>

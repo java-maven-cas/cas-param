@@ -56,8 +56,8 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
     @Override
     public JSONObject searchRecord(String fsValue, boolean fbByCode) throws SQLException, GuanzonException {
-<span class="nc bnc" id="L59" title="All 2 branches missed.">        return searchWhere(fsValue, fbByCode,</span>
-<span class="nc bnc" id="L60" title="All 2 branches missed.">                psCompany == null || psCompany.isEmpty() ? null : &quot;a.sCompnyID = &quot; + SQLUtil.toSQL(psCompany));</span>
+<span class="nc" id="L59">        return searchWhere(fsValue, fbByCode,</span>
+<span class="nc bnc" id="L60" title="All 4 branches missed.">                psCompany == null || psCompany.isEmpty() ? null : &quot;a.sCompnyID = &quot; + SQLUtil.toSQL(psCompany));</span>
     }
 
     @Override

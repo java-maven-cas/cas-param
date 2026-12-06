@@ -47,8 +47,8 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
      * result also carries the picked &quot;sBrandIDx&quot;.
      */
     public JSONObject searchRecord(String value, boolean byCode, String industryCode) throws SQLException, GuanzonException {
-<span class="nc bnc" id="L50" title="All 2 branches missed.">        JSONObject loJSON = searchWhere(value, byCode,</span>
-<span class="nc" id="L51">                industryCode == null ? null : &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(industryCode));</span>
+<span class="nc" id="L50">        JSONObject loJSON = searchWhere(value, byCode,</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">                industryCode == null ? null : &quot;a.sIndstCdx = &quot; + SQLUtil.toSQL(industryCode));</span>
 <span class="nc bnc" id="L52" title="All 2 branches missed.">        if (&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
 <span class="nc" id="L53">            loJSON.put(&quot;sBrandIDx&quot;, getModel().getBrandId());</span>
         }

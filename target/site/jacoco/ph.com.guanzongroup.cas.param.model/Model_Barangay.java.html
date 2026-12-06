@@ -45,7 +45,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L45">        } catch (SQLException e) {</span>
 <span class="nc" id="L46">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L47">            System.exit(1);</span>
-<span class="nc" id="L48">        }</span>
+        }
 <span class="nc" id="L49">    }</span>
         
     public JSONObject setBarangayId(String barangayId){
@@ -95,7 +95,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L95">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L96">                        poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L97">                        return poJSON;</span>
-<span class="nc" id="L98">                    }</span>
+                    }
                 }
             }
         }
