@@ -10,16 +10,16 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import javax.sql.rowset.CachedRowSet;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.agent.services.Parameter;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
-import org.guanzon.appdriver.constant.UserRight;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.agent.services.Parameter;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.constant.UserRight;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.form.FieldType;
 import ph.com.guanzongroup.cas.param.form.FormField;
@@ -96,7 +96,7 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
 <span class="fc bfc" id="L96" title="All 4 branches covered.">            if (loField.isRequired() &amp;&amp; isMissing(loField, poModel.getValue(loField.getColumn()))) {</span>
 <span class="fc" id="L97">                return error(loField.getRequiredMessage());</span>
             }
-<span class="fc" id="L99">        }</span>
+        }
 <span class="fc" id="L100">        JSONObject loJSON = validate();</span>
 <span class="fc bfc" id="L101" title="All 2 branches covered.">        if (!&quot;success&quot;.equals(loJSON.get(&quot;result&quot;))) {</span>
 <span class="fc" id="L102">            return loJSON;</span>
@@ -258,23 +258,23 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
             try {
 <span class="fc bfc" id="L259" title="All 2 branches covered.">                if (lsNumber.isEmpty()) {</span>
 <span class="pc bpc" id="L260" title="1 of 2 branches missed.">                    loValue = loField.isWholeNumber() ? (Object) 0 : (Object) 0.0;</span>
-                } else {
+<span class="fc" id="L261">                } else {</span>
 <span class="fc bfc" id="L262" title="All 2 branches covered.">                    loValue = loField.isWholeNumber() ? (Object) Integer.parseInt(lsNumber) : (Object) Double.parseDouble(lsNumber);</span>
                 }
 <span class="fc" id="L264">            } catch (NumberFormatException ex) {</span>
 <span class="fc" id="L265">                return error(loField.getLabel() + &quot; must be a number.&quot;);</span>
-<span class="fc" id="L266">            }</span>
+            }
 <span class="pc bpc" id="L267" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.CHECK) {</span>
 <span class="pc bpc" id="L268" title="1 of 4 branches missed.">            loValue = &quot;1&quot;.equals(lsText) || &quot;true&quot;.equalsIgnoreCase(lsText) ? Logical.YES : Logical.NO;</span>
 <span class="pc bpc" id="L269" title="1 of 4 branches missed.">        } else if (loField != null &amp;&amp; loField.getType() == FieldType.DATE) {</span>
 <span class="fc bfc" id="L270" title="All 2 branches covered.">            if (lsText.isEmpty()) {</span>
 <span class="fc" id="L271">                loValue = null;</span>
-            } else {
+<span class="fc" id="L272">            } else {</span>
                 try {
 <span class="fc" id="L274">                    loValue = java.sql.Date.valueOf(LocalDate.parse(lsText));</span>
 <span class="fc" id="L275">                } catch (DateTimeParseException ex) {</span>
 <span class="fc" id="L276">                    return error(loField.getLabel() + &quot; must be a date (yyyy-mm-dd).&quot;);</span>
-<span class="fc" id="L277">                }</span>
+                }
             }
         }
 <span class="fc" id="L280">        return poModel.setValue(fsColumn, loValue);</span>
@@ -370,12 +370,12 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
 <span class="nc" id="L370">                lsName = &quot;-&quot;;</span>
 <span class="nc bnc" id="L371" title="All 2 branches missed.">            } else if (Character.isLetter(lsStatus.charAt(0))) {</span>
 <span class="nc" id="L372">                lsName = statusName(String.valueOf((int) lsStatus.charAt(0) - 64));</span>
-            } else {
+<span class="nc" id="L373">            } else {</span>
 <span class="nc" id="L374">                lsName = statusName(lsStatus);</span>
             }
 <span class="nc" id="L376">            loRS.updateString(4, lsName);</span>
 <span class="nc" id="L377">            loRS.updateRow();</span>
-<span class="nc" id="L378">        }</span>
+        }
 <span class="nc" id="L379">        String[] laEntry = entryBy();</span>
 <span class="nc" id="L380">        showStatusHistoryUI(form().getTitle(), getText(form().getKeyColumn()), laEntry[0], laEntry[1], loRS);</span>
 <span class="nc" id="L381">    }</span>
@@ -395,8 +395,8 @@ import ph.com.guanzongroup.cas.param.form.RelatedList;
 <span class="nc bnc" id="L395" title="All 4 branches missed.">                if (lsUser != null &amp;&amp; !lsUser.isEmpty()) {</span>
 <span class="nc bnc" id="L396" title="All 2 branches missed.">                    lsUser = userName(lsUser.length() &gt; 10 ? poGRider.Decrypt(lsUser) : lsUser);</span>
                 }
-<span class="nc bnc" id="L398" title="All 4 branches missed.">                return new String[]{lsUser == null ? &quot;&quot; : lsUser,</span>
-<span class="nc" id="L399">                    ldDate == null ? &quot;&quot; : new SimpleDateFormat(&quot;MM-dd-yyyy HH:mm:ss&quot;).format(ldDate)};</span>
+<span class="nc bnc" id="L398" title="All 2 branches missed.">                return new String[]{lsUser == null ? &quot;&quot; : lsUser,</span>
+<span class="nc bnc" id="L399" title="All 2 branches missed.">                    ldDate == null ? &quot;&quot; : new SimpleDateFormat(&quot;MM-dd-yyyy HH:mm:ss&quot;).format(ldDate)};</span>
             }
 <span class="nc" id="L401">            return new String[]{&quot;&quot;, &quot;&quot;};</span>
         } finally {

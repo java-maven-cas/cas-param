@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;General Ledger&quot;, &quot;sGLCodexx&quot;, &quot;sGLDescxx&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;Code»Description&quot;, &quot;sGLCodexx»sGLDescxx&quot;,</span>
-                    &quot;a.sGLCodexx»a.sGLDescxx&quot;)
+<span class="fc" id="L13">                    &quot;a.sGLCodexx»a.sGLDescxx&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sGLCodexx&quot;, &quot;GL code&quot;).newOnly().required(&quot;GL Code must not be empty.&quot;))</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sGLDescxx&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;));</span>
 

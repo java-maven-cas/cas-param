@@ -39,7 +39,7 @@ public class TownCity extends ParamRecord {
     }
 
     /** Searches the towns of one province (null: all), as cas-parameter's searchRecord(value, byCode, id). */
-    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsProvinceId) throws java.sql.SQLException, org.guanzon.appdriver.base.GuanzonException {
-        return searchWhere(fsValue, fbByCode, fsProvinceId == null ? null : "a.sProvIDxx = " + org.guanzon.appdriver.base.SQLUtil.toSQL(fsProvinceId));
+    public org.json.simple.JSONObject searchRecord(String fsValue, boolean fbByCode, String fsProvinceId) throws java.sql.SQLException, ph.com.guanzongroup.appdriver.base.GuanzonException {
+        return searchWhere(fsValue, fbByCode, fsProvinceId == null ? null : "a.sProvIDxx = " + ph.com.guanzongroup.appdriver.base.SQLUtil.toSQL(fsProvinceId));
     }
 }

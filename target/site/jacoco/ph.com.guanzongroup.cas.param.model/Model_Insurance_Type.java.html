@@ -2,9 +2,9 @@
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import org.json.simple.JSONObject;
 <span class="nc" id="L9">public class Model_Insurance_Type extends Model {</span>
 
@@ -30,7 +30,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L30">        } catch (SQLException e) {</span>
 <span class="nc" id="L31">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L32">            System.exit(1);</span>
-<span class="nc" id="L33">        }</span>
+        }
 <span class="nc" id="L34">    }</span>
 
     public JSONObject setInsuranceTypeID(String value) {

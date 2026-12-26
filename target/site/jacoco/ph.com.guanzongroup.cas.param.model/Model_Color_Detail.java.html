@@ -2,12 +2,12 @@
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
 import org.json.simple.JSONObject;
 
 <span class="nc" id="L13">public class Model_Color_Detail extends Model {</span>
@@ -40,7 +40,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L40">        } catch (SQLException e) {</span>
 <span class="nc" id="L41">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L42">            System.exit(1);</span>
-<span class="nc" id="L43">        }</span>
+        }
 <span class="nc" id="L44">    }</span>
     
     public Model_Color Color() throws SQLException, GuanzonException{

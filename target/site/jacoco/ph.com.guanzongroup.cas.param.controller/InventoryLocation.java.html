@@ -11,7 +11,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L12">    private static final ParamForm FORM = ParamForm.of(&quot;Inventory Location&quot;, &quot;sLocatnID&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L13">            .search(&quot;ID»Description»Warehouse»Section&quot;, &quot;sLocatnID»sDescript»xWHouseNm»xSectnNme&quot;,</span>
-                    &quot;a.sLocatnID»a.sDescript»IFNULL(b.sWHouseNm, '')»IFNULL(c.sSectnNme, '')&quot;)
+<span class="fc" id="L14">                    &quot;a.sLocatnID»a.sDescript»IFNULL(b.sWHouseNm, '')»IFNULL(c.sSectnNme, '')&quot;)</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sLocatnID&quot;, &quot;Location ID&quot;).readOnly())</span>
 <span class="fc" id="L16">            .field(FormField.text(&quot;sDescript&quot;, &quot;Description&quot;).required(&quot;Description must not be empty.&quot;))</span>
 <span class="fc" id="L17">            .field(FormField.lookup(&quot;sWHouseID&quot;, &quot;Warehouse&quot;, Lookup.of(&quot;Warehouse&quot;, &quot;sWHouseID&quot;, &quot;sWHouseNm&quot;, &quot;ID»Warehouse&quot;)).required(&quot;Warehouse must not be empty.&quot;))</span>

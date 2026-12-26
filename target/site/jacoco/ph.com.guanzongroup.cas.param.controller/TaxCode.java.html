@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Tax Code&quot;, &quot;sTaxCodex&quot;, &quot;sTaxCodex&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;Code»Regular Rate»Government Rate&quot;, &quot;sTaxCodex»sRegRatex»sGovtRate&quot;,</span>
-                    &quot;a.sTaxCodex»a.sRegRatex»a.sGovtRate&quot;)
+<span class="fc" id="L13">                    &quot;a.sTaxCodex»a.sRegRatex»a.sGovtRate&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sTaxCodex&quot;, &quot;Tax code&quot;).newOnly().required(&quot;Tax code must not be empty.&quot;))</span>
 <span class="fc" id="L15">            .field(FormField.number(&quot;sRegRatex&quot;, &quot;Regular rate&quot;).required(&quot;Tax rate must not be empty.&quot;))</span>
 <span class="fc" id="L16">            .field(FormField.number(&quot;sGovtRate&quot;, &quot;Government rate&quot;).required(&quot;Government tax rate must not be empty.&quot;));</span>

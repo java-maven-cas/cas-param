@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Banks&quot;, &quot;sBankIDxx&quot;, &quot;sBankName&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;ID»Bank»Code&quot;, &quot;sBankIDxx»sBankName»sBankCode&quot;,</span>
-                    &quot;a.sBankIDxx»a.sBankName»a.sBankCode&quot;)
+<span class="fc" id="L13">                    &quot;a.sBankIDxx»a.sBankName»a.sBankCode&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sBankIDxx&quot;, &quot;Bank ID&quot;).readOnly())</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sBankName&quot;, &quot;Bank name&quot;).required(&quot;Bank name must not be empty.&quot;))</span>
 <span class="fc" id="L16">            .field(FormField.text(&quot;sBankCode&quot;, &quot;Bank code&quot;).required(&quot;Bank code must not be empty.&quot;));</span>

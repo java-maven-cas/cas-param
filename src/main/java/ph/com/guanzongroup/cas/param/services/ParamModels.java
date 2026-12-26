@@ -1,7 +1,7 @@
 package ph.com.guanzongroup.cas.param.services;
 
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
 import ph.com.guanzongroup.cas.param.model.Model_Category_Level4;
 import ph.com.guanzongroup.cas.param.model.Model_Category_Level3;
 import ph.com.guanzongroup.cas.param.model.Model_Category_Level2;

@@ -2,13 +2,13 @@
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
-import org.guanzon.appdriver.agent.services.ReferenceCache;
-import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.agent.services.ReferenceCache;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
 import org.json.simple.JSONObject;
 
 <span class="nc" id="L14">public class Model_Barangay extends Model{</span>
@@ -45,7 +45,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L45">        } catch (SQLException e) {</span>
 <span class="nc" id="L46">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L47">            System.exit(1);</span>
-<span class="nc" id="L48">        }</span>
+        }
 <span class="nc" id="L49">    }</span>
         
     public JSONObject setBarangayId(String barangayId){
@@ -95,7 +95,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L95">                        poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L96">                        poJSON.put(&quot;message&quot;, e.getMessage());</span>
 <span class="nc" id="L97">                        return poJSON;</span>
-<span class="nc" id="L98">                    }</span>
+                    }
                 }
             }
         }

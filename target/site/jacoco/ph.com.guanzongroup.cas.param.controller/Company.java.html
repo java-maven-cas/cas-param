@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Company&quot;, &quot;sCompnyID&quot;, &quot;sCompnyNm&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;ID»Company»Code»Employer No&quot;, &quot;sCompnyID»sCompnyNm»sCompnyCd»sEmplyrNo&quot;,</span>
-                    &quot;a.sCompnyID»a.sCompnyNm»a.sCompnyCd»a.sEmplyrNo&quot;)
+<span class="fc" id="L13">                    &quot;a.sCompnyID»a.sCompnyNm»a.sCompnyCd»a.sEmplyrNo&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sCompnyID&quot;, &quot;Company ID&quot;).newOnly().required(&quot;Company must not be empty.&quot;))</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sCompnyNm&quot;, &quot;Company name&quot;).required(&quot;Company name must not be empty.&quot;))</span>
 <span class="fc" id="L16">            .field(FormField.text(&quot;sCompnyCd&quot;, &quot;Company code&quot;).required(&quot;Company code must not be empty.&quot;))</span>

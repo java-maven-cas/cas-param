@@ -3,11 +3,11 @@
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.GuanzonException;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.GuanzonException;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
 import ph.com.guanzongroup.cas.param.services.ParamModels;
 import org.json.simple.JSONObject;
 
@@ -102,7 +102,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L102">        } catch (SQLException e) {</span>
 <span class="nc" id="L103">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L104">            System.exit(1);</span>
-<span class="nc" id="L105">        }</span>
+        }
 <span class="nc" id="L106">    }</span>
 
     /**
@@ -485,12 +485,12 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L485">                        this.poJSON = new JSONObject();</span>
 <span class="nc" id="L486">                        this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L487">                        this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);</span>
-                    } else {
+<span class="nc" id="L488">                    } else {</span>
 <span class="nc" id="L489">                        this.poJSON = new JSONObject();</span>
 <span class="nc" id="L490">                        this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L491">                        this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());</span>
                     }
-                } else {
+<span class="nc" id="L493">                } else {</span>
 <span class="nc" id="L494">                    this.poJSON = new JSONObject();</span>
 <span class="nc" id="L495">                    this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L496">                    this.poJSON.put(&quot;message&quot;, &quot;No record to save.&quot;);</span>
@@ -510,11 +510,11 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L510">                    loOldEntity.ID  = this.ID;</span>
 
 <span class="nc" id="L512">                    this.poJSON = loOldEntity.openRecord(</span>
-                            (String) oldID,
-                            oldID2,
-                            oldID3,
-                            oldID4,
-                            oldID5);
+<span class="nc" id="L513">                            (String) oldID,</span>
+<span class="nc" id="L514">                            oldID2,</span>
+<span class="nc" id="L515">                            oldID3,</span>
+<span class="nc" id="L516">                            oldID4,</span>
+<span class="nc" id="L517">                            oldID5);</span>
 
 <span class="nc bnc" id="L519" title="All 2 branches missed.">                } else if (!this.ID4.isEmpty()) {</span>
 
@@ -524,10 +524,10 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L524">                    loOldEntity.ID  = this.ID;</span>
 
 <span class="nc" id="L526">                    this.poJSON = loOldEntity.openRecord(</span>
-                            (String) oldID,
-                            oldID2,
-                            oldID3,
-                            oldID4);
+<span class="nc" id="L527">                            (String) oldID,</span>
+<span class="nc" id="L528">                            oldID2,</span>
+<span class="nc" id="L529">                            oldID3,</span>
+<span class="nc" id="L530">                            oldID4);</span>
 
 <span class="nc bnc" id="L532" title="All 2 branches missed.">                } else if (!this.ID3.isEmpty()) {</span>
 
@@ -536,9 +536,9 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L536">                    loOldEntity.ID  = this.ID;</span>
 
 <span class="nc" id="L538">                    this.poJSON = loOldEntity.openRecord(</span>
-                            (String) oldID,
-                            oldID2,
-                            oldID3);
+<span class="nc" id="L539">                            (String) oldID,</span>
+<span class="nc" id="L540">                            oldID2,</span>
+<span class="nc" id="L541">                            oldID3);</span>
 
 <span class="nc bnc" id="L543" title="All 2 branches missed.">                } else if (!this.ID2.isEmpty()) {</span>
 
@@ -546,15 +546,15 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L546">                    loOldEntity.ID  = this.ID;</span>
 
 <span class="nc" id="L548">                    this.poJSON = loOldEntity.openRecord(</span>
-                            (String) oldID,
-                            oldID2);
+<span class="nc" id="L549">                            (String) oldID,</span>
+<span class="nc" id="L550">                            oldID2);</span>
 
-                } else {
+<span class="nc" id="L552">                } else {</span>
 
 <span class="nc" id="L554">                    loOldEntity.ID = this.ID;</span>
 
 <span class="nc" id="L556">                    this.poJSON = loOldEntity.openRecord(</span>
-                            (String) oldID);
+<span class="nc" id="L557">                            (String) oldID);</span>
                 }
 
 <span class="nc bnc" id="L560" title="All 2 branches missed.">                if (&quot;success&quot;.equals((String)this.poJSON.get(&quot;result&quot;))) {</span>
@@ -562,15 +562,15 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L562" title="All 2 branches missed.">                    if (this.ID2.isEmpty()) {</span>
 
 <span class="nc" id="L564">                        lsSQL = MiscUtil.makeSQL(</span>
-                                this,
-                                loOldEntity,
+<span class="nc" id="L565">                                this,</span>
+<span class="nc" id="L566">                                loOldEntity,</span>
 <span class="nc" id="L567">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID));</span>
 
 <span class="nc bnc" id="L569" title="All 2 branches missed.">                    } else if (this.ID3.isEmpty()) {</span>
 
 <span class="nc" id="L571">                        lsSQL = MiscUtil.makeSQL(</span>
-                                this,
-                                loOldEntity,
+<span class="nc" id="L572">                                this,</span>
+<span class="nc" id="L573">                                loOldEntity,</span>
 <span class="nc" id="L574">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
                                         + &quot; AND &quot;
 <span class="nc" id="L576">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2));</span>
@@ -578,8 +578,8 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L578" title="All 2 branches missed.">                    } else if (this.ID4.isEmpty()) {</span>
 
 <span class="nc" id="L580">                        lsSQL = MiscUtil.makeSQL(</span>
-                                this,
-                                loOldEntity,
+<span class="nc" id="L581">                                this,</span>
+<span class="nc" id="L582">                                loOldEntity,</span>
 <span class="nc" id="L583">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
                                         + &quot; AND &quot;
 <span class="nc" id="L585">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
@@ -589,8 +589,8 @@ import org.json.simple.JSONObject;
 <span class="nc bnc" id="L589" title="All 2 branches missed.">                    } else if (this.ID5.isEmpty()) {</span>
 
 <span class="nc" id="L591">                        lsSQL = MiscUtil.makeSQL(</span>
-                                this,
-                                loOldEntity,
+<span class="nc" id="L592">                                this,</span>
+<span class="nc" id="L593">                                loOldEntity,</span>
 <span class="nc" id="L594">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
                                         + &quot; AND &quot;
 <span class="nc" id="L596">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
@@ -599,11 +599,11 @@ import org.json.simple.JSONObject;
                                         + &quot; AND &quot;
 <span class="nc" id="L600">                                        + this.ID4 + &quot; = &quot; + SQLUtil.toSQL(oldID4));</span>
 
-                    } else {
+<span class="nc" id="L602">                    } else {</span>
 
 <span class="nc" id="L604">                        lsSQL = MiscUtil.makeSQL(</span>
-                                this,
-                                loOldEntity,
+<span class="nc" id="L605">                                this,</span>
+<span class="nc" id="L606">                                loOldEntity,</span>
 <span class="nc" id="L607">                                this.ID + &quot; = &quot; + SQLUtil.toSQL(oldID)</span>
                                         + &quot; AND &quot;
 <span class="nc" id="L609">                                        + this.ID2 + &quot; = &quot; + SQLUtil.toSQL(oldID2)</span>
@@ -620,12 +620,12 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L620">                            this.poJSON = new JSONObject();</span>
 <span class="nc" id="L621">                            this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L622">                            this.poJSON.put(&quot;message&quot;, &quot;Record saved successfully.&quot;);</span>
-                        } else {
+<span class="nc" id="L623">                        } else {</span>
 <span class="nc" id="L624">                            this.poJSON = new JSONObject();</span>
 <span class="nc" id="L625">                            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L626">                            this.poJSON.put(&quot;message&quot;, this.poGRider.getMessage());</span>
                         }
-                    } else {
+<span class="nc" id="L628">                    } else {</span>
 <span class="nc" id="L629">                        this.poJSON = new JSONObject();</span>
 <span class="nc" id="L630">                        this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L631">                        this.poJSON.put(&quot;message&quot;, &quot;No updates has been made.&quot;);</span>
@@ -682,7 +682,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L682">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L683">                this.poJSON.put(&quot;result&quot;, &quot;success&quot;);</span>
 <span class="nc" id="L684">                this.poJSON.put(&quot;message&quot;, &quot;Record loaded successfully.&quot;);</span>
-            } else {
+<span class="nc" id="L685">            } else {</span>
 <span class="nc" id="L686">                this.poJSON = new JSONObject();</span>
 <span class="nc" id="L687">                this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L688">                this.poJSON.put(&quot;message&quot;, &quot;No record to load.&quot;);</span>
@@ -692,7 +692,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L692">            this.poJSON = new JSONObject();</span>
 <span class="nc" id="L693">            this.poJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L694">            this.poJSON.put(&quot;message&quot;, e.getMessage());</span>
-<span class="nc" id="L695">        }</span>
+        }
 
 <span class="nc" id="L697">        return this.poJSON;</span>
     }

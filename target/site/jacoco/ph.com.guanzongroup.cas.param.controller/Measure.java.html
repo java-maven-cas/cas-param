@@ -10,7 +10,7 @@ import ph.com.guanzongroup.cas.param.services.ParamModels;
 
 <span class="fc" id="L11">    private static final ParamForm FORM = ParamForm.of(&quot;Measure&quot;, &quot;sMeasurID&quot;, &quot;sDescript&quot;)</span>
 <span class="fc" id="L12">            .search(&quot;ID»Description&quot;, &quot;sMeasurID»sDescript&quot;,</span>
-                    &quot;a.sMeasurID»a.sDescript&quot;)
+<span class="fc" id="L13">                    &quot;a.sMeasurID»a.sDescript&quot;)</span>
 <span class="fc" id="L14">            .field(FormField.text(&quot;sMeasurID&quot;, &quot;Measure ID&quot;).readOnly().required(&quot;Measure must not be empty.&quot;))</span>
 <span class="fc" id="L15">            .field(FormField.text(&quot;sDescript&quot;, &quot;Measurement name&quot;).required(&quot;Measurement must not be empty.&quot;));</span>
 

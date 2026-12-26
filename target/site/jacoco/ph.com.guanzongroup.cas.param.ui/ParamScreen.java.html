@@ -44,15 +44,15 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import org.guanzon.appdriver.agent.ShowDialogFX;
-import org.guanzon.appdriver.agent.ShowMessageFX;
-import org.guanzon.appdriver.agent.screen.ScreenAccess;
-import org.guanzon.appdriver.agent.screen.ScreenInterface;
-import org.guanzon.appdriver.base.GRiderCAS;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.base.SQLUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.agent.ShowDialogFX;
+import ph.com.guanzongroup.appdriver.agent.ShowMessageFX;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenAccess;
+import ph.com.guanzongroup.appdriver.agent.screen.ScreenInterface;
+import ph.com.guanzongroup.appdriver.base.GRiderCAS;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.base.SQLUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
 import org.json.simple.JSONObject;
 import ph.com.guanzongroup.cas.param.controller.ParamRecord;
 import ph.com.guanzongroup.cas.param.form.FieldType;
@@ -151,7 +151,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L151">            LOG.log(Level.SEVERE, &quot;Unable to start the parameter.&quot;, ex);</span>
 <span class="nc" id="L152">            ShowMessageFX.Error(MiscUtil.getException(ex), &quot;Parameter&quot;, &quot;Unable to start the parameter.&quot;);</span>
 <span class="nc" id="L153">            return;</span>
-<span class="nc" id="L154">        }</span>
+        }
 <span class="nc" id="L155">        poForm = poRecord.form();</span>
 <span class="nc" id="L156">        buildFields();</span>
 <span class="nc" id="L157">        buildActions();</span>
@@ -187,7 +187,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L187">                .action(&quot;ACTIVATE&quot;, btnActivate);</span>
 <span class="nc bnc" id="L188" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
 <span class="nc" id="L189">            loAccess.action(loEntry.getKey().getKey(), loEntry.getValue());</span>
-<span class="nc" id="L190">        }</span>
+        }
 <span class="nc" id="L191">        List&lt;String&gt; laDenied = loAccess.apply();</span>
 <span class="nc" id="L192">        paDeniedKeys.addAll(laDenied);</span>
 <span class="nc" id="L193">        deny(btnNew, &quot;NEW&quot;);</span>
@@ -195,7 +195,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L195">        deny(btnActivate, &quot;ACTIVATE&quot;);</span>
 <span class="nc bnc" id="L196" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
 <span class="nc" id="L197">            deny(loEntry.getValue(), loEntry.getKey().getKey());</span>
-<span class="nc" id="L198">        }</span>
+        }
 <span class="nc" id="L199">        loadRecord();</span>
 <span class="nc" id="L200">        Platform.runLater(this::checkOpen);</span>
 <span class="nc" id="L201">    }</span>
@@ -252,7 +252,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L252">                fieldGrid.add(loCell, 0, lnRow, 2, 1);</span>
 <span class="nc" id="L253">                lnRow++;</span>
 <span class="nc" id="L254">                lnCol = 0;</span>
-            } else {
+<span class="nc" id="L255">            } else {</span>
 <span class="nc" id="L256">                fieldGrid.add(loCell, lnCol, lnRow);</span>
 <span class="nc" id="L257">                lnCol++;</span>
 <span class="nc bnc" id="L258" title="All 2 branches missed.">                if (lnCol == 2) {</span>
@@ -260,7 +260,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L260">                    lnRow++;</span>
                 }
             }
-<span class="nc" id="L263">        }</span>
+        }
 <span class="nc" id="L264">    }</span>
 
     private Control createControl(FormField foField) {
@@ -337,7 +337,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L337">                            showValue(foField);</span>
                         }
 <span class="nc" id="L339">                    });</span>
-                } else {
+<span class="nc" id="L340">                } else {</span>
 <span class="nc" id="L341">                    loText.focusedProperty().addListener((obs, was, now) -&gt; {</span>
 <span class="nc bnc" id="L342" title="All 6 branches missed.">                        if (!now &amp;&amp; isEditing() &amp;&amp; isEditable(foField)) {</span>
 <span class="nc" id="L343">                            commit(foField, loText.getText());</span>
@@ -375,7 +375,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
         JSONObject loJSON;
 <span class="nc bnc" id="L376" title="All 2 branches missed.">        if (lsText.isEmpty()) {</span>
 <span class="nc" id="L377">            loJSON = run(() -&gt; poRecord.setLookup(foField.getColumn(), &quot;&quot;));</span>
-        } else {
+<span class="nc" id="L378">        } else {</span>
 <span class="nc" id="L379">            JSONObject loRow = ShowDialogFX.Search(poApp, loLookup.getSearchSql(poRecord.lookupCondition(foField)), lsText,</span>
 <span class="nc" id="L380">                    loLookup.getHeaders(), loLookup.getColumns(), loLookup.getColumns(), 1);</span>
 <span class="nc bnc" id="L381" title="All 2 branches missed.">            loJSON = loRow == null ? null : run(() -&gt; poRecord.setLookup(foField.getColumn(), (String) loRow.get(loLookup.getCodeColumn())));</span>
@@ -393,7 +393,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
     private void showValues() {
 <span class="nc bnc" id="L394" title="All 2 branches missed.">        for (FormField loField : poForm.getFields()) {</span>
 <span class="nc" id="L395">            showValue(loField);</span>
-<span class="nc" id="L396">        }</span>
+        }
 <span class="nc" id="L397">    }</span>
 
     /** Shows one field's value: a lookup shows the name of its code, a number formatted. */
@@ -442,10 +442,10 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L442">                ((DatePicker) loControl).setValue(null);</span>
 <span class="nc bnc" id="L443" title="All 2 branches missed.">            } else if (loControl instanceof ComboBox) {</span>
 <span class="nc" id="L444">                ((ComboBox&lt;?&gt;) loControl).setValue(null);</span>
-            } else {
+<span class="nc" id="L445">            } else {</span>
 <span class="nc" id="L446">                ((TextInputControl) loControl).clear();</span>
             }
-        } finally {
+<span class="nc" id="L448">        } finally {</span>
 <span class="nc" id="L449">            pbShowing = false;</span>
         }
 <span class="nc" id="L451">    }</span>
@@ -494,7 +494,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L494">            hint(loButton, null);</span>
 <span class="nc" id="L495">            paActions.put(loAction, loButton);</span>
 <span class="nc" id="L496">            hbActions.getChildren().add(loButton);</span>
-<span class="nc" id="L497">        }</span>
+        }
 <span class="nc bnc" id="L498" title="All 2 branches missed.">        hbActions.setManaged(!paActions.isEmpty());</span>
 <span class="nc bnc" id="L499" title="All 2 branches missed.">        hbActions.setVisible(!paActions.isEmpty());</span>
 <span class="nc" id="L500">    }</span>
@@ -576,7 +576,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
         }
 <span class="nc bnc" id="L577" title="All 2 branches missed.">        if (poRecord.getEditMode() == EditMode.UPDATE) {</span>
 <span class="nc" id="L578">            run(() -&gt; poRecord.reload());</span>
-        } else {
+<span class="nc" id="L579">        } else {</span>
 <span class="nc" id="L580">            run(() -&gt; {</span>
 <span class="nc" id="L581">                poRecord.initialize();</span>
 <span class="nc" id="L582">                return null;</span>
@@ -602,7 +602,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L602">        } catch (Exception ex) {</span>
 <span class="nc" id="L603">            LOG.log(Level.SEVERE, &quot;Unable to show the history.&quot;, ex);</span>
 <span class="nc" id="L604">            warn(MiscUtil.getException(ex));</span>
-<span class="nc" id="L605">        }</span>
+        }
 <span class="nc" id="L606">    }</span>
 
     private void close() {
@@ -634,7 +634,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L634">            Control loControl = paFields.get(loField.getColumn());</span>
 <span class="nc bnc" id="L635" title="All 2 branches missed.">            if (lbLoaded) {</span>
 <span class="nc" id="L636">                showValue(loField);</span>
-            } else {
+<span class="nc" id="L637">            } else {</span>
 <span class="nc" id="L638">                clearValue(loField);</span>
             }
 <span class="nc bnc" id="L640" title="All 4 branches missed.">            boolean lbEditable = lbEditing &amp;&amp; isEditable(loField);</span>
@@ -645,10 +645,10 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L645">                    loControl.getStyleClass().add(&quot;read-only&quot;);</span>
                 }
 <span class="nc" id="L647">                loControl.setFocusTraversable(lbEditable);</span>
-            } else {
+<span class="nc" id="L648">            } else {</span>
 <span class="nc bnc" id="L649" title="All 2 branches missed.">                loControl.setDisable(!lbEditable);</span>
             }
-<span class="nc" id="L651">        }</span>
+        }
 <span class="nc bnc" id="L652" title="All 4 branches missed.">        txtSearch.setText(lbLoaded &amp;&amp; !lbEditing ? poRecord.getText(poForm.getNameColumn()) : &quot;&quot;);</span>
 <span class="nc" id="L653">        txtSearch.setDisable(lbEditing);</span>
 
@@ -663,7 +663,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L663" title="All 2 branches missed.">        } else if (lnMode == EditMode.READY) {</span>
 <span class="nc" id="L664">            lblStatus.setText(poRecord.statusName(lsStatus));</span>
 <span class="nc bnc" id="L665" title="All 2 branches missed.">            lblStatus.getStyleClass().add(poRecord.isStatusActive(lsStatus) ? &quot;status-active&quot; : &quot;status-inactive&quot;);</span>
-        } else {
+<span class="nc" id="L666">        } else {</span>
 <span class="nc" id="L667">            lblStatus.setText(&quot;&quot;);</span>
         }
 <span class="nc bnc" id="L669" title="All 2 branches missed.">        lblStatus.setVisible(!lblStatus.getText().isEmpty());</span>
@@ -680,7 +680,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc bnc" id="L680" title="All 2 branches missed.">        icon(btnActivate).setGlyphName(Logical.YES.equals(lsStatus) ? &quot;TOGGLE_OFF&quot; : &quot;TOGGLE_ON&quot;);</span>
 <span class="nc bnc" id="L681" title="All 2 branches missed.">        for (Map.Entry&lt;ParamAction, Button&gt; loEntry : paActions.entrySet()) {</span>
 <span class="nc bnc" id="L682" title="All 4 branches missed.">            show(loEntry.getValue(), lbReady &amp;&amp; loEntry.getKey().isShown(poRecord));</span>
-<span class="nc" id="L683">        }</span>
+        }
 <span class="nc bnc" id="L684" title="All 4 branches missed.">        show(btnHistory, lbReady &amp;&amp; poRecord.hasHistory());</span>
 <span class="nc" id="L685">        showRelated(lbLoaded);</span>
 <span class="nc" id="L686">    }</span>
@@ -692,7 +692,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L692">                loList = poRecord.relatedList();</span>
 <span class="nc" id="L693">            } catch (SQLException ex) {</span>
 <span class="nc" id="L694">                LOG.log(Level.WARNING, &quot;Unable to read the related list.&quot;, ex);</span>
-<span class="nc" id="L695">            }</span>
+            }
         }
 <span class="nc bnc" id="L697" title="All 2 branches missed.">        relatedBox.setVisible(loList != null);</span>
 <span class="nc bnc" id="L698" title="All 2 branches missed.">        relatedBox.setManaged(loList != null);</span>
@@ -728,7 +728,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
 <span class="nc" id="L728">                paFields.get(loField.getColumn()).requestFocus();</span>
 <span class="nc" id="L729">                return;</span>
             }
-<span class="nc" id="L731">        }</span>
+        }
 <span class="nc" id="L732">    }</span>
 
     private boolean isEditing() {
@@ -778,7 +778,7 @@ import ph.com.guanzongroup.cas.param.services.ParamControllers;
                 }
 <span class="nc" id="L779">            } catch (Exception ex1) {</span>
 <span class="nc" id="L780">                LOG.log(Level.FINE, &quot;Rollback after a failure.&quot;, ex1);</span>
-<span class="nc" id="L781">            }</span>
+            }
 <span class="nc" id="L782">            JSONObject loJSON = new JSONObject();</span>
 <span class="nc" id="L783">            loJSON.put(&quot;result&quot;, &quot;error&quot;);</span>
 <span class="nc" id="L784">            loJSON.put(&quot;message&quot;, MiscUtil.getException(ex));</span>

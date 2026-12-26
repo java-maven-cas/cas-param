@@ -2,11 +2,11 @@
 
 import java.sql.SQLException;
 import java.util.Date;
-import org.guanzon.appdriver.agent.services.Model;
-import org.guanzon.appdriver.base.MiscUtil;
-import org.guanzon.appdriver.constant.EditMode;
-import org.guanzon.appdriver.constant.Logical;
-import org.guanzon.appdriver.constant.RecordStatus;
+import ph.com.guanzongroup.appdriver.agent.services.Model;
+import ph.com.guanzongroup.appdriver.base.MiscUtil;
+import ph.com.guanzongroup.appdriver.constant.EditMode;
+import ph.com.guanzongroup.appdriver.constant.Logical;
+import ph.com.guanzongroup.appdriver.constant.RecordStatus;
 import org.json.simple.JSONObject;
 
 <span class="nc" id="L12">public class Model_xxxTransactionSource extends Model {</span>
@@ -42,7 +42,7 @@ import org.json.simple.JSONObject;
 <span class="nc" id="L42">        } catch (SQLException e) {</span>
 <span class="nc" id="L43">            logwrapr.severe(e.getMessage());</span>
 <span class="nc" id="L44">            System.exit(1);</span>
-<span class="nc" id="L45">        }</span>
+        }
 <span class="nc" id="L46">    }</span>
 
     public JSONObject setSourceCode(String sourceCode) {
